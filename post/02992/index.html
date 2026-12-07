@@ -837,6 +837,798 @@
 </span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">&#34;이미지 URL:&#34;</span>, url)
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">Exception</span> <span style="color:#66d9ef">as</span> e:
 </span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">업로드 실패:&#34;</span>, e)
+</span></span></code></pre></div><p>지금의 내 repo에 맞게 코드를 수정해본다.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> os
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> base64
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> pathlib <span style="color:#f92672">import</span> Path
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> urllib.parse <span style="color:#f92672">import</span> quote
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> tkinter <span style="color:#66d9ef">as</span> tk
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> tkinter <span style="color:#f92672">import</span> ttk, filedialog, messagebox
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> requests
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># GitHub 설정</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>GITHUB_TOKEN <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;your token&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>OWNER <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;mcjoi&#34;</span>
+</span></span><span style="display:flex;"><span>REPO <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;img1-repo&#34;</span>
+</span></span><span style="display:flex;"><span>BRANCH <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;master&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>API_BASE <span style="color:#f92672">=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;https://api.github.com/repos/</span><span style="color:#e6db74">{</span>OWNER<span style="color:#e6db74">}</span><span style="color:#e6db74">/</span><span style="color:#e6db74">{</span>REPO<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>IMAGE_EXTENSIONS <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;.jpg&#34;</span>, <span style="color:#e6db74">&#34;.jpeg&#34;</span>, <span style="color:#e6db74">&#34;.png&#34;</span>, <span style="color:#e6db74">&#34;.webp&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;.bmp&#34;</span>, <span style="color:#e6db74">&#34;.tif&#34;</span>, <span style="color:#e6db74">&#34;.tiff&#34;</span>, <span style="color:#e6db74">&#34;.gif&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>SESSION <span style="color:#f92672">=</span> requests<span style="color:#f92672">.</span>Session()
+</span></span><span style="display:flex;"><span>SESSION<span style="color:#f92672">.</span>headers<span style="color:#f92672">.</span>update({
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Authorization&#34;</span>: <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Bearer </span><span style="color:#e6db74">{</span>GITHUB_TOKEN<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;Accept&#34;</span>: <span style="color:#e6db74">&#34;application/vnd.github+json&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;X-GitHub-Api-Version&#34;</span>: <span style="color:#e6db74">&#34;2022-11-28&#34;</span>
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># GitHub 경로 및 API</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">github_api_path</span>(folder<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;&#34;</span>):
+</span></span><span style="display:flex;"><span>    folder <span style="color:#f92672">=</span> folder<span style="color:#f92672">.</span>replace(<span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\\</span><span style="color:#e6db74">&#34;</span>, <span style="color:#e6db74">&#34;/&#34;</span>)<span style="color:#f92672">.</span>strip(<span style="color:#e6db74">&#34;/&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> folder:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>API_BASE<span style="color:#e6db74">}</span><span style="color:#e6db74">/contents/</span><span style="color:#e6db74">{</span>quote(folder, safe<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;/&#39;</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>API_BASE<span style="color:#e6db74">}</span><span style="color:#e6db74">/contents&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_github_folders</span>():
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 브랜치의 전체 트리 조회</span>
+</span></span><span style="display:flex;"><span>    url <span style="color:#f92672">=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>API_BASE<span style="color:#e6db74">}</span><span style="color:#e6db74">/git/trees/</span><span style="color:#e6db74">{</span>quote(BRANCH, safe<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;&#39;</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    response <span style="color:#f92672">=</span> SESSION<span style="color:#f92672">.</span>get(
+</span></span><span style="display:flex;"><span>        url,
+</span></span><span style="display:flex;"><span>        params<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;recursive&#34;</span>: <span style="color:#ae81ff">1</span>},
+</span></span><span style="display:flex;"><span>        timeout<span style="color:#f92672">=</span><span style="color:#ae81ff">60</span>
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    response<span style="color:#f92672">.</span>raise_for_status()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    data <span style="color:#f92672">=</span> response<span style="color:#f92672">.</span>json()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> data<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;truncated&#34;</span>):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">RuntimeError</span>(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;GitHub 폴더 목록이 일부 생략되었습니다.&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    folders <span style="color:#f92672">=</span> sorted(
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            item[<span style="color:#e6db74">&#34;path&#34;</span>]
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> item <span style="color:#f92672">in</span> data<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;tree&#34;</span>, [])
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> item<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;type&#34;</span>) <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;tree&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        key<span style="color:#f92672">=</span>str<span style="color:#f92672">.</span>lower
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> [<span style="color:#e6db74">&#34;&#34;</span>] <span style="color:#f92672">+</span> folders
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">get_github_files</span>(folder):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 선택한 폴더에 있는 파일 목록 조회</span>
+</span></span><span style="display:flex;"><span>    response <span style="color:#f92672">=</span> SESSION<span style="color:#f92672">.</span>get(
+</span></span><span style="display:flex;"><span>        github_api_path(folder),
+</span></span><span style="display:flex;"><span>        params<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;ref&#34;</span>: BRANCH},
+</span></span><span style="display:flex;"><span>        timeout<span style="color:#f92672">=</span><span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    response<span style="color:#f92672">.</span>raise_for_status()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    data <span style="color:#f92672">=</span> response<span style="color:#f92672">.</span>json()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> isinstance(data, list):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">RuntimeError</span>(<span style="color:#e6db74">&#34;폴더 목록을 가져올 수 없습니다.&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    files <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;name&#34;</span>: item[<span style="color:#e6db74">&#34;name&#34;</span>],
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;path&#34;</span>: item[<span style="color:#e6db74">&#34;path&#34;</span>],
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;size&#34;</span>: item<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;size&#34;</span>, <span style="color:#ae81ff">0</span>),
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;sha&#34;</span>: item<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;sha&#34;</span>, <span style="color:#e6db74">&#34;&#34;</span>)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> item <span style="color:#f92672">in</span> data
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> item<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;type&#34;</span>) <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;file&#34;</span>
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> sorted(
+</span></span><span style="display:flex;"><span>        files,
+</span></span><span style="display:flex;"><span>        key<span style="color:#f92672">=</span><span style="color:#66d9ef">lambda</span> x: x[<span style="color:#e6db74">&#34;name&#34;</span>]<span style="color:#f92672">.</span>lower()
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 이미지 업로드</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">upload_image</span>(file_path, github_folder):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    file_path <span style="color:#f92672">=</span> Path(file_path)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> file_path<span style="color:#f92672">.</span>is_file():
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">FileNotFoundError</span>(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;파일이 없습니다: </span><span style="color:#e6db74">{</span>file_path<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    file_name <span style="color:#f92672">=</span> file_path<span style="color:#f92672">.</span>name
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    github_folder <span style="color:#f92672">=</span> (
+</span></span><span style="display:flex;"><span>        github_folder<span style="color:#f92672">.</span>replace(<span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\\</span><span style="color:#e6db74">&#34;</span>, <span style="color:#e6db74">&#34;/&#34;</span>)<span style="color:#f92672">.</span>strip(<span style="color:#e6db74">&#34;/&#34;</span>)
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    repo_path <span style="color:#f92672">=</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>github_folder<span style="color:#e6db74">}</span><span style="color:#e6db74">/</span><span style="color:#e6db74">{</span>file_name<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> github_folder <span style="color:#66d9ef">else</span> file_name
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    encoded_path <span style="color:#f92672">=</span> quote(repo_path, safe<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;/&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    api_url <span style="color:#f92672">=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>API_BASE<span style="color:#e6db74">}</span><span style="color:#e6db74">/contents/</span><span style="color:#e6db74">{</span>encoded_path<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">with</span> open(file_path, <span style="color:#e6db74">&#34;rb&#34;</span>) <span style="color:#66d9ef">as</span> f:
+</span></span><span style="display:flex;"><span>        content <span style="color:#f92672">=</span> base64<span style="color:#f92672">.</span>b64encode(
+</span></span><span style="display:flex;"><span>            f<span style="color:#f92672">.</span>read()
+</span></span><span style="display:flex;"><span>        )<span style="color:#f92672">.</span>decode(<span style="color:#e6db74">&#34;utf-8&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    data <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;message&#34;</span>: <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Upload </span><span style="color:#e6db74">{</span>file_name<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;content&#34;</span>: content,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;branch&#34;</span>: BRANCH
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 동일 파일이 존재하면 SHA를 전달하여 덮어쓰기</span>
+</span></span><span style="display:flex;"><span>    existing <span style="color:#f92672">=</span> SESSION<span style="color:#f92672">.</span>get(
+</span></span><span style="display:flex;"><span>        api_url,
+</span></span><span style="display:flex;"><span>        params<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;ref&#34;</span>: BRANCH},
+</span></span><span style="display:flex;"><span>        timeout<span style="color:#f92672">=</span><span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> existing<span style="color:#f92672">.</span>status_code <span style="color:#f92672">==</span> <span style="color:#ae81ff">200</span>:
+</span></span><span style="display:flex;"><span>        existing_data <span style="color:#f92672">=</span> existing<span style="color:#f92672">.</span>json()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> existing_data<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;type&#34;</span>) <span style="color:#f92672">!=</span> <span style="color:#e6db74">&#34;file&#34;</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">RuntimeError</span>(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;동일한 이름의 폴더가 존재합니다.&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        data[<span style="color:#e6db74">&#34;sha&#34;</span>] <span style="color:#f92672">=</span> existing_data[<span style="color:#e6db74">&#34;sha&#34;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">elif</span> existing<span style="color:#f92672">.</span>status_code <span style="color:#f92672">!=</span> <span style="color:#ae81ff">404</span>:
+</span></span><span style="display:flex;"><span>        existing<span style="color:#f92672">.</span>raise_for_status()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    response <span style="color:#f92672">=</span> SESSION<span style="color:#f92672">.</span>put(
+</span></span><span style="display:flex;"><span>        api_url,
+</span></span><span style="display:flex;"><span>        json<span style="color:#f92672">=</span>data,
+</span></span><span style="display:flex;"><span>        timeout<span style="color:#f92672">=</span><span style="color:#ae81ff">60</span>
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    response<span style="color:#f92672">.</span>raise_for_status()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    image_url <span style="color:#f92672">=</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;https://raw.githubusercontent.com/&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>OWNER<span style="color:#e6db74">}</span><span style="color:#e6db74">/</span><span style="color:#e6db74">{</span>REPO<span style="color:#e6db74">}</span><span style="color:#e6db74">/refs/heads/&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>BRANCH<span style="color:#e6db74">}</span><span style="color:#e6db74">/</span><span style="color:#e6db74">{</span>encoded_path<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> image_url
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># GUI 프로그램</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">GithubUploader</span>:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(self, root):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>root <span style="color:#f92672">=</span> root
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>root<span style="color:#f92672">.</span>title(<span style="color:#e6db74">&#34;GitHub 이미지 업로드&#34;</span>)
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>root<span style="color:#f92672">.</span>geometry(<span style="color:#e6db74">&#34;900x720&#34;</span>)
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>root<span style="color:#f92672">.</span>minsize(<span style="color:#ae81ff">700</span>, <span style="color:#ae81ff">550</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_folder <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_files <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_files <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>folders <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>visible_folders <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>create_ui()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># 실행 즉시 GitHub 폴더 목록 표시</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>load_folders()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">create_ui</span>(self):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        main <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Frame(self<span style="color:#f92672">.</span>root, padding<span style="color:#f92672">=</span><span style="color:#ae81ff">15</span>)
+</span></span><span style="display:flex;"><span>        main<span style="color:#f92672">.</span>pack(fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;both&#34;</span>, expand<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># ====================================</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># 1. GitHub 폴더 선택</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># ====================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ttk<span style="color:#f92672">.</span>Label(
+</span></span><span style="display:flex;"><span>            main,
+</span></span><span style="display:flex;"><span>            text<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;1. GitHub 업로드 폴더 선택&#34;</span>,
+</span></span><span style="display:flex;"><span>            font<span style="color:#f92672">=</span>(<span style="color:#e6db74">&#34;맑은 고딕&#34;</span>, <span style="color:#ae81ff">12</span>, <span style="color:#e6db74">&#34;bold&#34;</span>)
+</span></span><span style="display:flex;"><span>        )<span style="color:#f92672">.</span>pack(anchor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;w&#34;</span>, pady<span style="color:#f92672">=</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">8</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ttk<span style="color:#f92672">.</span>Label(
+</span></span><span style="display:flex;"><span>            main,
+</span></span><span style="display:flex;"><span>            text<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;저장소: </span><span style="color:#e6db74">{</span>OWNER<span style="color:#e6db74">}</span><span style="color:#e6db74">/</span><span style="color:#e6db74">{</span>REPO<span style="color:#e6db74">}</span><span style="color:#e6db74"> | 브랜치: </span><span style="color:#e6db74">{</span>BRANCH<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        )<span style="color:#f92672">.</span>pack(anchor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;w&#34;</span>, pady<span style="color:#f92672">=</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">5</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>search_var <span style="color:#f92672">=</span> tk<span style="color:#f92672">.</span>StringVar()
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>search_var<span style="color:#f92672">.</span>trace_add(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;write&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">lambda</span> <span style="color:#f92672">*</span>args: self<span style="color:#f92672">.</span>filter_folders()
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ttk<span style="color:#f92672">.</span>Entry(
+</span></span><span style="display:flex;"><span>            main,
+</span></span><span style="display:flex;"><span>            textvariable<span style="color:#f92672">=</span>self<span style="color:#f92672">.</span>search_var
+</span></span><span style="display:flex;"><span>        )<span style="color:#f92672">.</span>pack(fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;x&#34;</span>, pady<span style="color:#f92672">=</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">5</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        folder_frame <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Frame(main)
+</span></span><span style="display:flex;"><span>        folder_frame<span style="color:#f92672">.</span>pack(fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;x&#34;</span>, pady<span style="color:#f92672">=</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">10</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        folder_scroll <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Scrollbar(folder_frame)
+</span></span><span style="display:flex;"><span>        folder_scroll<span style="color:#f92672">.</span>pack(side<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;right&#34;</span>, fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;y&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>folder_list <span style="color:#f92672">=</span> tk<span style="color:#f92672">.</span>Listbox(
+</span></span><span style="display:flex;"><span>            folder_frame,
+</span></span><span style="display:flex;"><span>            height<span style="color:#f92672">=</span><span style="color:#ae81ff">7</span>,
+</span></span><span style="display:flex;"><span>            font<span style="color:#f92672">=</span>(<span style="color:#e6db74">&#34;맑은 고딕&#34;</span>, <span style="color:#ae81ff">10</span>),
+</span></span><span style="display:flex;"><span>            exportselection<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>,
+</span></span><span style="display:flex;"><span>            yscrollcommand<span style="color:#f92672">=</span>folder_scroll<span style="color:#f92672">.</span>set
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>folder_list<span style="color:#f92672">.</span>pack(
+</span></span><span style="display:flex;"><span>            side<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;left&#34;</span>,
+</span></span><span style="display:flex;"><span>            fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;both&#34;</span>,
+</span></span><span style="display:flex;"><span>            expand<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        folder_scroll<span style="color:#f92672">.</span>config(
+</span></span><span style="display:flex;"><span>            command<span style="color:#f92672">=</span>self<span style="color:#f92672">.</span>folder_list<span style="color:#f92672">.</span>yview
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>folder_list<span style="color:#f92672">.</span>bind(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;&lt;&lt;ListboxSelect&gt;&gt;&#34;</span>,
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>on_folder_select
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>folder_list<span style="color:#f92672">.</span>bind(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;&lt;Double-Button-1&gt;&#34;</span>,
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>on_folder_select
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># ====================================</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># 2. GitHub 기존 파일 리스트</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># ====================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ttk<span style="color:#f92672">.</span>Label(
+</span></span><span style="display:flex;"><span>            main,
+</span></span><span style="display:flex;"><span>            text<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;2. 선택한 GitHub 폴더의 기존 파일 목록&#34;</span>,
+</span></span><span style="display:flex;"><span>            font<span style="color:#f92672">=</span>(<span style="color:#e6db74">&#34;맑은 고딕&#34;</span>, <span style="color:#ae81ff">12</span>, <span style="color:#e6db74">&#34;bold&#34;</span>)
+</span></span><span style="display:flex;"><span>        )<span style="color:#f92672">.</span>pack(anchor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;w&#34;</span>, pady<span style="color:#f92672">=</span>(<span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">8</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_info <span style="color:#f92672">=</span> tk<span style="color:#f92672">.</span>StringVar(
+</span></span><span style="display:flex;"><span>            value<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;GitHub 폴더를 선택하세요.&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ttk<span style="color:#f92672">.</span>Label(
+</span></span><span style="display:flex;"><span>            main,
+</span></span><span style="display:flex;"><span>            textvariable<span style="color:#f92672">=</span>self<span style="color:#f92672">.</span>github_info
+</span></span><span style="display:flex;"><span>        )<span style="color:#f92672">.</span>pack(anchor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;w&#34;</span>, pady<span style="color:#f92672">=</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">5</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        github_frame <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Frame(main)
+</span></span><span style="display:flex;"><span>        github_frame<span style="color:#f92672">.</span>pack(
+</span></span><span style="display:flex;"><span>            fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;both&#34;</span>,
+</span></span><span style="display:flex;"><span>            expand<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>,
+</span></span><span style="display:flex;"><span>            pady<span style="color:#f92672">=</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">10</span>)
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_tree <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Treeview(
+</span></span><span style="display:flex;"><span>            github_frame,
+</span></span><span style="display:flex;"><span>            columns<span style="color:#f92672">=</span>(<span style="color:#e6db74">&#34;name&#34;</span>, <span style="color:#e6db74">&#34;size&#34;</span>),
+</span></span><span style="display:flex;"><span>            show<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;headings&#34;</span>,
+</span></span><span style="display:flex;"><span>            height<span style="color:#f92672">=</span><span style="color:#ae81ff">8</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_tree<span style="color:#f92672">.</span>heading(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>            text<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;GitHub 파일명&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_tree<span style="color:#f92672">.</span>heading(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;size&#34;</span>,
+</span></span><span style="display:flex;"><span>            text<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;크기 (KB)&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_tree<span style="color:#f92672">.</span>column(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>            width<span style="color:#f92672">=</span><span style="color:#ae81ff">550</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_tree<span style="color:#f92672">.</span>column(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;size&#34;</span>,
+</span></span><span style="display:flex;"><span>            width<span style="color:#f92672">=</span><span style="color:#ae81ff">100</span>,
+</span></span><span style="display:flex;"><span>            anchor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;e&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        github_scroll <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Scrollbar(
+</span></span><span style="display:flex;"><span>            github_frame,
+</span></span><span style="display:flex;"><span>            orient<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;vertical&#34;</span>,
+</span></span><span style="display:flex;"><span>            command<span style="color:#f92672">=</span>self<span style="color:#f92672">.</span>github_tree<span style="color:#f92672">.</span>yview
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_tree<span style="color:#f92672">.</span>configure(
+</span></span><span style="display:flex;"><span>            yscrollcommand<span style="color:#f92672">=</span>github_scroll<span style="color:#f92672">.</span>set
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_tree<span style="color:#f92672">.</span>pack(
+</span></span><span style="display:flex;"><span>            side<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;left&#34;</span>,
+</span></span><span style="display:flex;"><span>            fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;both&#34;</span>,
+</span></span><span style="display:flex;"><span>            expand<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        github_scroll<span style="color:#f92672">.</span>pack(
+</span></span><span style="display:flex;"><span>            side<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;right&#34;</span>,
+</span></span><span style="display:flex;"><span>            fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;y&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># ====================================</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># 3. 로컬 이미지 선택</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># ====================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ttk<span style="color:#f92672">.</span>Label(
+</span></span><span style="display:flex;"><span>            main,
+</span></span><span style="display:flex;"><span>            text<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;3. 업로드할 로컬 이미지 선택&#34;</span>,
+</span></span><span style="display:flex;"><span>            font<span style="color:#f92672">=</span>(<span style="color:#e6db74">&#34;맑은 고딕&#34;</span>, <span style="color:#ae81ff">12</span>, <span style="color:#e6db74">&#34;bold&#34;</span>)
+</span></span><span style="display:flex;"><span>        )<span style="color:#f92672">.</span>pack(anchor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;w&#34;</span>, pady<span style="color:#f92672">=</span>(<span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">8</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        select_frame <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Frame(main)
+</span></span><span style="display:flex;"><span>        select_frame<span style="color:#f92672">.</span>pack(fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;x&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>select_button <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Button(
+</span></span><span style="display:flex;"><span>            select_frame,
+</span></span><span style="display:flex;"><span>            text<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;로컬 이미지 선택 (다중 선택)&#34;</span>,
+</span></span><span style="display:flex;"><span>            command<span style="color:#f92672">=</span>self<span style="color:#f92672">.</span>select_local_files,
+</span></span><span style="display:flex;"><span>            state<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;disabled&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>select_button<span style="color:#f92672">.</span>pack(side<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;left&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_info <span style="color:#f92672">=</span> tk<span style="color:#f92672">.</span>StringVar(
+</span></span><span style="display:flex;"><span>            value<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;선택된 파일 없음&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ttk<span style="color:#f92672">.</span>Label(
+</span></span><span style="display:flex;"><span>            select_frame,
+</span></span><span style="display:flex;"><span>            textvariable<span style="color:#f92672">=</span>self<span style="color:#f92672">.</span>local_info
+</span></span><span style="display:flex;"><span>        )<span style="color:#f92672">.</span>pack(side<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;left&#34;</span>, padx<span style="color:#f92672">=</span><span style="color:#ae81ff">15</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        local_frame <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Frame(main)
+</span></span><span style="display:flex;"><span>        local_frame<span style="color:#f92672">.</span>pack(
+</span></span><span style="display:flex;"><span>            fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;both&#34;</span>,
+</span></span><span style="display:flex;"><span>            expand<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>,
+</span></span><span style="display:flex;"><span>            pady<span style="color:#f92672">=</span><span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_tree <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Treeview(
+</span></span><span style="display:flex;"><span>            local_frame,
+</span></span><span style="display:flex;"><span>            columns<span style="color:#f92672">=</span>(<span style="color:#e6db74">&#34;name&#34;</span>, <span style="color:#e6db74">&#34;size&#34;</span>),
+</span></span><span style="display:flex;"><span>            show<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;headings&#34;</span>,
+</span></span><span style="display:flex;"><span>            height<span style="color:#f92672">=</span><span style="color:#ae81ff">6</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_tree<span style="color:#f92672">.</span>heading(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>            text<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;업로드할 로컬 파일&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_tree<span style="color:#f92672">.</span>heading(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;size&#34;</span>,
+</span></span><span style="display:flex;"><span>            text<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;크기 (KB)&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_tree<span style="color:#f92672">.</span>column(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;name&#34;</span>,
+</span></span><span style="display:flex;"><span>            width<span style="color:#f92672">=</span><span style="color:#ae81ff">550</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_tree<span style="color:#f92672">.</span>column(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;size&#34;</span>,
+</span></span><span style="display:flex;"><span>            width<span style="color:#f92672">=</span><span style="color:#ae81ff">100</span>,
+</span></span><span style="display:flex;"><span>            anchor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;e&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_tree<span style="color:#f92672">.</span>pack(
+</span></span><span style="display:flex;"><span>            fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;both&#34;</span>,
+</span></span><span style="display:flex;"><span>            expand<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># ====================================</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># 업로드 버튼 / 상태</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># ====================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>upload_button <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Button(
+</span></span><span style="display:flex;"><span>            main,
+</span></span><span style="display:flex;"><span>            text<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;선택한 이미지 GitHub 업로드 시작&#34;</span>,
+</span></span><span style="display:flex;"><span>            command<span style="color:#f92672">=</span>self<span style="color:#f92672">.</span>start_upload,
+</span></span><span style="display:flex;"><span>            state<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;disabled&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>upload_button<span style="color:#f92672">.</span>pack(
+</span></span><span style="display:flex;"><span>            fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;x&#34;</span>,
+</span></span><span style="display:flex;"><span>            pady<span style="color:#f92672">=</span>(<span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">10</span>)
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>progress <span style="color:#f92672">=</span> ttk<span style="color:#f92672">.</span>Progressbar(
+</span></span><span style="display:flex;"><span>            main,
+</span></span><span style="display:flex;"><span>            mode<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;determinate&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>progress<span style="color:#f92672">.</span>pack(fill<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;x&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>status_var <span style="color:#f92672">=</span> tk<span style="color:#f92672">.</span>StringVar(
+</span></span><span style="display:flex;"><span>            value<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;GitHub 폴더를 선택하세요.&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ttk<span style="color:#f92672">.</span>Label(
+</span></span><span style="display:flex;"><span>            main,
+</span></span><span style="display:flex;"><span>            textvariable<span style="color:#f92672">=</span>self<span style="color:#f92672">.</span>status_var
+</span></span><span style="display:flex;"><span>        )<span style="color:#f92672">.</span>pack(anchor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;w&#34;</span>, pady<span style="color:#f92672">=</span>(<span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">0</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ========================================</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># GitHub 폴더 목록</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ========================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">load_folders</span>(self):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>status_var<span style="color:#f92672">.</span>set(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;GitHub 폴더 목록 조회 중...&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>root<span style="color:#f92672">.</span>update_idletasks()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>folders <span style="color:#f92672">=</span> get_github_folders()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>filter_folders()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>status_var<span style="color:#f92672">.</span>set(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;GitHub 폴더 </span><span style="color:#e6db74">{</span>len(self<span style="color:#f92672">.</span>folders)<span style="color:#e6db74">}</span><span style="color:#e6db74">개 조회 완료&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">Exception</span> <span style="color:#66d9ef">as</span> e:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            messagebox<span style="color:#f92672">.</span>showerror(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;GitHub 오류&#34;</span>,
+</span></span><span style="display:flex;"><span>                str(e)
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>status_var<span style="color:#f92672">.</span>set(<span style="color:#e6db74">&#34;폴더 조회 실패&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">filter_folders</span>(self):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        keyword <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>search_var<span style="color:#f92672">.</span>get()<span style="color:#f92672">.</span>lower()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>folder_list<span style="color:#f92672">.</span>delete(<span style="color:#ae81ff">0</span>, tk<span style="color:#f92672">.</span>END)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>visible_folders <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> folder <span style="color:#f92672">in</span> self<span style="color:#f92672">.</span>folders:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            name <span style="color:#f92672">=</span> folder <span style="color:#66d9ef">if</span> folder <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;(저장소 루트)&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> keyword <span style="color:#f92672">in</span> name<span style="color:#f92672">.</span>lower():
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                self<span style="color:#f92672">.</span>visible_folders<span style="color:#f92672">.</span>append(folder)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                self<span style="color:#f92672">.</span>folder_list<span style="color:#f92672">.</span>insert(
+</span></span><span style="display:flex;"><span>                    tk<span style="color:#f92672">.</span>END,
+</span></span><span style="display:flex;"><span>                    name
+</span></span><span style="display:flex;"><span>                )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ========================================</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># GitHub 폴더 선택 후 파일 목록 표시</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ========================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">on_folder_select</span>(self, event<span style="color:#f92672">=</span><span style="color:#66d9ef">None</span>):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        indexes <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>folder_list<span style="color:#f92672">.</span>curselection()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> indexes:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        selected_folder <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>visible_folders[
+</span></span><span style="display:flex;"><span>            indexes[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>github_folder <span style="color:#f92672">==</span> selected_folder:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>github_folder <span style="color:#f92672">=</span> selected_folder
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># 폴더가 바뀌면 로컬 선택 목록 초기화</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_files <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> item <span style="color:#f92672">in</span> self<span style="color:#f92672">.</span>local_tree<span style="color:#f92672">.</span>get_children():
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>local_tree<span style="color:#f92672">.</span>delete(item)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_info<span style="color:#f92672">.</span>set(<span style="color:#e6db74">&#34;선택된 파일 없음&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>select_button<span style="color:#f92672">.</span>config(state<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;disabled&#34;</span>)
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>upload_button<span style="color:#f92672">.</span>config(state<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;disabled&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>show_github_files()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">show_github_files</span>(self):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> item <span style="color:#f92672">in</span> self<span style="color:#f92672">.</span>github_tree<span style="color:#f92672">.</span>get_children():
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>github_tree<span style="color:#f92672">.</span>delete(item)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        folder_name <span style="color:#f92672">=</span> (
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>github_folder
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>github_folder
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;(저장소 루트)&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>status_var<span style="color:#f92672">.</span>set(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;GitHub 파일 목록 조회 중...&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>root<span style="color:#f92672">.</span>update_idletasks()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>github_files <span style="color:#f92672">=</span> get_github_files(
+</span></span><span style="display:flex;"><span>                self<span style="color:#f92672">.</span>github_folder
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> file <span style="color:#f92672">in</span> self<span style="color:#f92672">.</span>github_files:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                self<span style="color:#f92672">.</span>github_tree<span style="color:#f92672">.</span>insert(
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>                    tk<span style="color:#f92672">.</span>END,
+</span></span><span style="display:flex;"><span>                    values<span style="color:#f92672">=</span>(
+</span></span><span style="display:flex;"><span>                        file[<span style="color:#e6db74">&#34;name&#34;</span>],
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">f</span><span style="color:#e6db74">&#39;</span><span style="color:#e6db74">{</span>file[<span style="color:#e6db74">&#34;size&#34;</span>] <span style="color:#f92672">/</span> <span style="color:#ae81ff">1024</span><span style="color:#e6db74">:</span><span style="color:#e6db74">,.1f</span><span style="color:#e6db74">}</span><span style="color:#e6db74">&#39;</span>
+</span></span><span style="display:flex;"><span>                    )
+</span></span><span style="display:flex;"><span>                )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>github_info<span style="color:#f92672">.</span>set(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;폴더: </span><span style="color:#e6db74">{</span>folder_name<span style="color:#e6db74">}</span><span style="color:#e6db74"> | &#34;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;기존 파일: </span><span style="color:#e6db74">{</span>len(self<span style="color:#f92672">.</span>github_files)<span style="color:#e6db74">}</span><span style="color:#e6db74">개&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>select_button<span style="color:#f92672">.</span>config(state<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;normal&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>status_var<span style="color:#f92672">.</span>set(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;로컬 이미지 파일을 선택하세요.&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">Exception</span> <span style="color:#66d9ef">as</span> e:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            messagebox<span style="color:#f92672">.</span>showerror(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;파일 목록 조회 오류&#34;</span>,
+</span></span><span style="display:flex;"><span>                str(e)
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>github_info<span style="color:#f92672">.</span>set(<span style="color:#e6db74">&#34;파일 조회 실패&#34;</span>)
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>status_var<span style="color:#f92672">.</span>set(<span style="color:#e6db74">&#34;GitHub 파일 조회 실패&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ========================================</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 로컬 이미지 다중 선택</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ========================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">select_local_files</span>(self):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        files <span style="color:#f92672">=</span> filedialog<span style="color:#f92672">.</span>askopenfilenames(
+</span></span><span style="display:flex;"><span>            title<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;GitHub에 업로드할 이미지 선택&#34;</span>,
+</span></span><span style="display:flex;"><span>            filetypes<span style="color:#f92672">=</span>[
+</span></span><span style="display:flex;"><span>                (
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;이미지 파일&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;*.jpg *.jpeg *.png *.webp &#34;</span>
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;*.bmp *.tif *.tiff *.gif&#34;</span>
+</span></span><span style="display:flex;"><span>                ),
+</span></span><span style="display:flex;"><span>                (<span style="color:#e6db74">&#34;모든 파일&#34;</span>, <span style="color:#e6db74">&#34;*.*&#34;</span>)
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            parent<span style="color:#f92672">=</span>self<span style="color:#f92672">.</span>root
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> files:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_files <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>            Path(file)
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> file <span style="color:#f92672">in</span> files
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> item <span style="color:#f92672">in</span> self<span style="color:#f92672">.</span>local_tree<span style="color:#f92672">.</span>get_children():
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>local_tree<span style="color:#f92672">.</span>delete(item)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> file <span style="color:#f92672">in</span> self<span style="color:#f92672">.</span>local_files:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            size <span style="color:#f92672">=</span> file<span style="color:#f92672">.</span>stat()<span style="color:#f92672">.</span>st_size <span style="color:#f92672">/</span> <span style="color:#ae81ff">1024</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>local_tree<span style="color:#f92672">.</span>insert(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>                tk<span style="color:#f92672">.</span>END,
+</span></span><span style="display:flex;"><span>                values<span style="color:#f92672">=</span>(
+</span></span><span style="display:flex;"><span>                    file<span style="color:#f92672">.</span>name,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>size<span style="color:#e6db74">:</span><span style="color:#e6db74">,.1f</span><span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>                )
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>local_info<span style="color:#f92672">.</span>set(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;선택된 이미지: </span><span style="color:#e6db74">{</span>len(self<span style="color:#f92672">.</span>local_files)<span style="color:#e6db74">}</span><span style="color:#e6db74">개&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>upload_button<span style="color:#f92672">.</span>config(state<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;normal&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>status_var<span style="color:#f92672">.</span>set(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;이미지 선택 완료. 업로드를 시작하세요.&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ========================================</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 업로드 실행</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ========================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">start_upload</span>(self):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>github_folder <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>            messagebox<span style="color:#f92672">.</span>showwarning(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;확인&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;GitHub 폴더를 선택하세요.&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> self<span style="color:#f92672">.</span>local_files:
+</span></span><span style="display:flex;"><span>            messagebox<span style="color:#f92672">.</span>showwarning(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;확인&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;업로드할 로컬 이미지를 선택하세요.&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># 기존 GitHub 파일명과 비교</span>
+</span></span><span style="display:flex;"><span>        existing_names <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>            file[<span style="color:#e6db74">&#34;name&#34;</span>]
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> file <span style="color:#f92672">in</span> self<span style="color:#f92672">.</span>github_files
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        duplicates <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>            file<span style="color:#f92672">.</span>name
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> file <span style="color:#f92672">in</span> self<span style="color:#f92672">.</span>local_files
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> file<span style="color:#f92672">.</span>name <span style="color:#f92672">in</span> existing_names
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> duplicates:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            answer <span style="color:#f92672">=</span> messagebox<span style="color:#f92672">.</span>askyesno(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;기존 파일 덮어쓰기&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;동일한 파일명 </span><span style="color:#e6db74">{</span>len(duplicates)<span style="color:#e6db74">}</span><span style="color:#e6db74">개가 &#34;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;존재합니다.</span><span style="color:#ae81ff">\n\n</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;기존 파일을 덮어쓰시겠습니까?&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> answer:
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        total <span style="color:#f92672">=</span> len(self<span style="color:#f92672">.</span>local_files)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>progress[<span style="color:#e6db74">&#34;maximum&#34;</span>] <span style="color:#f92672">=</span> total
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>progress[<span style="color:#e6db74">&#34;value&#34;</span>] <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>upload_button<span style="color:#f92672">.</span>config(state<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;disabled&#34;</span>)
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>select_button<span style="color:#f92672">.</span>config(state<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;disabled&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        success_list <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>        fail_list <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        print()
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">&#34;=&#34;</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">60</span>)
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;GitHub 업로드 폴더: </span><span style="color:#e6db74">{</span>self<span style="color:#f92672">.</span>github_folder<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;업로드 대상: </span><span style="color:#e6db74">{</span>total<span style="color:#e6db74">}</span><span style="color:#e6db74">개&#34;</span>)
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">&#34;=&#34;</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">60</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> idx, file <span style="color:#f92672">in</span> enumerate(self<span style="color:#f92672">.</span>local_files, <span style="color:#ae81ff">1</span>):
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>status_var<span style="color:#f92672">.</span>set(
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;업로드 중... [</span><span style="color:#e6db74">{</span>idx<span style="color:#e6db74">}</span><span style="color:#e6db74">/</span><span style="color:#e6db74">{</span>total<span style="color:#e6db74">}</span><span style="color:#e6db74">] </span><span style="color:#e6db74">{</span>file<span style="color:#f92672">.</span>name<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>root<span style="color:#f92672">.</span>update_idletasks()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                url <span style="color:#f92672">=</span> upload_image(
+</span></span><span style="display:flex;"><span>                    file,
+</span></span><span style="display:flex;"><span>                    self<span style="color:#f92672">.</span>github_folder
+</span></span><span style="display:flex;"><span>                )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                success_list<span style="color:#f92672">.</span>append(
+</span></span><span style="display:flex;"><span>                    (file<span style="color:#f92672">.</span>name, url)
+</span></span><span style="display:flex;"><span>                )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;[성공] </span><span style="color:#e6db74">{</span>file<span style="color:#f92672">.</span>name<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>                print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;  </span><span style="color:#e6db74">{</span>url<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">Exception</span> <span style="color:#66d9ef">as</span> e:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                fail_list<span style="color:#f92672">.</span>append(
+</span></span><span style="display:flex;"><span>                    (file<span style="color:#f92672">.</span>name, str(e))
+</span></span><span style="display:flex;"><span>                )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;[실패] </span><span style="color:#e6db74">{</span>file<span style="color:#f92672">.</span>name<span style="color:#e6db74">}</span><span style="color:#e6db74">: </span><span style="color:#e6db74">{</span>e<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>progress[<span style="color:#e6db74">&#34;value&#34;</span>] <span style="color:#f92672">=</span> idx
+</span></span><span style="display:flex;"><span>            self<span style="color:#f92672">.</span>root<span style="color:#f92672">.</span>update_idletasks()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        print()
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">&#34;=&#34;</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">60</span>)
+</span></span><span style="display:flex;"><span>        print(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;업로드 완료 | &#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;성공: </span><span style="color:#e6db74">{</span>len(success_list)<span style="color:#e6db74">}</span><span style="color:#e6db74">개 | &#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;실패: </span><span style="color:#e6db74">{</span>len(fail_list)<span style="color:#e6db74">}</span><span style="color:#e6db74">개&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">&#34;=&#34;</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">60</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> fail_list:
+</span></span><span style="display:flex;"><span>            print(<span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">[업로드 실패 파일]&#34;</span>)
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">for</span> name, error <span style="color:#f92672">in</span> fail_list:
+</span></span><span style="display:flex;"><span>                print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>name<span style="color:#e6db74">}</span><span style="color:#e6db74">: </span><span style="color:#e6db74">{</span>error<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>status_var<span style="color:#f92672">.</span>set(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;업로드 완료 | 성공 </span><span style="color:#e6db74">{</span>len(success_list)<span style="color:#e6db74">}</span><span style="color:#e6db74">개 &#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;| 실패 </span><span style="color:#e6db74">{</span>len(fail_list)<span style="color:#e6db74">}</span><span style="color:#e6db74">개&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        messagebox<span style="color:#f92672">.</span>showinfo(
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34;업로드 결과&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;전체: </span><span style="color:#e6db74">{</span>total<span style="color:#e6db74">}</span><span style="color:#e6db74">개</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;성공: </span><span style="color:#e6db74">{</span>len(success_list)<span style="color:#e6db74">}</span><span style="color:#e6db74">개</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;실패: </span><span style="color:#e6db74">{</span>len(fail_list)<span style="color:#e6db74">}</span><span style="color:#e6db74">개&#34;</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>select_button<span style="color:#f92672">.</span>config(state<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;normal&#34;</span>)
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>upload_button<span style="color:#f92672">.</span>config(state<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;normal&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># GitHub 기존 파일 리스트 새로고침</span>
+</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>show_github_files()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 메인 실행</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ============================================</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> __name__ <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;__main__&#34;</span>:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> GITHUB_TOKEN:
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">&#34;GITHUB_TOKEN 환경변수가 설정되지 않았습니다.&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">SystemExit</span>(<span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    root <span style="color:#f92672">=</span> tk<span style="color:#f92672">.</span>Tk()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    app <span style="color:#f92672">=</span> GithubUploader(root)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    root<span style="color:#f92672">.</span>mainloop()
 </span></span></code></pre></div><p>끝.</p>
 
         
