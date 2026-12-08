@@ -24,6 +24,7 @@
 
 :root {
   --appbar-height: 54px;
+  --drawer-width: 180px;
   color-scheme: dark;
   --bg: #181818;
   --card-text-bg: #1f1f1f;
@@ -383,7 +384,7 @@ ul li::marker {
   top: var(--appbar-height);
   bottom: 0;
   left: 0;
-  width: min(280px, 90vw);
+  width: min(var(--drawer-width), 90vw);
   visibility: hidden;
   background: #151515;
   border-right: 1px solid #222;
@@ -485,7 +486,7 @@ ul li::marker {
   }
 
   main.page, .bottom-spacer {
-    margin-left: 280px;
+    margin-left: var(--drawer-width);
   }
 
   .appbar .menu-btn, .drawer-header, .drawer-overlay {
