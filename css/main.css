@@ -2261,3 +2261,21 @@ thead th,
     font-size: 26px;
   }
 }
+
+@media (min-width: 1600px) {
+  .grid,
+  .page-header:has(~ .grid),
+  .page-filters:has(~ .grid) {
+    max-width: 1560px;
+  }
+
+  .post {
+    max-width: 1320px;
+  }
+
+  .post > .post-header,
+  .post > .post-content,
+  .post > .related-posts {
+    max-width: 1280px;
+  }
+}
