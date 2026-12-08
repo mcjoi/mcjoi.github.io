@@ -825,8 +825,13 @@ ul li::marker {
   cursor: pointer;
 }
 
+.grid,
+.page-header:has(~ .grid),
+.page-filters:has(~ .grid) {
+  max-width: 1020px;
+}
+
 .grid {
-  max-width: 1200px;
   margin: 0 auto;
   padding: 28px 20px 40px;
   display: grid;
@@ -2110,6 +2115,7 @@ html.gallery-unlocked .gallery-gate {
   border-color: var(--line-gray-muted);
 }
 
+.drawer,
 .post-card {
   border-color: var(--line-gray-muted);
 }
@@ -2265,10 +2271,7 @@ thead th,
 @media (min-width: 1600px) {
   .grid,
   .page-header:has(~ .grid),
-  .page-filters:has(~ .grid) {
-    max-width: 1560px;
-  }
-
+  .page-filters:has(~ .grid),
   .post {
     max-width: 1320px;
   }
