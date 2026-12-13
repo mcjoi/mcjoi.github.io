@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>pdf 파일 한장씩 쪼개서 저장하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/02993/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>pdf 파일 한장씩 쪼개서 저장하기</h1><div class="post-meta"><div class="post-meta-date"><span>2026-08-28</span></div></div></header>
+<div class="post-content"><h2>스캔</h2>
+<p>오늘 회사에서 서류를 여러장 스캔하는데, 각각 페이지마다 다른 곳으로 메일을 발송해야하는 일이었다. 스캔을 하고 보니, 한개의 파일로 바인딩이 되어있어서, acrobat으로 작업을 할까 하다가, 그냥 chatgpt 시켜서 스크립트를 짰더니, 음... 뭐 나쁘지 않다.</p>
+<h2>pypdf</h2>
+<p>뭔들 없겠느냐만, python 패키지는 찾는것도 일이다. AI덕분에 이제는 그냥 생각만 해도 되니 꽤나 편하다. 당장 써야하는 관계로 설계랄 것 없이 바로 돌릴 수 있는 형태로 만들었다.</p>
+<h3>여러 페이지의 pdf를 각 페이지 기준으로 저장</h3>
+<p>내가 써먹을 스크립트이다. 뭐 향후 사용을 위해 생각을 하자만 한도 끝도 없지만, 일단 필요한 건 바로 쓰기 편한 형태로 간다.</p>
+<pre><code class="language-python">from pypdf import PdfReader, PdfWriter
+import os
+
+input_pdf = &quot;1.pdf&quot;
+output_dir = &quot;split_pages&quot;
+
+os.makedirs(output_dir, exist_ok=True)
+
+reader = PdfReader(input_pdf)
+
+for i, page in enumerate(reader.pages, start=1):
+    writer = PdfWriter()
+    writer.add_page(page)
+
+    output_file = os.path.join(
+        output_dir,
+        f&quot;page_{i:03d}.pdf&quot;
+    )
+
+    with open(output_file, &quot;wb&quot;) as f:
+        writer.write(f)
+
+print(f&quot;완료: 총 {len(reader.pages)} 페이지 분리&quot;)
+</code></pre>
+<h3>선택한 페이지만 변환</h3>
+<p>선택한 페이지만 변환하는 옵션 정도는 있어야하겠다.</p>
+<pre><code class="language-python">from pathlib import Path
+import tkinter as tk
+from tkinter import filedialog, messagebox, simpledialog
+
+from pypdf import PdfReader, PdfWriter
+
+
+def parse_pages(value: str, total_pages: int) -&gt; list[int]:
+    pages: list[int] = []
+    for item in value.replace(&quot; &quot;, &quot;&quot;).split(&quot;,&quot;):
+        if not item:
+            raise ValueError(&quot;페이지 번호를 입력해 주세요.&quot;)
+        try:
+            if &quot;-&quot; in item:
+                parts = item.split(&quot;-&quot;)
+                if len(parts) != 2:
+                    raise ValueError
+                start, end = map(int, parts)
+                if start &gt; end:
+                    raise ValueError(f&quot;범위의 시작이 끝보다 큽니다: {item}&quot;)
+                selected = range(start, end + 1)
+            else:
+                selected = [int(item)]
+        except ValueError as exc:
+            if str(exc):
+                raise
+            raise ValueError(f&quot;잘못된 페이지 형식입니다: {item}&quot;) from exc
+        for page in selected:
+            if not 1 &lt;= page &lt;= total_pages:
+                raise ValueError(f&quot;{page}페이지는 범위를 벗어납니다. 1~{total_pages} 사이로 입력하세요.&quot;)
+            if page - 1 not in pages:
+                pages.append(page - 1)
+    return pages
+
+
+def main() -&gt; None:
+    root = tk.Tk()
+    root.withdraw()
+    input_file = filedialog.askopenfilename(
+        title=&quot;원본 PDF 선택&quot;, filetypes=[(&quot;PDF 파일&quot;, &quot;*.pdf&quot;)]
+    )
+    if not input_file:
+        root.destroy()
+        return
+    try:
+        reader = PdfReader(input_file)
+        if reader.is_encrypted and not reader.decrypt(&quot;&quot;):
+            raise ValueError(&quot;암호가 설정된 PDF는 처리할 수 없습니다.&quot;)
+        total_pages = len(reader.pages)
+        page_text = simpledialog.askstring(
+            &quot;페이지 선택&quot;,
+            f&quot;총 {total_pages}페이지입니다.\n추출할 페이지를 입력하세요.\n\n예: 1,3,5-8&quot;,
+            parent=root,
+        )
+        if page_text is None:
+            return
+        selected_pages = parse_pages(page_text, total_pages)
+        source = Path(input_file)
+        output_file = filedialog.asksaveasfilename(
+            title=&quot;선택한 페이지 저장&quot;,
+            initialdir=str(source.parent),
+            initialfile=f&quot;{source.stem}_selected.pdf&quot;,
+            defaultextension=&quot;.pdf&quot;,
+            filetypes=[(&quot;PDF 파일&quot;, &quot;*.pdf&quot;)],
+        )
+        if not output_file:
+            return
+        writer = PdfWriter()
+        for page_index in selected_pages:
+            writer.add_page(reader.pages[page_index])
+        with open(output_file, &quot;wb&quot;) as output:
+            writer.write(output)
+        messagebox.showinfo(&quot;완료&quot;, f&quot;{len(selected_pages)}개 페이지를 저장했습니다.\n{output_file}&quot;, parent=root)
+    except (ValueError, OSError) as exc:
+        messagebox.showerror(&quot;오류&quot;, str(exc), parent=root)
+    except Exception as exc:
+        messagebox.showerror(&quot;오류&quot;, f&quot;PDF 처리 중 오류가 발생했습니다.\n{exc}&quot;, parent=root)
+    finally:
+        root.destroy()
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<h3>합치기</h3>
+<p>분리를 하다보면 또 붙이는게 아쉬우니, 하는김에 같이 해둔다.</p>
+<pre><code class="language-python">from pypdf import PdfWriter
+
+files = [
+    &quot;01_표지.pdf&quot;,
+    &quot;02_본문.pdf&quot;,
+    &quot;03_첨부.pdf&quot;,
+]
+
+writer = PdfWriter()
+
+for file in files:
+    writer.append(file)
+
+with open(&quot;merged.pdf&quot;, &quot;wb&quot;) as f:
+    writer.write(f)
+</code></pre>
+<h3>jpg를 pdf로 변환</h3>
+<p>그냥 pdf로 출력(print) 하면 되지만, 그마저도 귀찮다.</p>
+<pre><code class="language-python">from PIL import Image
+
+imgname = &quot;계획&quot;
+
+image = Image.open(imgname + &quot;.jpg&quot;)
+image = image.convert(&quot;RGB&quot;)
+image.save(imgname + &quot;.pdf&quot;)
+
+print(&quot;완료&quot;)
+</code></pre>
+<h3>pdf를 jpg로 변환</h3>
+<p>반대로 pjf를 jpg 파일로 변환하는 기능 정도는 있어야겠지?</p>
+<pre><code class="language-python">from pathlib import Path
+import tkinter as tk
+from tkinter import filedialog, messagebox
+
+import pypdfium2 as pdfium
+
+
+DPI = 300
+JPEG_QUALITY = 100
+
+
+def pdf_to_jpg(pdf_path: str, output_dir: str, dpi: int = DPI) -&gt; list[Path]:
+    &quot;&quot;&quot;PDF의 모든 페이지를 JPG 파일로 변환하고 저장 경로 목록을 반환한다.&quot;&quot;&quot;
+    source = Path(pdf_path)
+    destination = Path(output_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+
+    document = pdfium.PdfDocument(str(source))
+    saved_files: list[Path] = []
+    scale = dpi / 72
+
+    try:
+        page_count = len(document)
+        if page_count == 0:
+            raise ValueError(&quot;페이지가 없는 PDF입니다.&quot;)
+
+        digits = max(3, len(str(page_count)))
+        for page_number in range(page_count):
+            page = document[page_number]
+            try:
+                bitmap = page.render(scale=scale)
+                image = bitmap.to_pil().convert(&quot;RGB&quot;)
+                output_file = destination / (
+                    f&quot;{source.stem}_page_{page_number + 1:0{digits}d}.jpg&quot;
+                )
+                image.save(output_file, &quot;JPEG&quot;, quality=JPEG_QUALITY, optimize=True)
+                image.close()
+                bitmap.close()
+                saved_files.append(output_file)
+            finally:
+                page.close()
+    finally:
+        document.close()
+
+    return saved_files
+
+
+def main() -&gt; None:
+    root = tk.Tk()
+    root.withdraw()
+
+    pdf_path = filedialog.askopenfilename(
+        title=&quot;JPG로 변환할 PDF 선택&quot;,
+        filetypes=[(&quot;PDF 파일&quot;, &quot;*.pdf&quot;)],
+    )
+    if not pdf_path:
+        root.destroy()
+        return
+
+    source = Path(pdf_path)
+    output_dir = filedialog.askdirectory(
+        title=&quot;JPG를 저장할 폴더 선택&quot;,
+        initialdir=str(source.parent),
+    )
+    if not output_dir:
+        root.destroy()
+        return
+
+    try:
+        saved_files = pdf_to_jpg(pdf_path, output_dir)
+        messagebox.showinfo(
+            &quot;변환 완료&quot;,
+            f&quot;총 {len(saved_files)}페이지를 JPG로 저장했습니다.\n\n{output_dir}&quot;,
+            parent=root,
+        )
+    except Exception as exc:
+        messagebox.showerror(
+            &quot;변환 실패&quot;,
+            f&quot;PDF를 JPG로 변환하는 중 오류가 발생했습니다.\n\n{exc}&quot;,
+            parent=root,
+        )
+    finally:
+        root.destroy()
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<h2>결론</h2>
+<p>프론트 엔드를 붙여서 여러형태의 작업을 자유자재로 하는 것도 생각해봤으나, 그게 무슨 의미인가. 그냥 그때 그때 AI로 만드는게 더 빠를 수 있다. 이걸 활용해서 무엇을 할 수 있을지 생각해봐야한다.
+그런데 왜 이 코드를 블로그에 적고 있는 거지?</p>
+<p>끝.</p>
+</div></article></main></body></html>

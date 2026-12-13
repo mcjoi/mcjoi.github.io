@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>ppt - 동일한 너비의 도형으로 페이지 분할하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01990/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>ppt - 동일한 너비의 도형으로 페이지 분할하기</h1><div class="post-meta"><div class="post-meta-date"><span>2025-02-24</span></div></div></header>
+<div class="post-content"><h2>inspiration</h2>
+<p>파워포인트를 사용하다보면 도식을 사용할 일이 많은데, 페이지에 원하는 수많큼 동일한 도형을 배치해야 하는 경우가 있다.
+예를 들면 아래와 같이 말이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01990/01.webp" alt="myimg" /></p>
+<h2>execution</h2>
+<p>사이즈를 적당히 맞추려면, 적잖이 귀찮은 작업이 될 수도 있어, 가이드 도형을 만들 수 있는 VBA를 짜볼까 하다가, 그냥 chatGPT에게 요청했더니 아주 소름끼치게 만들어 냈다.</p>
+<p>요구사항은 좌우 여백 30px을 주고, 도형 사이엔 10px의 여백을 줄 것이라고 했더니, 색도 반투명으로 넣고, 아주 소름끼치도록 완벽하게 해줬다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01990/02.webp" alt="myimg" /></p>
+<p>사용된 코드는 아래와 같다.</p>
+<pre><code class="language-vb">Sub AddGuidesAsRectangles()
+    Dim slide As slide
+    Dim guideRect As Shape
+    Dim divisions As Integer
+    Dim slideWidth As Single
+    Dim slideHeight As Single
+    Dim gap As Single
+    Dim spacing As Single
+    Dim leftMargin As Single
+    Dim i As Integer
+
+    ' 사용자로부터 등분할 숫자 입력 받기
+    divisions = InputBox(&quot;몇 등분할까요?&quot;, &quot;가이드라인 등분 설정&quot;, 3)
+
+    ' 입력된 숫자가 1보다 작은 경우 처리
+    If divisions &lt; 1 Then
+        MsgBox &quot;등분할 숫자는 1 이상이어야 합니다.&quot;, vbExclamation
+        Exit Sub
+    End If
+
+    ' 현재 슬라이드 가져오기
+    Set slide = ActivePresentation.Slides(1) ' 첫 번째 슬라이드
+
+    ' 슬라이드의 너비와 높이 가져오기
+    slideWidth = slide.Master.Width
+    slideHeight = slide.Master.Height
+
+    ' 여백과 간격 설정
+    leftMargin = 30
+    spacing = 10    
+
+    ' 각 도형의 너비 계산
+    gap = (slideWidth - leftMargin * 2 - (divisions - 1) * spacing) / divisions
+
+    ' 가이드라인 추가 (직사각형)
+    For i = 0 To divisions - 1
+        Set guideRect = slide.Shapes.AddShape(msoShapeRectangle, leftMargin + (gap + spacing) * i, 0, gap, slideHeight)
+        With guideRect
+            .Fill.ForeColor.RGB = RGB(255, 0, 0) ' 빨간색
+            .Fill.Transparency = 0.5 ' 반투명
+            .Line.Visible = msoFalse ' 선 숨기기
+        End With
+    Next i
+End Sub
+</code></pre>
+<h2>conclusion</h2>
+<p>주석까지 깔끔하게, 이제 취미로 하던 VBA 만들던 것도 그만둘때가 됐나보다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

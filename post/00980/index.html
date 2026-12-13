@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 데이터 연결 (편집) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/00980/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 데이터 연결 (편집)</h1><div class="post-meta"><div class="post-meta-date"><span>2016-11-29</span></div></div></header>
+<div class="post-content"><h2>데이터 연결 편집</h2>
+<p>남들이 보내준 엑셀 파일을 열다 보면 흔히 볼수 있느 경고(에러?) 창 중 하나가 바로
+아래 있는 업데이트 여부를 확인하는 창이 되겠다. 아무생각없이 나도모르는 사이 매번 업데이트를 누르게 된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00980/1.jpg" alt="img" /></p>
+<p>그럼,,, 빌어먹을 두번째 에러가 뜬다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00980/2.jpg" alt="img" /></p>
+<p>연결 편집을 눌러보면 아래와 같은 문구가 뜬다.
+연결이 되어있는 파일까지 나한테 줬을리는 없겠지.. 연결끊기를 누르면 깔끔하게 에러가 뜨지 않는다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00980/3.jpg" alt="img" /></p>
+<p>알겠지만.
+두개 파일을 연결시키는건 그냥 '=' 로 해주면 된다.
+아래 파일은 통합문서1의 A4셀을 통합문서2의 A1셀과 연결한 상태이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00980/4.jpg" alt="img" /></p>
+<p>원본의 수치를 바꾸면 자동으로 업데이트가 된다. (자동으로 체크가 되어있는 경우)
+연결 상태를 보려면 데이터 탭의 아래 버튼(연결편집)을 눌러주면 된다. 나는 잘 쓰지 않는 기능이라.... 버튼 위치 조차 생소하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00980/5.jpg" alt="img" /></p>
+<p>연결편집에서 아래 처럼 상태를 확인할 수 있다. 왠지 앞으로도 끊기를 하는데만 사용할 것 같다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00980/6.jpg" alt="img" /></p>
+<p>회사 공용서버에 둘 경우, 각각 원본 소스를 관리하면 엄청 복잡해지고, 관리도 안되지만....
+회계팀 사람들은 자유자재로 쓰더라.</p>
+<p>끝.</p>
+</div></article></main></body></html>

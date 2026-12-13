@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 마지막셀 주소 찾기, 문제 있는 시트 찾기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01983/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 마지막셀 주소 찾기, 문제 있는 시트 찾기</h1><div class="post-meta"><div class="post-meta-date"><span>2016-11-17</span></div></div></header>
+<div class="post-content"><h2>마지막셀 주소 찾기</h2>
+<p>마지막 셀을 찾는 작업은 항상 중요한 것 같다. <code>CURRENTREGION</code>과 <code>USEDRANGE</code>, <code>END</code> 정도면 충분할까?
+시트에 사용된 마지막 셀을 찾아봤다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01983/01.gif" alt="myimg" /></p>
+<pre><code class="language-vb">Sub LastCellNum()
+
+Dim sht As Worksheet
+Dim LastRow As Integer
+Dim LastColumn As Integer
+
+Set sht = ThisWorkbook.Worksheets(&quot;Sheet1&quot;)
+
+LastRow = sht.UsedRange.Rows(sht.UsedRange.Rows.Count).Row
+LastColumn = sht.UsedRange.Columns(sht.UsedRange.Columns.Count).Column
+
+MsgBox &quot;마지막셀은 &quot; &amp; LastRow &amp; &quot;번째 행, &quot; &amp; LastColumn &amp; &quot;번째열 입니다.&quot;
+
+End Sub
+</code></pre>
+<h2>RANGE 문제있는 시트 찾기</h2>
+<p>엑셀 파일의 용량이 커지는 이유는 많겠지만, USEDRANGE가 잘못 설정되는 경우가 많다. 한마디로 말하면, CTRL이나 SHIFT 단축키 치다가 실수로 10만번째 행이 사용중인 영역으로 인식되는 경우라 하겠다.</p>
+<p>서너개의 시트로 구성된 파일이라면, 일일이 CTRL+END키로 USEDRANGE를 체크하면 되겠지만, 워크시트가 스무개가 넘어가면, 그 또한 일이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01983/001.png" alt="myimg" /></p>
+<p>과거 USEDRANGE의 마지막 셀주소를 찾는 글을 쓴 적이 있는데, 아주 약간만 변형해서, 사용해 본다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01983/002.png" alt="myimg" /></p>
+<p>왼쪽부터 SHEET INDEX, 마지막 셀의 ROW(행), COLUMN(열), SHEETNAME 순서로 나온다. 귀찮아서, HEAD는 안붙였다.
+아래 예시에서 보면, Sheet1번의 마지막 행이 이상하다는 걸 알수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01983/003.png" alt="myimg" /></p>
+<p>물론, 용량이 커지는 이유가 이것 때문이라고 할수는 없지만, 가능성은 열어두자.</p>
+<pre><code class="language-vb">Sub LastCellNumBySheet()
+
+Dim sht As Worksheet
+Dim LastRow As Integer
+Dim LastColumn As Integer
+
+For x = 1 To Worksheets.Count
+
+Set sht = ThisWorkbook.Worksheets(x)
+
+Cells(x + 1, 4) = x
+Cells(x + 1, 5) = sht.UsedRange.Rows(sht.UsedRange.Rows.Count).Row
+Cells(x + 1, 6) = sht.UsedRange.Columns(sht.UsedRange.Columns.Count).Column
+Cells(x + 1, 7) = sht.Name
+
+Next x
+
+End Sub
+</code></pre>
+<p>이후에 차차 업그레이드를 해보자고.</p>
+<p>끝.</p>
+</div></article></main></body></html>

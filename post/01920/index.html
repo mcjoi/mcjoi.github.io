@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 텍스트 합치기(행 누적) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01920/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 텍스트 합치기(행 누적)</h1><div class="post-meta"><div class="post-meta-date"><span>2022-08-30</span></div></div></header>
+<div class="post-content"><h2>텍스트 합치기(행 누적)</h2>
+<p>아래 그림처럼, 행마다 값이 있다. 원본 값의 우측열에, 텍스트가 누적으로 합쳐져서 기재되면서, 각 행은 줄바꿈으로 처리되는 함수를 만드려고 한다. 글로 적기도 힘든데.. 쓸일은 거의 없다고 봐야겠다. 그래도 생각난거 해보자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01920/01.jpg" alt="myimg" /></p>
+<p>몇 가지 사용할 함수를 살펴본다.
+CONCAT함수는 입력된 배열을 하나의 텍스트로 합쳐주는 함수이다. 누적식으로 기재할 것이므로, 시작열을 절대참조 해준다. 그리고, CHAR(10)으로 값마다 줄바꿈을 해준다. 배열수식으로 처리를 해줘야한다.</p>
+<p>{ = CONCAT(($B$3:B3)&amp;CHAR(10)) }
+{.text-box}</p>
+<p>그러나, 아래 그림처럼, 맨 마지막 값에도 CHAR(10)값이 포함되어, 마지막행에 원치않는 줄바꿈이 생긴걸 확인할 수 있다. 없애야한다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01920/02.jpg" alt="myimg" /></p>
+<p>두번째 사용할 함수는 맨 마지막에 생긴 원치않는 줄바꿈을 없애줄 RIGHT함수이다. 맨 우측 1개의 문자를 선택하는 역할이고, 아래 수식의 결과는.. 그림과 같다. 줄바꿈 아스키(?) 문자이고, CHAR(8)이다.</p>
+<p>= RIGHT(CONCAT(($B$3:B3)&amp;CHAR(10)),1)
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01920/03.jpg" alt="myimg" /></p>
+<p>이제 SUBSTITUTE 함수로 줄바꿈 문자를 지워준다. 음.. 그런데, 아래 그림처럼 모든 줄바꿈 문자가 지워지는 것을 확인할 수 있다.</p>
+<p>{ = SUBSTITUTE(CONCAT(($B$3:B3)&amp;CHAR(10)),RIGHT(CONCAT(($B$3:B3)&amp;CHAR(10)),1),&quot;&quot;) }
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01920/04.jpg" alt="myimg" /></p>
+<p>SUBSTITUTE 함수의 4번째 값은 교체 대상의 인덱스 번호를 입력하는 곳이다. aa는 1번째 줄바꿈, aabb는 2번째 줄바꿈....을 없앨 것이기 때문에, 동일 영역에 대한 행순서를 넣어주면 된다.</p>
+<p>{ = SUBSTITUTE(CONCAT(($B$3:B3)&amp;CHAR(10)),RIGHT(CONCAT(($B$3:B3)&amp;CHAR(10)),1),&quot;&quot;,ROWS($B$3:B3)) }
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01920/05.jpg" alt="myimg" /></p>
+<p>아이러니하게도, 마지막 줄바꿈 하나 없애는데 공을 들인 수식이 되어버렸다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

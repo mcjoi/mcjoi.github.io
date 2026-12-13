@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>android - Rust instead of c++ | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/03995_en/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>android - Rust instead of c++</h1><div class="post-meta"><div class="post-meta-date"><span>2025-10-20</span></div></div></header>
+<div class="post-content"><h2>Rust instead of c++</h2>
+<p>I made a simple example to use a Rust DLL from Flutter instead of C++.
+It reads the mouse position on Windows.</p>
+<h2>Create a Rust project</h2>
+<p>Create a library project.</p>
+<pre><code class="language-powershell">cargo new mousepos --lib // --bin (cargo run)
+cd mousepos
+// cargo build --release
+</code></pre>
+<p>Build the mouse position code.</p>
+<p><code>Cargo.toml</code></p>
+<pre><code class="language-toml">[package]
+name = &quot;mousepos&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2021&quot;
+
+[lib]
+crate-type = [&quot;cdylib&quot;]
+
+[dependencies]
+windows = { version = &quot;0.62.2&quot;, features = [&quot;Win32_UI_WindowsAndMessaging&quot;] }
+</code></pre>
+<p><code>lib.rs</code></p>
+<pre><code class="language-rust">use windows::Win32::Foundation::POINT;
+use windows::Win32::UI::WindowsAndMessaging::GetCursorPos;
+
+#[repr(C)]
+pub struct Point {
+    pub x: i32,
+    pub y: i32,
+}
+
+#[no_mangle]
+pub extern &quot;C&quot; fn get_cursor_pos(out: *mut Point) -&gt; u8 {
+    if out.is_null() {
+        return 0;
+    }
+    unsafe {
+        let mut p = POINT { x: 0, y: 0 };
+
+        // windows 0.5x: GetCursorPos -&gt; Result&lt;(), Error&gt;
+        if GetCursorPos(&amp;mut p as *mut POINT).is_ok() {
+            (*out).x = p.x;
+            (*out).y = p.y;
+            1
+        } else {
+            0
+        }
+    }
+}
+</code></pre>
+<p>Build the DLL and copy the file somewhere safe.</p>
+<h2>Flutter setup</h2>
+<p>Load the DLL.</p>
+<p><code>mousepos_ffi.dart</code></p>
+<pre><code class="language-dart">import 'dart:ffi';
+import 'package:ffi/ffi.dart' as ffi;
+
+base class Point extends Struct {
+  @Int32()
+  external int x;
+
+  @Int32()
+  external int y;
+}
+
+typedef _GetCursorPosNative = Uint8 Function(Pointer&lt;Point&gt;);
+typedef _GetCursorPosDart = int Function(Pointer&lt;Point&gt;);
+
+class MousePos {
+  final DynamicLibrary _lib;
+  late final _GetCursorPosDart _getCursorPos;
+
+  MousePos._(this._lib) {
+    _getCursorPos = _lib
+        .lookupFunction&lt;_GetCursorPosNative, _GetCursorPosDart&gt;('get_cursor_pos');
+  }
+
+  static MousePos load({String? path}) {
+    
+    final lib = DynamicLibrary.open(path ?? 'mousepos.dll');
+    return MousePos._(lib);
+  }
+
+  
+  ({int x, int y})? getCursorPos() {
+    final out = ffi.calloc&lt;Point&gt;();
+    try {
+      final ok = _getCursorPos(out);
+      if (ok == 1) {
+        return (x: out.ref.x, y: out.ref.y);
+      }
+      return null;
+    } finally {
+      ffi.calloc.free(out);
+    }
+  }
+}
+</code></pre>
+<p>Build the UI.
+<code>main.dart</code></p>
+<pre><code class="language-dart">import 'dart:async';
+import 'package:flutter/material.dart';
+import 'mousepos_ffi.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: MousePosPage(),
+    );
+  }
+}
+
+class MousePosPage extends StatefulWidget {
+  const MousePosPage({super.key});
+
+  @override
+  State&lt;MousePosPage&gt; createState() =&gt; _MousePosPageState();
+}
+
+class _MousePosPageState extends State&lt;MousePosPage&gt; {
+  late final MousePos _mousePos;
+  Timer? _timer;
+  String _text = 'reading position...';
+
+  @override
+  void initState() {
+    super.initState();
+    _mousePos = MousePos.load(); // mousepos.dll
+    _timer = Timer.periodic(const Duration(milliseconds: 33), (_) {
+      final p = _mousePos.getCursorPos();
+      if (!mounted) return;
+      setState(() {
+        _text = p == null ? 'fail to read' : 'X: ${p.x} , Y: ${p.y}';
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Position (Rust + Flutter)'),
+        backgroundColor: Colors.grey,
+      ),
+      body: Center(child: Text(_text, style: const TextStyle(fontSize: 28))),
+    );
+  }
+}
+</code></pre>
+<h2>DLL location</h2>
+<p>build/windows/x64/runner/Debug
+build/windows/x64/runner/Release
+{.text-box}</p>
+<p>Copy <code>mousepos.dll</code> into the folder next to the exe.
+If the DLL is missing, the exe fails to load.</p>
+<h2>Result</h2>
+<p>Compared to writing a C++ DLL, Rust felt less dependent on Visual Studio settings, and the code was much simpler.
+Not sure how far I'll push it, though. (Rust and C++ are both hard.)</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03995/01.webp" alt="img" /></p>
+<p>end.</p>
+</div></article></main></body></html>

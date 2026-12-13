@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 랜덤 값 작성하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01969/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 랜덤 값 작성하기</h1><div class="post-meta"><div class="post-meta-date"><span>2018-02-23</span></div></div></header>
+<div class="post-content"><h2>랜덤값</h2>
+<p>가끔 뽑기를 엑셀로 만들때가 있다.
+워크시트 함수로 만들면, 랜덤함수는 셀계산을 매번하는데, VBA로 만들면, 이를 방지할 수 있다.
+예를 들어, 몇 개의 숫자가 있고, 이를 임의로 가져오는 방법을 함수와 VBA로 만들어 봤다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01969/01.gif" alt="myimg" /></p>
+<p>여러가지 방법이 있겠으나, 함수로 쓰면 대략 이런 모양이 되지 않을까?
+<code>=&quot;선택한 값은 &quot;&amp; TEXT(OFFSET(D5,0,RANDBETWEEN(0,10)),&quot;#,###&quot;) &amp;&quot; 입니다.&quot;</code></p>
+<p>이번에는 VBA로 RANDBEETWEEN 함수를 OFFSET과 함께 사용했다. 별 건 없다.
+여기에 기준셀을 선택하는 인풋창을 넣어두면 더 사용하기 편할 수 있겠지만 귀찮아서 패스.</p>
+<pre><code class="language-vb">Sub choice_value()
+
+Dim x As Integer
+Dim y As Integer
+Dim a As String
+Dim b As String
+Dim CL As Range
+
+x = 0
+
+Set CL = Range(&quot;D5&quot;)
+
+y = CL.End(xlToRight).Column - CL.Column
+
+a = &quot;선택한 값은 &quot;
+b = &quot; 입니다.&quot;
+
+Range(&quot;d9&quot;).Value = a &amp; Format(CL.Offset(x, WorksheetFunction.RandBetween(x, y)), &quot;#,###&quot;) &amp; b
+
+End Sub
+</code></pre>
+<h2>날짜 자동 기재, 연습용 더미 데이터 생성</h2>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01969/02.jpg" alt="myimg" /></p>
+<p>아마, 반복적으로 하는 작업 중 하나가, 날짜 열을 생성하는 것이다. 대부분 시작일자를 치고, 드래그하여 만들텐데, 귀찮으니, VBA로 만들어 보자.</p>
+<p>방법은 여러가지가 있겠지만, 내가 하고 싶은건 시작일자와 종료일자를 입력하면, 아래쪽으로 자동입력 되는 형태이다.
+아래 이미지과 같은 방식으로</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01969/03.jpg" alt="myimg" /></p>
+<p>날짜가 입력되었으면, 우측에 연습용 데이터를 넣어본다. 내가 할 방식은 작은 수와 큰 수를 넣으면, 랜덤방식으로 정수를 넣는 것이다. 아래와 같이 더미데이터가 랜덤으로 생성된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01969/04.png" alt="myimg" /></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01969/05.gif" alt="myimg" /></p>
+<p>코드는 아래와 같다. 취향과 용도에 따라서, 바꿔서 사용하면 되겠다.</p>
+<pre><code class="language-vb">Sub inputRandomValue()
+
+Dim a As Integer
+Dim b As Integer
+Dim c As Date
+
+myMenu = Application.InputBox(&quot;순차날짜 = 1 / 랜덤정수 = 2&quot;)
+
+If myMenu = 2 Then
+
+    Set myrng = Application.InputBox(&quot;영역을선택하세요&quot;, , , , , , , 8)
+    a = Application.InputBox(&quot;시작숫자를 정수로 입력하세요&quot;)
+    b = Application.InputBox(&quot;마지막숫자를 정수로 입력하세요&quot;)
+    If a &lt; b Then
+        For x = 1 To myrng.Count
+            myrng(x) = Application.WorksheetFunction.RandBetween(a, b)
+        Next x
+        GoTo dd:
+    Else
+       MsgBox (&quot;시작숫자가 마지막숫자보다 큼&quot;)
+    End If
+
+ElseIf myMenu = 1 Then
+
+    On Error GoTo ee:
+    c = Application.InputBox(&quot;시작일자를 날짜로 입력하세요, YYYY-MM-DD&quot;)
+    d = Application.InputBox(&quot;종료일자를 날짜로 입력하세요, YYYY-MM-DD&quot;)
+
+    If c &lt; d Then
+        diff = DateDiff(&quot;d&quot;, c, d)
+        rowNow = ActiveCell.Row
+        colNow = ActiveCell.Column
+
+        For y = 0 To diff
+             Cells(rowNow + y, colNow) = DateAdd(&quot;d&quot;, y, c)
+        Next y
+
+        Columns(colNow).AutoFit
+    Else
+       MsgBox (&quot;종료일자가 시작일자보다 큼&quot;)
+    End If
+
+    GoTo dd:
+
+Else
+
+GoTo ee:
+
+End If
+
+ee:
+
+MsgBox &quot;똑바로 입력하세요&quot;
+
+dd:
+
+MsgBox &quot;입력완료&quot;
+
+End Sub
+</code></pre>
+<p>물론, 근본은 없는 코드이다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

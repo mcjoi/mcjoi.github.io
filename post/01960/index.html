@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 따옴표(&quot;)를 문자로 인식하는 방법(substitute 함수에서 따옴표(&quot;) 바꾸기) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01960/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 따옴표(&quot;)를 문자로 인식하는 방법(substitute 함수에서 따옴표(&quot;) 바꾸기)</h1><div class="post-meta"><div class="post-meta-date"><span>2019-11-14</span></div></div></header>
+<div class="post-content"><h2>엑셀 따옴표(&quot;)를 문자로 인식하는 방법(substitute 함수에서 따옴표(&quot;) 바꾸기)</h2>
+<p>엑셀에서는 문자를 &quot;&quot; 안에 넣어서 처리한다.
+그럼. substitute같은 함수에서 바꿀 텍스트를 넣어야하는데, 따옴표(&quot;) 를 바꾸고 싶으면,세개(&quot;&quot;&quot;) 넣으면 될까? 모두의 예상처럼 아니다.</p>
+<p>다른 프로그램 언어에서처럼 예외 문자에 대한 표시를 해줘야하는데, 그런데, 불행하게 엑셀에서는 그게.. 따옴표(&quot;)다.</p>
+<p>즉, 따옴표(&quot;)를 바꾸고 싶으면 텍스트를 나타내는 따옴표(&quot;&quot;) 사이에, 예외 처리 따옴표(&quot;) 하나와 바꾸고픈 텍스트 따옴표(&quot;)를 추가하여, 총 4개의 따옴표(&quot;&quot;&quot;&quot;)를 적어주면 된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01960/01.jpg" alt="myimg" /></p>
+<p>그럼 여기서 문제, 따옴표 두개를 하나의 문자로 바꾸려면, 총 몇개의 따옴표를 써야할까.
+텍스트를 표시하는 따옴표는 그대로이고, 특수문자 구분 따옴표와 변경할 텍스트 따옴표 하나씩을 더 추가해주면 된다.
+총 6개의 따옴표를 적어주면 된다. 아래 그림을 확인해보자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01960/02.png" alt="myimg" /></p>
+<p>괜히 멍청한 짓을 한건 아니고, dart코드를 json코드로 변경하는 엑셀을 짜다가 적게 된것이다.
+그렇지만, 이럴바에는 따옴표셀을 참조로 사용하면. 아주 심플해진다. ㅋㅋ</p>
+<p>끝.</p>
+</div></article></main></body></html>

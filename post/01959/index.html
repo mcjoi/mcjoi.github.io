@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 셀 이동 이벤트(VBA) - SELECTION_CHANGE EVENT | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01959/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 셀 이동 이벤트(VBA) - SELECTION_CHANGE EVENT</h1><div class="post-meta"><div class="post-meta-date"><span>2019-12-17</span></div></div></header>
+<div class="post-content"><h2>엑셀 셀 이동 이벤트(VBA) : SELECTION_CHANGE EVENT</h2>
+<p>VBA가 뭔지 모르던 때 우연히 봤던 블로그 글에서,FOR/IF 문 챕터에 셀 이동 이벤트로 색이 칠해지는 매크로를 보고,신기하다고 생각했던 기억이 있다. 거의 이것때문에, 이거저거 코드 짜는 것에 대한 걸 취미로 스터디 하게 된 것 같다.</p>
+<p><a href="https://www.youtube.com/watch?v=6Tb1dhiRMt4">YouTube</a></p>
+<p>신박하기는 하나, 실무에서 사용할 일은 별로 없을 듯.그래도 이거 하나만 알아도 대부분의 코드에서 응용해서 사용이 가능하다.</p>
+<pre><code class="language-vb">Private Sub Worksheet_SelectionChange(ByVal Target As Range)    
+    rngCount = Target.Count    
+
+        For x = 1 To rngCount
+            If IsNumeric(Target(x).Value) = True And Target(x).Value &gt; 0 Then
+               Target(x).Value = Target(x).Value + 1                
+                '색변경
+                Call cCOLOR(Target, x)                
+            Else
+                Target(x).Value = 1
+                '색변경
+                Call cCOLOR(Target, x)               
+            End If
+        Next x
+
+End Sub
+
+Private Sub cCOLOR(ByVal Target As Range, ByVal x As Integer)
+
+    If Target(x).Value &lt;= 55 Then
+        Target(x).Interior.ColorIndex = Target(x).Value
+    Else
+        Target(x).Interior.ColorIndex = Target(x).Value - (55 * Application.WorksheetFunction.RoundDown(Target(x).Value / 55, 0))
+    End If
+
+End Sub
+</code></pre>
+<p>끝.</p>
+</div></article></main></body></html>

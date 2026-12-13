@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 특정문자 기준으로 텍스트 추출하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01988/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 특정문자 기준으로 텍스트 추출하기</h1><div class="post-meta"><div class="post-meta-date"><span>2016-11-17</span></div></div></header>
+<div class="post-content"><h2>inspiration</h2>
+<p>텍스트를 정렬하고 짜르고 붙이는 건 노가다가 빠른지 코드를 짜놓는게 좋은지 판단이 서지 않을 때가 많다.
+문득, 셀 안의 텍스트 중 한 단어를 고르면, 그 단어 뒤만 남게 되는 코드를 짜보고 싶었다.</p>
+<h2>execution-1</h2>
+<ul>
+<li>텍스트 영역을 선택 하고,</li>
+<li>매크로 실행, 원하는 문자를 입력</li>
+<li>해당 영역의 우측셀에 해당 문자 이후 자동 복사</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01988/01.gif" alt="myimg" /></p>
+<pre><code class="language-vb">Sub kk()
+
+    Dim targetRange As Range
+    Dim c As Range
+    Dim myWord As String
+    Dim pos As Long
+    Dim cellText As String
+
+    ' Verify whether a valid cell range is selected
+    If TypeName(Selection) &lt;&gt; &quot;Range&quot; Then
+        MsgBox &quot;Please select a valid cell range before proceeding.&quot;
+        Exit Sub
+    End If
+
+    Set targetRange = Selection
+
+    ' Request input text from the user
+    myWord = InputBox(&quot;Please enter the character or text to be used as a reference.&quot;)
+
+    ' Check for empty input
+    If myWord = &quot;&quot; Then
+        MsgBox &quot;No input was provided. The process has been terminated.&quot;
+        Exit Sub
+    End If
+
+    ' Process each selected cell
+    For Each c In targetRange
+
+        cellText = CStr(c.Value)
+
+        ' Determine whether the input text exists in the cell
+        pos = InStr(1, cellText, myWord)
+
+        If pos = 0 Then
+            MsgBox &quot;The specified text does not exist in the selected cell.&quot; &amp; vbCrLf &amp; _
+                   &quot;Cell address: &quot; &amp; c.Address
+            Exit Sub
+        End If
+
+        ' Return the text following the first occurrence to the right-hand cell
+        c.Offset(0, 1).Value = Mid(cellText, pos + Len(myWord))
+
+    Next c
+
+    MsgBox &quot;The operation has been completed successfully.&quot;
+
+End Sub
+</code></pre>
+<h2>execution-2</h2>
+<p>뭔가 부족하지 않은가? 몇가지 옵션을 준다.
+<code>aaa-bbb-ccc</code> 처럼 어떤 기호 또는 문자로 텍스트가 구분이 될 때, 원하는 영역의 값을 함수로 귀찮게 작성하지 말고, 추출을 하고 싶다.</p>
+<ul>
+<li>기준이 되는 문자을 입력</li>
+<li>입력한 문자가 여러번 들어가 있을때, 첫번째를 할지 마지막을 할지, 지정한 n번째를 기준으로 할지 선택</li>
+<li>입력한 문자를 기준으로 앞을 가져올지 뒤를 가져올지, 또는 n-m 까지의 사이값을 가져올지 선택
+{.text-box}</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01988/02.gif" alt="myimg" /></p>
+<p>사용된 코드는 다음과 같다.</p>
+<p><code>module.bas</code></p>
+<pre><code class="language-vb">Sub Run_Text_Extractor()
+    frmExtract.Show
+End Sub
+
+Function ExtractText(cellText As String, keyword As String, _
+                     baseIndex As Long, mode As String, _
+                     n As Long, m As Long) As String
+
+    Dim positions() As Long
+    Dim pos As Long, count As Long
+    Dim targetPos As Long
+
+    pos = 1
+    Do
+        pos = InStr(pos, cellText, keyword)
+        If pos = 0 Then Exit Do
+        count = count + 1
+        ReDim Preserve positions(1 To count)
+        positions(count) = pos
+        pos = pos + Len(keyword)
+    Loop
+
+    If count = 0 Then Exit Function
+
+    ' 기준 위치 결정
+    If baseIndex = 1 Then
+        targetPos = positions(1)
+    ElseIf baseIndex = -1 Then
+        targetPos = positions(count)
+    ElseIf baseIndex &gt; 0 And baseIndex &lt;= count Then
+        targetPos = positions(baseIndex)
+    Else
+        targetPos = positions(1)
+    End If
+
+    ' 추출 방식
+    Select Case mode
+        Case &quot;BEFORE&quot;
+            ExtractText = Left(cellText, targetPos - 1)
+
+        Case &quot;AFTER&quot;
+            ExtractText = Mid(cellText, targetPos + Len(keyword))
+
+        Case &quot;BETWEEN&quot;
+            If n &lt; 1 Or m &gt; count Or n &gt;= m Then Exit Function
+            ExtractText = Mid(cellText, _
+                              positions(n) + Len(keyword), _
+                              positions(m) - (positions(n) + Len(keyword)))
+    End Select
+End Function
+</code></pre>
+<p><code>text_extract.frm</code></p>
+<pre><code class="language-vb">
+Option Explicit
+
+' =========================
+' UserForm 초기화
+' =========================
+Private Sub UserForm_Initialize()
+
+    ' 기본값
+    optFirst.value = True
+    optAfter.value = True
+
+    ' 입력창 기본 숨김
+    txtNth.Visible = False
+    txtN.Visible = False
+    txtM.Visible = False
+
+End Sub
+
+' =========================
+' 실행 버튼
+' =========================
+Private Sub btnRun_Click()
+
+    Dim targetRange As Range
+    Dim c As Range
+    Dim keyword As String
+    Dim result As String
+
+    ' 처리할 범위 선택
+    On Error Resume Next
+    Set targetRange = Application.InputBox( _
+                        Prompt:=&quot;처리할 셀 범위를 선택하세요.&quot;, _
+                        Type:=8)
+    On Error GoTo 0
+
+    If targetRange Is Nothing Then
+        MsgBox &quot;처리할 영역이 선택되지 않았습니다.&quot;, vbExclamation
+        Exit Sub
+    End If
+
+    ' 기준값 확인
+    keyword = Trim(txtKeyword.value)
+    If keyword = &quot;&quot; Then
+        MsgBox &quot;기준값을 입력하세요.&quot;, vbExclamation
+        Exit Sub
+    End If
+
+    ' 기본값 자동 보정
+    If Not (optFirst.value Or optLast.value Or optNth.value) Then
+        optFirst.value = True
+    End If
+
+    If Not (optBefore.value Or optAfter.value Or optBetween.value) Then
+        optAfter.value = True
+    End If
+
+    ' 셀 처리
+    For Each c In targetRange
+        result = ExtractText( _
+                    CStr(c.value), _
+                    keyword, _
+                    GetBaseIndex(), _
+                    GetExtractMode(), _
+                    Val(txtN.value), _
+                    Val(txtM.value))
+        c.Offset(0, 1).value = result
+    Next c
+
+    MsgBox &quot;작업이 완료되었습니다.&quot;, vbInformation
+
+End Sub
+
+' =========================
+' 닫기 버튼
+' =========================
+Private Sub btnClose_Click()
+    Unload Me
+End Sub
+
+' =========================
+' 첫 번째 옵션 : n번째 선택
+' =========================
+Private Sub optNth_Click()
+    txtNth.Visible = True
+    txtNth.SetFocus
+End Sub
+
+Private Sub optFirst_Click()
+    txtNth.Visible = False
+End Sub
+
+Private Sub optLast_Click()
+    txtNth.Visible = False
+End Sub
+
+' =========================
+' 두 번째 옵션 : BETWEEN 선택
+' =========================
+Private Sub optBetween_Click()
+
+    ' N-M 입력창 표시
+    txtN.Visible = True
+    txtM.Visible = True
+    txtN.SetFocus
+
+    ' 첫 번째 옵션 비활성화
+    optFirst.Enabled = False
+    optLast.Enabled = False
+    optNth.Enabled = False
+    txtNth.Visible = False
+
+End Sub
+
+Private Sub optBefore_Click()
+    RestoreBaseOptions
+End Sub
+
+Private Sub optAfter_Click()
+    RestoreBaseOptions
+End Sub
+
+' =========================
+' 첫 번째 옵션 복구
+' =========================
+Private Sub RestoreBaseOptions()
+
+    txtN.Visible = False
+    txtM.Visible = False
+
+    optFirst.Enabled = True
+    optLast.Enabled = True
+    optNth.Enabled = True
+
+    If Not (optFirst.value Or optLast.value Or optNth.value) Then
+        optFirst.value = True
+    End If
+
+End Sub
+
+' =========================
+' 기준 위치 값 반환
+' =========================
+Private Function GetBaseIndex() As Long
+
+    If optFirst.value Then
+        GetBaseIndex = 1
+
+    ElseIf optLast.value Then
+        GetBaseIndex = -1
+
+    ElseIf optNth.value Then
+        If Val(txtNth.value) &lt; 1 Then
+            GetBaseIndex = 1
+        Else
+            GetBaseIndex = Val(txtNth.value)
+        End If
+    End If
+
+End Function
+
+' =========================
+' 추출 방식 반환
+' =========================
+Private Function GetExtractMode() As String
+
+    If optBefore.value Then
+        GetExtractMode = &quot;BEFORE&quot;
+
+    ElseIf optAfter.value Then
+        GetExtractMode = &quot;AFTER&quot;
+
+    ElseIf optBetween.value Then
+        GetExtractMode = &quot;BETWEEN&quot;
+    End If
+
+End Function
+
+' =========================
+' 문자열 추출 핵심 함수
+' =========================
+Private Function ExtractText( _
+        cellText As String, _
+        keyword As String, _
+        baseIndex As Long, _
+        mode As String, _
+        n As Long, _
+        m As Long) As String
+
+    Dim positions() As Long
+    Dim pos As Long
+    Dim count As Long
+    Dim targetPos As Long
+
+    ' 기준값 위치 수집
+    pos = 1
+    Do
+        pos = InStr(pos, cellText, keyword)
+        If pos = 0 Then Exit Do
+
+        count = count + 1
+        ReDim Preserve positions(1 To count)
+        positions(count) = pos
+
+        pos = pos + Len(keyword)
+    Loop
+
+    If count = 0 Then Exit Function
+
+    ' 기준 위치 결정
+    Select Case baseIndex
+        Case 1
+            targetPos = positions(1)
+        Case -1
+            targetPos = positions(count)
+        Case Else
+            If baseIndex &lt; 1 Or baseIndex &gt; count Then
+                targetPos = positions(1)
+            Else
+                targetPos = positions(baseIndex)
+            End If
+    End Select
+
+    ' 추출 방식
+    Select Case mode
+
+        Case &quot;BEFORE&quot;
+            If targetPos &gt; 1 Then
+                ExtractText = Left(cellText, targetPos - 1)
+            End If
+
+        Case &quot;AFTER&quot;
+            ExtractText = Mid(cellText, targetPos + Len(keyword))
+
+        Case &quot;BETWEEN&quot;
+            If n &lt; 1 Or m &gt; count Or n &gt;= m Then Exit Function
+
+            ExtractText = Mid( _
+                cellText, _
+                positions(n) + Len(keyword), _
+                positions(m) - (positions(n) + Len(keyword)))
+    End Select
+
+End Function
+</code></pre>
+<p>한 단계라도 절차를 간소화 하기 위해 결과값을 무조건 선택한 영역의 우측열에 반환되도록 했는데, 원하는 영역에 뿌리고 싶다면, 그건 코드를 수정하면 되겠지?</p>
+<p>끝.</p>
+</div></article></main></body></html>

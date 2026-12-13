@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - sumif 없이 날짜데이터 월별 합계 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01987/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - sumif 없이 날짜데이터 월별 합계</h1><div class="post-meta"><div class="post-meta-date"><span>2016-11-17</span></div></div></header>
+<div class="post-content"><h2>inspiration</h2>
+<p>아래와 같이 조건이 있다고 하자.</p>
+<ul>
+<li>오늘 날짜 또는 특정 기준일이 있다</li>
+<li>여러날짜들 중 특정 기준일의 월과 매칭하여, 이에 맞는 값을 합산한다
+{.text-box}</li>
+</ul>
+<p>함수로 하면 별거 아닐 수 있겠지만, VBA로는 어떨까,</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01987/01.gif" alt="myimg" /></p>
+<pre><code class="language-vb">Sub MonthlySum_BySelection()
+
+    Dim baseDateCell As Range
+    Dim dateRange As Range
+    Dim sumRange As Range
+    Dim resultCell As Range
+
+    Dim i As Long
+    Dim resultSum As Double
+
+    ' Store active cell at execution time
+    Set resultCell = ActiveCell
+
+    ' Select base date (single cell)
+    Set baseDateCell = Application.InputBox( _
+        Prompt:=&quot;Select the base date (single cell)&quot;, _
+        Title:=&quot;Base Date&quot;, _
+        Type:=8)
+
+    ' Select date range
+    Set dateRange = Application.InputBox( _
+        Prompt:=&quot;Select the date range&quot;, _
+        Title:=&quot;Date Range&quot;, _
+        Type:=8)
+
+    ' Select sum range (must be same size as date range)
+    Set sumRange = Application.InputBox( _
+        Prompt:=&quot;Select the sum range (same size as date range)&quot;, _
+        Title:=&quot;Sum Range&quot;, _
+        Type:=8)
+
+    ' Validate range size
+    If dateRange.Rows.Count &lt;&gt; sumRange.Rows.Count Or _
+       dateRange.Columns.Count &lt;&gt; sumRange.Columns.Count Then
+
+        MsgBox &quot;Date range and sum range must be the same size.&quot;, vbCritical
+        Exit Sub
+
+    End If
+
+    resultSum = 0
+
+    ' Loop through each cell
+    For i = 1 To dateRange.Cells.Count
+
+        If Year(dateRange.Cells(i).Value) = Year(baseDateCell.Value) And _
+           Month(dateRange.Cells(i).Value) = Month(baseDateCell.Value) Then
+
+            resultSum = resultSum + sumRange.Cells(i).Value
+
+        End If
+
+    Next i
+
+    ' Write result to originally active cell
+    resultCell.ClearContents
+    resultCell.Value = resultSum
+
+    MsgBox &quot;Monthly sum completed.&quot;, vbInformation
+
+End Sub
+</code></pre>
+<p><code>sumif</code> 를 쓰기 귀찮다면, 한번 해볼만 하지 않을까??</p>
+<p>끝.</p>
+</div></article></main></body></html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 문자와 숫자가 섞여있는 셀값에서 숫자만 추출하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01917/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 문자와 숫자가 섞여있는 셀값에서 숫자만 추출하기</h1><div class="post-meta"><div class="post-meta-date"><span>2022-09-21</span></div></div></header>
+<div class="post-content"><h2>상당히 귀찮은 일</h2>
+<p>어느날 업무 메일을 받았는데, 이 딴식으로 글이 써있다고 치고, 위의 내용을 엑셀로 복사하면 상당히 귀찮은 일이 펼쳐진다.
+복사를 하면 아래 그림과 같이 될 것이기 때문이다.</p>
+<ul>
+<li>사과 30,000,000원</li>
+<li>딸기 20,000,000원</li>
+<li>과자 1,000,000원</li>
+<li>과자 비율 : 2%
+{.text-box}</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01917/01.jpg" alt="myimg" /></p>
+<h2>숫자만 빼서 사용하고 싶다.</h2>
+<p>반복적으로 사용할 수 있을 거 같으니, 가장 쉬운 방법으로 VBA를 짜본다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01917/02.jpg" alt="myimg" /></p>
+<p>음. 원했던 기능까지는 잘된다. 제약사항은 다음과 같다.</p>
+<p>[전제] 첫번째 나오는 숫자 배열만 인식
+[전제] ,,+,-,%는 숫자로 인식
+[전제] 비연속적이지 않은 숫자에서는 멈춘다.
+[제한] (1.금액 : 3,000,000원) 숫자를 앞에 쓴 문장이라면 당연히 거기서 멈춘다. 1만 추출된다.
+[제한] (- 3,000,000) 처럼 +또는-를 숫자와 한칸 띄어 썼다면 - 만 추출된다.(비연속)
+[제한] (- 금액 : 3,000,000원) 처럼 -를 사용했다면, - 만 추출된다.(비연속)
+[제한] (300만원) 처럼 단위가 글로 적혀 있어도, 그냥 숫자 &quot;300&quot;만 추출
+{.text-box}</p>
+<pre><code class="language-vb">Sub sepText()
+'현재 셀의 값이 한글/영문/공백/숫자가 섞여 있을때, 
+'첫 번째 숫자를 우측 셀에 반환합니다.
+
+'배열변수
+Dim mytxtarray() As String
+
+'현재 셀
+mytxt = ActiveCell
+
+'현재 셀 값의 길이
+mytxtlen = Len(mytxt)
+
+'배열변수의 길이 설정
+ReDim mytxtarray(mytxtlen)
+
+'첫번째 숫자 배열 이후에, 다른 문자가 나올경우 멈출 수 있는 카운터
+counter = 0
+
+For i = 1 To mytxtlen
+    mytxtarray(i) = Mid(mytxt, i, 1)  
+
+    If IsNumeric(mytxtarray(i)) Or mytxtarray(i) = &quot;-&quot; Or mytxtarray(i) = &quot;+&quot; Or mytxtarray(i) = &quot;,&quot; Or mytxtarray(i) = &quot;%&quot; Or mytxtarray(i) = &quot;.&quot; Then
+        ActiveCell.Offset(0, 1).Value = ActiveCell.Offset(0, 1).Value &amp; mytxtarray(i)
+        counter = 3    
+    Else
+        If counter &lt;&gt; 3 Then
+            counter = 1
+        Else: GoTo dd:
+        End If
+    End If
+Next i
+
+dd:
+
+End Sub
+</code></pre>
+<p>시간이 있으면, 좀 다듬어 보는 것도 좋겠다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

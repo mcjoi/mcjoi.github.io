@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 사용자정의 셀서식, 셀스타일 편하게 설정하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/00991/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 사용자정의 셀서식, 셀스타일 편하게 설정하기</h1><div class="post-meta"><div class="post-meta-date"><span>2026-02-14</span></div></div></header>
+<div class="post-content"><h2>셀서식, 표시형식, 셀스타일</h2>
+<p>결국 같은 셀의 포맷팅이지만, 단어가 다르니, 개념을 살펴본다.</p>
+<ul>
+<li>셀서식(cell format, format cells)</li>
+<li>표시형식(number format)</li>
+<li>사용자정의 표시형식(custom number format)</li>
+<li>셀스타일(cell style)
+
+Cell Format (셀서식)
+├─ Number Format (표시형식)
+│    └─ Custom Number Format (사용자정의 표시형식)
+├─ Font
+├─ Border
+├─ Fill
+├─ Alignment
+└─ Protection
+Cell Styles (셀스타일)
+└─ Custom Cell Styles (사용자정의 셀스타일)
+{.text-box}</li>
+</ul>
+<p>흔히 사용자정의 셀서식이라고 불리운 것은 사용자정의 표시형식이라고 해야 더 정확한 뜻인 셈이다. 응용 사례 위주로 살펴본다.</p>
+<h2>사용자정의 표시형식</h2>
+<p>기존에는 몇가지 서식에 대하여, 매크로 버튼을 만들어 사용하고 있었다.
+불행하게도 이는 <code>TEXT</code> 함수 안에 적용하기가 어려워... 같은 셀 안에 두개의 서식을 사용하기가 어렵다.</p>
+<p>+114
+(+2%)
+{.text-box}</p>
+<p><code>TEXT</code> 함수를 써서 간단하게 해결할 수 있기는 하지만, 매번 표시형식을 직접 적어주는 건 매우 귀찮은 일이다.
+이 문제를 해결하기 위해 몇 가지 방법을 고민해 보았다.</p>
+<h2>#1 VBA로 MDF 만들기</h2>
+<p>자주 쓰는 서식을 몇가지 <code>MDF</code> 로 저장해두고, 문자 값으로 반환하도록 하자.
+숫자를 천단위나, 백만단위 등으로 표기하거나, 퍼센트를 기재해주는 방식이다. 양수나 음수를 구분할수 있도록 적어뒀다.</p>
+<p><code>sample.bas</code></p>
+<pre><code class="language-vb">Function myfmt(fmtName As String) As String
+    Select Case UCase$(Trim(fmtName))
+        Case &quot;일&quot;
+            myfmt = &quot;#,##0;[Red]-#,##0;-&quot;
+        Case &quot;천&quot;
+            myfmt = &quot;#,##0,;[Red]-#,##0,;-&quot;
+        Case &quot;백만&quot;
+            myfmt = &quot;#,##0,;[Red]-#,##0,;-&quot;
+        Case &quot;일_회&quot;
+            myfmt = &quot;#,##0_-;[Red]-#,##0_-;-_-&quot;
+        Case &quot;천_회&quot;
+            myfmt = &quot;#,##0,_-;[Red]-#,##0,_-;-_-&quot;
+        Case &quot;백만_회&quot;
+            myfmt = &quot;#,##0,,_-;[Red]-#,##0,,_-;-_-&quot;
+        Case &quot;일_회_기&quot;
+            myfmt = &quot;+#,##0_-;[Red]-#,##0_-;-_-&quot;
+        Case &quot;천_회_기&quot;
+            myfmt = &quot;+#,##0,_-;[Red]-#,##0,_-;-_-&quot;
+        Case &quot;백만_회_기&quot;
+            myfmt = &quot;+#,##0,,_-;[Red]-#,##0,,_-;-_-&quot;
+        Case &quot;퍼&quot;
+            myfmt = &quot;0%;[red]0%;-&quot;
+        Case &quot;퍼_기&quot;
+            myfmt = &quot;+0%;[red]-0%;-&quot;
+        Case Else
+            myfmt = &quot;@&quot;
+    End Select
+End Function
+</code></pre>
+<p>그런데 .. MDF를 사용자 함수를 <code>XLAM</code> 파일로 사용하더라도 내가 파일을 다른사람에게 전달을 하면 함수가 무용지물이 된다.
+다른 방법을 찾아야 한다.</p>
+<h2>#2 이름정의로 서식 지정하기</h2>
+<p>이름정의는 다재다능하다. 특히 불필요한 참조시트나 테이블을 생성하고 싶지 않을 때 유용한데.. 서식을 반환하는 이름정의를 걸어두면 찾기도 편하고, 불필요한 함수를 호출할 필요도 없다.</p>
+<p>사용하기는 무지 간단한데, 대상영역에 서식을 넣어주기만 하면 된다.</p>
+<p>문제는 위와 비슷하지만 다른데, 같은 파일을 다른 사람에게 넘겨줄때는 문제가 아니지만, 내가 새로운 파일을 사용할 떄는 또 이름정의를 해야하는 수고로움이 있다.
+간단히 매크로를 짜서 필요한 경우, 서식을 이름정의로 옮겨주면 된다. 셋을 한번만 짜두면 두고두고 사용이 가능하다는 장점이 있다.</p>
+<p>내가 지정한 사용자 서식은 숫자나 백분율에 관한 부분이다.</p>
+<p><code>sample.bas</code></p>
+<pre><code class="language-vb">Option Explicit
+
+' 1) 여기에서 &quot;사용자 서식 리스트&quot;만 관리하면 됩니다.
+'    형식: Array( Array(&quot;이름정의명&quot;, &quot;서식문자열&quot;), ... )
+Private Function USER_FORMAT_LIST() As Variant
+    USER_FORMAT_LIST = Array( _
+        Array(&quot;_서식_숫자_일&quot;, &quot;#,##0;[Red]-#,##0;-&quot;), _
+        Array(&quot;_서식_숫자_천&quot;, &quot;#,##0,;[Red]-#,##0,;-&quot;), _
+        Array(&quot;_서식_숫자_백만&quot;, &quot;#,##0,,;[Red]-#,##0,,;-&quot;), _
+        Array(&quot;_서식_숫자_일_회계&quot;, &quot;#,##0_-;[Red]-#,##0_-;-_-&quot;), _
+        Array(&quot;_서식_숫자_천_회계&quot;, &quot;#,##0,_-;[Red]-#,##0,_-;-_-&quot;), _
+        Array(&quot;_서식_숫자_백만_회계&quot;, &quot;#,##0,,_-;[Red]-#,##0,,_-;-_-&quot;), _
+        Array(&quot;_서식_숫자_일_회계_기호&quot;, &quot;+#,##0_-;[Red]-#,##0_-;-_-&quot;), _
+        Array(&quot;_서식_숫자_천_회계_기호&quot;, &quot;+#,##0,_-;[Red]-#,##0,_-;-_-&quot;), _
+        Array(&quot;_서식_숫자_백만_회계_기호&quot;, &quot;+#,##0,,_-;[Red]-#,##0,,_-;-_-&quot;), _
+        Array(&quot;_서식_백분율&quot;, &quot;0%;[red]0%;-&quot;), _
+        Array(&quot;_서식_백분율_기호&quot;, &quot;+0%;[red]0%;-&quot;) _
+        )
+End Function
+
+' 2) 실행하면 ActiveWorkbook에 이름정의로 등록(중복이면 덮어쓰기)
+Public Sub Register_UserFormats_ToNames()
+    Dim wb As Workbook: Set wb = ActiveWorkbook
+    Dim items As Variant, it As Variant
+    Dim nm As String, fmt As String, refersToFormula As String
+
+    items = USER_FORMAT_LIST()
+
+    For Each it In items
+        nm = CStr(it(0))
+        fmt = CStr(it(1))
+
+        ' 이름정의의 RefersTo는 &quot;수식&quot;이어야 하므로 텍스트는 =&quot;...&quot; 형태로 저장
+        ' 큰따옴표(&quot;)가 서식문자열에 들어갈 경우를 대비해 이스케이프 처리
+        fmt = Replace(fmt, &quot;&quot;&quot;&quot;, &quot;&quot;&quot;&quot;&quot;&quot;)
+        refersToFormula = &quot;=&quot;&quot;&quot; &amp; fmt &amp; &quot;&quot;&quot;&quot;
+
+        ' 중복이면 무조건 덮어쓰기: 있으면 삭제 후 재등록
+        On Error Resume Next
+        wb.Names(nm).Delete
+        On Error GoTo 0
+
+        wb.Names.Add Name:=nm, RefersTo:=refersToFormula
+    Next it
+
+    MsgBox &quot;사용자 서식 리스트를 이름정의로 등록 완료&quot;, vbInformation
+End Sub
+</code></pre>
+<p>프로시저를 실행하면 다음과 같이 사전 설정한 사용자서식이 이름정의에 등록된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/03.png" alt="img" /></p>
+<p>TEXT 함수 사용시, 리스트형태로 사전 설정한 사용자 서식이 보이기 때문에, 헤깔릴 위험도 줄어든다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/01.png" alt="img" /></p>
+<p>적용된 결과는 다음과 같다.
+TEXT 함수이기 때문에 CHAR(10)과 함께 두줄을 표기하고, 각 줄에 다른 서식을 적용하는 것도 가능하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/02.png" alt="img" /></p>
+<h2>#3 이름정의의 한계, 어쩔수 없이 사용해야하는 셀스타일</h2>
+<p>이름정의는 TEXT 함수를 쓰기 위함이었는데, TEXT 함수를 사용하니, 문제가 있다. 바로, TEXT 함수의 반환값이 TEXT가 되버린다는 것이다.
+즉, 1000000 을 백만단위 표기로 바꾸면 1이 되는데, 표시형식 뿐 아니라 값까지 1이 되어버린다는 것이다. 즉, 연산을 하게 되면, 1백만이 아니라 1이 연산이 된다.</p>
+<p>그래서...</p>
+<p>맨 위의 예시처럼 두줄에 각각의 연산을 하는 상황이 아니라면 셀스타일에 등록을 하는 것이 낫다.
+이 또한 귀찮으니, VBA에 추가를 하면 다음과 같다.</p>
+<p>최종 프로시저는 Register_UserFormats_ToNames 가 된다.
+이름이 길면 셀스타일에 나오지 않기 때문에 &quot;<em>서</em>....&quot; 로 시작하도록 축약해서 적었다.
+{.text-box}</p>
+<p><code>sample.bas</code></p>
+<pre><code class="language-vb">Option Explicit
+
+' 1) 여기에서 &quot;사용자 서식 리스트&quot;만 관리하면 됩니다.
+'    형식: Array( Array(&quot;이름정의명&quot;, &quot;서식문자열&quot;), ... )
+Private Function USER_FORMAT_LIST() As Variant
+    USER_FORMAT_LIST = Array( _
+        Array(&quot;_서_일&quot;, &quot;#,##0;[Red]-#,##0;-&quot;), _
+        Array(&quot;_서_천&quot;, &quot;#,##0,;[Red]-#,##0,;-&quot;), _
+        Array(&quot;_서_백만&quot;, &quot;#,##0,,;[Red]-#,##0,,;-&quot;), _
+        Array(&quot;_서_일_회&quot;, &quot;#,##0_-;[Red]-#,##0_-;-_-&quot;), _
+        Array(&quot;_서_천_회&quot;, &quot;#,##0,_-;[Red]-#,##0,_-;-_-&quot;), _
+        Array(&quot;_서_백만_회&quot;, &quot;#,##0,,_-;[Red]-#,##0,,_-;-_-&quot;), _
+        Array(&quot;_서_일_회_기&quot;, &quot;+#,##0_-;[Red]-#,##0_-;-_-&quot;), _
+        Array(&quot;_서_천_회_기&quot;, &quot;+#,##0,_-;[Red]-#,##0,_-;-_-&quot;), _
+        Array(&quot;_서_백만_회_기&quot;, &quot;+#,##0,,_-;[Red]-#,##0,,_-;-_-&quot;), _
+        Array(&quot;_서_날&quot;, &quot;YYYY-MM-DD&quot;), _
+        Array(&quot;_서_날_요&quot;, &quot;YYYY-MM-DD(aaa)&quot;), _
+        Array(&quot;_서_율&quot;, &quot;0%;[red]0%;-&quot;), _
+        Array(&quot;_서_율_기&quot;, &quot;+0%;[red]0%;-&quot;) _
+        )
+End Function
+
+' 2) 실행하면 ActiveWorkbook에 이름정의로 등록(중복이면 덮어쓰기)
+Public Sub Register_UserFormats_ToNames()
+    Dim wb As Workbook: Set wb = ActiveWorkbook
+    Dim items As Variant, it As Variant
+    Dim nm As String, fmt As String, refersToFormula As String
+
+    items = USER_FORMAT_LIST()
+
+    For Each it In items
+        nm = CStr(it(0))
+        fmt = CStr(it(1))
+
+        ' 이름정의의 RefersTo는 &quot;수식&quot;이어야 하므로 텍스트는 =&quot;...&quot; 형태로 저장
+        ' 큰따옴표(&quot;)가 서식문자열에 들어갈 경우를 대비해 이스케이프 처리
+        fmt = Replace(fmt, &quot;&quot;&quot;&quot;, &quot;&quot;&quot;&quot;&quot;&quot;)
+        refersToFormula = &quot;=&quot;&quot;&quot; &amp; fmt &amp; &quot;&quot;&quot;&quot;
+
+        ' 중복이면 무조건 덮어쓰기: 있으면 삭제 후 재등록
+        On Error Resume Next
+        wb.Names(nm).Delete
+        On Error GoTo 0
+
+        wb.Names.Add Name:=nm, refersTo:=refersToFormula
+    Next it
+
+    MsgBox &quot;사용자 서식 리스트를 이름정의로 등록 완료&quot;, vbInformation
+   
+    Call Create_NumberOnly_Styles_From_Names
+End Sub
+
+Private Function BaseName(ByVal fullName As String) As String
+    If InStr(fullName, &quot;!&quot;) &gt; 0 Then
+        BaseName = Split(fullName, &quot;!&quot;)(1)
+    Else
+        BaseName = fullName
+    End If
+End Function
+
+Private Function ExtractFormatString(ByVal refersTo As String) As String
+    Dim s As String
+    s = refersTo   ' 예: =&quot;#,##0,,&quot;
+
+    If Left$(s, 2) = &quot;=&quot;&quot;&quot; And Right$(s, 1) = &quot;&quot;&quot;&quot; Then
+        s = Mid$(s, 3, Len(s) - 3)
+        s = Replace(s, &quot;&quot;&quot;&quot;&quot;&quot;, &quot;&quot;&quot;&quot;)
+        ExtractFormatString = s
+    Else
+        ExtractFormatString = &quot;&quot;
+    End If
+End Function
+
+Public Sub Create_NumberOnly_Styles_From_Names()
+    Dim wb As Workbook: Set wb = ActiveWorkbook
+    Dim n As Name
+    Dim styleName As String, fmt As String
+    Dim st As Style
+
+    For Each n In wb.Names
+        styleName = BaseName(n.Name)
+
+        If Left$(styleName, 3) = &quot;_서_&quot; Then
+            fmt = ExtractFormatString(n.refersTo)
+            If fmt = &quot;&quot; Then GoTo NextName
+
+            ' 기존 스타일 삭제
+            On Error Resume Next
+            wb.Styles(styleName).Delete
+            On Error GoTo 0
+
+            ' 스타일 생성
+            Set st = wb.Styles.Add(Name:=styleName)
+
+            ' ?? 포함 항목 제어 (핵심)
+            With st
+                .IncludeAlignment = False
+                .IncludeFont = False
+                .IncludeBorder = False
+                .IncludePatterns = False   ' Fill
+                .IncludeProtection = False
+
+                .IncludeNumber = True      ' ← 이것만 포함
+                .NumberFormat = fmt
+            End With
+        End If
+NextName:
+    Next n
+
+    MsgBox &quot;Number만 포함된 스타일 생성 완료&quot;, vbInformation
+End Sub
+</code></pre>
+<p>다음과 같이 셀 스타일에 등록이 된 것을 확인할 수 있다. 이제 이름정의로 TEXT 함수를 사용하거나, Custom 셀스타일을 적용할 수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/04.png" alt="img" /></p>
+<p>사용을 위한 프로세스는 다음과 같다.</p>
+<p>→ 엑셀 호출시 불러들일 xlam 파일을 xlstart 폴더에 저장 (이름 자유)
+→ 이름이 macro.xlam 이면, 해당 파일에 위에 적은 코드를 신규 프로시저로 복사 후 저장, 리본메뉴에 버튼 등록.
+→ 해당 파일이 엑셀 시작될때마다, 뜰 것이고, 필요한 workbook 활성화 상태에서 리본메뉴에서 버튼을 클릭하면 이름정의로 저장
+{.text-box}</p>
+<h2>#4 새문서에 셀스타일 자동 정의 하기</h2>
+<p>xlxt 파일을 사용해서 새문서에 자동으로 셀스타일을 적용하는 방식이다. 특히 셀스타일을 자주 건드려야하는 일을 하고 있다면 추천할만한 기능이다. 방법은 간단하다.</p>
+<p>→ 새문서를 켠다.
+→ 원하는 셀서식을 미리 저장한다.
+→ XLXT 형식으로 저장을 한다.
+→ XLSTART 폴더에 저장을한다.
+{.text-box}</p>
+<p>홈 &gt; 스타일 리본 메뉴에 아래쪽 화살표를 누르면 아래와 같이 나오는데, 새 셀 스타일을 눌러준다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/09.png" alt="myimg" /></p>
+<p>스타일 작성 창이 나오고, 내가 원하는 스타일을 작성해 준다. 방식은 셀서식 설정과 동일하며, 어떤 항목을 저장해줄지 선택도 가능하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/07.png" alt="myimg" /></p>
+<p>저장을 했으면, XLTX파일로 저장을하고, XLSTART폴더를 찾아서 넣어준다. XLSTART 폴더는 아래 경로 정도에 있다.(버전마다 OFFICE12 인지 14인지 다를 것임)</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/05.png" alt="myimg" /></p>
+<p>저장을 할때는 book.xltx로 파일이름을 바꿔야한다는 점. 반드시 기억하자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/06.png" alt="myimg" /></p>
+<p>다시 엑셀 새문서를 만들어 보면 사용자 지정 스타일이 들어와 있음을 확인할 수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/08.png" alt="myimg" /></p>
+<p>주의해야할 점은 새문서를 만들때만 나온다는 것이다. 기존 엑셀문서를 열기 하는 것이라면, 적용되지 않는다.
+나는 회사에서 빈번하게 천단위나 백만단위로 표시 형식을 바꿀일이 있기 때문에, 스타일로 지정해 놓았다. 테두리를 사전 지정해서 테이블을 그릴 때 활용해도 괜찮을 것이다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

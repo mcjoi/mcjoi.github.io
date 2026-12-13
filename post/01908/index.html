@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 참조표(테이블)을 이름정의에 사용하기 위한 배열로 변환 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01908/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 참조표(테이블)을 이름정의에 사용하기 위한 배열로 변환</h1><div class="post-meta"><div class="post-meta-date"><span>2022-11-09</span></div></div></header>
+<div class="post-content"><h2>참조표(테이블)을 이름정의에 사용하기 위한 배열로 변환</h2>
+<p>얼마 전에, 이름정의에 배열로 참조표(테이블)을 넣어서, 사용하는 방법에 대한 글을 적은 적이 있다. 한번 해놓으면 편하게 사용할 수 있지만, 단점은 아무래도, 따옴표와 컴마, 그리고 세미콜론까지 입력이 용이하지 않은 창에 수기로 타자를 치기가 어렵다는 점이겠다.</p>
+<p>VBA로 간단하게 테이블을 배열 텍스트로 변환하는 코드이다.
+테이블 영역을 선택하면 txt파일이 생기고, 이를 클립보드에 복사하는 과정까지이다. 구지 txt파일을 생성하지 않아도 되지만, 변환과정에서 생기는 오류 등을 확인하기 위한 LOG라고 보면 되겠다. 문제가 없다면 구지 파일을 켜지 않아도 되고, 기본적으로 &quot;문서&quot; 폴더에 저장된다.</p>
+<ul>
+<li>아래 코드에 고정으로 적힌 문서폴더 경로는 각자에 맞춰 수정해야한다.</li>
+</ul>
+<p>클립보드로 복사하는 방법으로 변경하였다. 파일이 생성되지 않아, 훨씬 수월해졌다.
+또한 찾는 값이 위치하는 맨 좌측 컬럼의 값이 숫자인 경우, 텍스트로 처리되지 않도록 변경하였다.</p>
+<pre><code class="language-vb">Private Sub tableToArray()
+
+Dim myTableRng As Range
+
+On Error Resume Next
+Application.DisplayAlerts = False
+    Set myTableRng = Application.InputBox(&quot;변환할 테이블을 선택하세요, 레이블행은 제외하세요&quot;, , , , , , , 8)
+Application.DisplayAlerts = True
+
+On Error GoTo 0
+
+If myTableRng Is Nothing Then
+    MsgBox &quot;범위를 선택하지 않아, 종료합니다&quot;
+    GoTo dd
+End If
+
+txt = &quot;&quot;
+    For r = 1 To myTableRng.Rows.Count    
+        If r = 1 Then
+            txt = &quot;={&quot;
+        End If         
+
+            For c = 1 To myTableRng.Columns.Count        
+                If IsNumeric(myTableRng(r, c)) And c = 1 Then            
+                    txt = txt &amp; myTableRng(r, c)            
+                Else: txt = txt &amp; &quot;&quot;&quot;&quot; &amp; myTableRng(r, c) &amp; &quot;&quot;&quot;&quot;            
+                End If            
+                If c = myTableRng.Columns.Count Then
+                    If r &lt;&gt; myTableRng.Rows.Count Then
+                        txt = txt &amp; &quot;;&quot;
+                    End If
+                Else
+                    txt = txt &amp; &quot;,&quot;
+                End If            
+        Next c      
+
+        If r = myTableRng.Rows.Count Then        
+            txt = txt &amp; &quot;}&quot;            
+        End If        
+    Next r    
+    copyVariable (txt)   
+dd:
+End Sub
+
+Public Function copyVariable(Optional s$) As Boolean
+    Dim v: v = s  'Cast to variant for 64-bit VBA support
+
+    With CreateObject(&quot;htmlfile&quot;)
+        With .parentWindow.clipboardData
+            Select Case True
+                Case Len(s): .setData &quot;text&quot;, v
+                Case Else:   copyVariable = .GetData(&quot;text&quot;)
+            End Select
+        End With
+    End With
+End Function
+</code></pre>
+<p>끝.</p>
+</div></article></main></body></html>

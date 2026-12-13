@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 데이터 셀 순서 거꾸로 뒤집기(바꾸기) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01976/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 데이터 셀 순서 거꾸로 뒤집기(바꾸기)</h1><div class="post-meta"><div class="post-meta-date"><span>2016-11-17</span></div></div></header>
+<div class="post-content"><p><a href="https://www.youtube.com/watch?v=P8EtSti7qU4">YouTube</a></p>
+<h2>엑셀 함수로 뒤집기</h2>
+<p>편의상 1부터 6까지의 숫자가 있다고 치자. 우측 열에 거꾸로 뒤집어서 넣을 생각이다.
+(숫자로 되어있다면 구지 이렇게 할 필요가 없다. 편의상이라고 했다.)</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01976/01.jpg" alt="myimg" /></p>
+<p>OFFSET 함수를 활용할 예정이다.
+OFFSET 함수는 특정 셀로부터 X열만큼, Y행만큼 떨어진 곳의 값을 반환해준다.</p>
+<p>=OFFSET(
+기준이 되는 셀,옮기고 싶은 값이 들어있는 셀과의 행간격,
+옮기고 싶은 값이 들어있는 셀과의 열간격
+)
+{.text-box}</p>
+<p>글로써놓고 보니 나도 잘 모르겠다.</p>
+<p>C4 셀에는 B9의 값이 들어와야 하니, 옮기고 싶은 값의 셀과의 행간격은 5가 되겠다.
+단순히 5를 입력해도 되지만, 자동 채우기를 해야하는 관계로 아래로 갈수록 5-4-3-2-1이라는 값을 만들어 내야 한다.</p>
+<p>숫자가 들어있는 전체 영역의 갯수(6)를 세어 전체 수를 만들고, ---------------(A)
+아래로 하나씩 내려갈때마다 값이 하나씩 증가되는 것을 해당 열의 행번호로 잡았다. ------------(B)
+{.text-box}</p>
+<p>이런식이 될테다</p>
+<p>=OFFSET(값,A,B)
+{.text-box}</p>
+<p>입력해보면 아래와 같다.</p>
+<p>=OFFSET(B$4,COUNTA(B$4:B$9)-ROW(B1),)
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01976/02.jpg" alt="myimg" /></p>
+<p align="center"><code> 열 이동은 없으므로 열 인수 입력은 공백으로 둔다. </code></p>
+<p>기준이 되는 값과 데이터가 들어있는 영역은 변하면 안되기 때문에 절대참조로 해둔다.</p>
+<p>=OFFSET(B$4,COUNTA(B$4:B$9)-ROW(B1), 열 입력)
+{.text-box}</p>
+<p>결과는 아래와 같다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01976/03.jpg" alt="myimg" /></p>
+<p>단, 1,2,3 행을 삭제하거나 변화를 주면, 수식이 어그러질 수 있다.
+사실 이게 귀찮아서, VBA로 했었던거긴 하지만....</p>
+<h2>엑셀 VBA로 뒤집기</h2>
+<p>의외로 DB에서 추출한 데이터가 뒤집혀 있는 경우가 많다. 대부분 경우, 엑셀 노가다로 충분하지만, 엑셀에 버튼을 만들어 놓으면 편할 수 있다.
+개인적으로 VBA를 몰랐을때 처음으로 시도한 거라 애착이 가고, 회사에서 가장 많이 자주 쓰고 있는 코드이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01976/01.gif" alt="myimg" /></p>
+<pre><code class="language-vb">Sub upsidedown()
+
+Dim i As Integer
+Dim j As Integer
+Dim EndRowNum As Integer
+
+i = ActiveCell.Row
+j = ActiveCell.Column
+
+EndRowNum = ActiveCell.End(xlDown).Row - ActiveCell.Row + 1
+
+For k = 1 To EndRowNum
+    Cells(i + k - 1, j + 1) = Cells(i + EndRowNum - k, j).Value
+Next k
+
+End Sub
+</code></pre>
+<p>끝.</p>
+</div></article></main></body></html>

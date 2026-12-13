@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 두 개 엑셀파일간 업데이트 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01982/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 두 개 엑셀파일간 업데이트</h1><div class="post-meta"><div class="post-meta-date"><span>2016-11-17</span></div></div></header>
+<div class="post-content"><h2>두 개 엑셀파일간 업데이트</h2>
+<p>가끔 문서를 돌리고 취합해야하는 일이 있다. 멍청한 구성원이 순서를 바꾸지만 않는다면, 쉽게 업데이트 코드를 쓸수 있을 것 같다.
+아래 코드는 1.XLSX / 2A.XLSX 두개의 파일에 대해 아래 조건대로 업데이트 한다.</p>
+<ul>
+<li>1의 셀이 비어 있으면 2A에서 1로 값 복사</li>
+<li>1과 2A의 값이 다르면 2A의 값으로 1의 값을 대체. 단, 2A에 해당셀의 값이 없으면 복사하지 않음
+{.text-box}</li>
+</ul>
+<p>컴이 느려터진 관계로 가로/세로 20번 까지만 설정했다. 왜 오래걸리는지 모르겟다. 아시는분은 알려주시라.
+응용이 가능하겠지만. 시간 관계상 제외하고, 복사해올 참조 엑셀의 이름을 적는 식으로 만들었다.
+오늘도 새로운걸 시도하진 않았고, 아는 만큼만 하게 되더라는.... ㅋㅋ</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01982/01.gif" alt="myimg" /></p>
+<pre><code class="language-vb">Sub UPDATE()
+
+Dim i As Integer
+Dim j As Integer
+Dim workbookname As String
+
+workbookname = InputBox(&quot; &quot;)
+
+For i = 1 To 20
+    For j = 1 To 20
+        If ThisWorkbook.ActiveSheet.Cells(i, j) = &quot;&quot; Then
+            Workbooks(workbookname).ActiveSheet.Cells(i, j).Copy Destination:=ThisWorkbook.ActiveSheet.Cells(i, j)
+        Else
+            If Workbooks(workbookname).ActiveSheet.Cells(i, j) &lt;&gt; &quot;&quot; Then
+            Workbooks(workbookname).ActiveSheet.Cells(i, j).Copy Destination:=ThisWorkbook.ActiveSheet.Cells(i, j)
+            End If
+        End If
+    Next j
+Next i
+
+End Sub
+</code></pre>
+<p>사용성이 너무 떨어지는데, 이는 차차 업그레이드 하기로..</p>
+<p>끝.</p>
+</div></article></main></body></html>

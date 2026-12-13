@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 점수 구간별 등급, vlookup의 range_lookup 옵션으로 쉽게 설정하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01909/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 점수 구간별 등급, vlookup의 range_lookup 옵션으로 쉽게 설정하기</h1><div class="post-meta"><div class="post-meta-date"><span>2022-11-09</span></div></div></header>
+<div class="post-content"><h2>점수 구간별 등급, vlookup의 range_lookup 옵션으로 쉽게 설정하기</h2>
+<p>점수나 포인트 구간이 있을 때, vlookup으로 해당 점수에 대한 구간을 구하는 방법을 알아본다. 어렴풋이는 알아도 쓸때마다 좀 해깔려서 정리를 해둔다.</p>
+<p>아래와 같은 기준 테이블이 있다. 60점 미만은 과락, 80점 미만은 보통, 100점 미만은 우수, 100점은 최우수인 기준이 있다고 하자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01909/01.png" alt="myimg" /></p>
+<p>vlookup에서 참조할 테이블로 기준을 다시 정리했다. 여기서 아주아주아주 중요한 점은 점수가 오름차순으로 정렬되어있어야 한다는 점이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01909/02.png" alt="myimg" /></p>
+<p>vlookup함수를 적용한다. 대부분의 경우에서 마지막 lookup_range 변수에 false값을 넣는데, 구간을 찾을 것이기 때문에 TRUE 값을 넣어준다. 그럼, 순차적인 구간으로 처리가 된다. 해당 변수는 optional 이기 때문에, 생략을 할 경우, 기본적으로 TRUE값이 들어간다. 즉, 생략해도 무방하지만, 왠만하면 기재해주는 것이 좋다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01909/03.png" alt="myimg" /></p>
+<p>뭐.. 더 쓸말이 없다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

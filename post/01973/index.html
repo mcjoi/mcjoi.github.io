@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>ppt - 텍스트 서식 한꺼번에 적용하기(볼드, 이탤릭) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01973/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>ppt - 텍스트 서식 한꺼번에 적용하기(볼드, 이탤릭)</h1><div class="post-meta"><div class="post-meta-date"><span>2017-04-11</span></div></div></header>
+<div class="post-content"><p><a href="https://www.youtube.com/watch?v=EWFtcruNgbA">YouTube</a></p>
+<h2>파워포인트(ppt) 텍스트 서식 한꺼번에 적용하기(볼드, 이탤릭)</h2>
+<p>파워포인트를 쓰다보면, 100장이 넘는 문서에 폰트나 텍스트 서식을 한꺼번에 바꾸려면,암담할 때가 있다.
+폰트 바꾸기 기능은 있지만, 서식을 일괄로 바꾸는 기능은 아직 없는 것 같다.</p>
+<p>VBA로 한번 해보자.</p>
+<p>그냥 샘플로, 2개의 슬라이드를 준비했다.</p>
+<ul>
+<li>1번은 그냥 텍스트 박스.</li>
+<li>2번은 표안에 있는 텍스트.
+{.text-box}</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01973/03.jpg" alt="myimg" /></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01973/01.jpg" alt="myimg" /></p>
+<p>구조는 아래와 같다.</p>
+<ul>
+<li>전체슬라이드를 대상으로 슬라이드별 쉐이프를 순서대로 검사한다.</li>
+<li>(IF)텍스트박스면 안에 있는 텍스트에 볼드와 이탤릭 효과를 준다.</li>
+<li>(ELSEIF) 표이면, 표 셀을 하나하나씩 검사하여 텍스트에 볼드와 이탤릭 효과를 준다. 그렇지 않으면, IF 구문을 빠져나간다.
+{.text-box}</li>
+</ul>
+<p>IF 구문을 쓰지 않으면 복잡하지 않았을텐데, 그림이나 표에서 에러가 난다.</p>
+<pre><code class="language-vb">Sub outL_off()
+
+Dim x As Integer
+Dim y As Integer
+
+GG:
+
+전체슬라이드수 = ActivePresentation.Slides.Count
+
+For x = 1 To 전체슬라이드수
+  슬라이드안에있는도형수 = ActivePresentation.Slides(x).Shapes().Count
+    For y = 1 To 슬라이드안에있는도형수    
+        If ActivePresentation.Slides(x).Shapes(y).HasTextFrame Then
+            With ActivePresentation.Slides(x).Shapes(y).TextFrame2.TextRange.Font
+            .Bold = True
+            .Italic = True
+            End With   
+        ElseIf ActivePresentation.Slides(x).Shapes(y).HasTable = True Then
+            endR = ActivePresentation.Slides(x).Shapes(y).Table.Rows.Count
+            endC = ActivePresentation.Slides(x).Shapes(y).Table.Columns.Count            
+
+            For R = 1 To endR
+                For C = 1 To endC
+                    With ActivePresentation.Slides(x).Shapes(y).Table.Cell(R, C).Shape.TextFrame2.TextRange.Font
+                    .Bold = True
+                    .Italic = True
+                    End With
+                Next C
+            Next R
+        ElseIf ActivePresentation.Slides(x).Shapes(y).Type = msoGroup Then
+        ActivePresentation.Slides(x).Shapes(y).Ungroup
+
+        GoTo GG:
+        Else
+        GoTo DD:
+        End If
+    DD:
+    Next y
+Next x
+End Sub
+</code></pre>
+<p>실행결과는 아래와 같다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01973/02.jpg" alt="myimg" /></p>
+<p>파워포인트 VBA는 정보를 찾기가 정말 어렵다.
+다들 잘 알아서 해보시길...</p>
+<p>끝.</p>
+</div></article></main></body></html>

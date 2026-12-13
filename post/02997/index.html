@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>windows - Webp 변환 유틸 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/02997/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>windows - Webp 변환 유틸</h1><div class="post-meta"><div class="post-meta-date"><span>2025-12-22</span></div></div></header>
+<div class="post-content"><h2>inspiration</h2>
+<p>블로그 최적화를 위해서, webp 포맷을 자주 사용한다. 그런데, 매번 온라인상에서 이미지를 올려서 변환하기도, 포토샵을 사용하기도 좀 그렇다.</p>
+<p>구글 dev 사이트에서 변환 프로그램을 다운받았는데, 매번 cmd를 입력해줘야 하는 방식이다.
+이 또한 귀찮으니, 파이썬으로 간단한 프로그램을 짜본다.</p>
+<h2>execution</h2>
+<p>프로그램 위치는 아래와 같이 구성하고, 당연히 python 실행은 윈도우즈 path에 걸어서 어디서든 동작하게 만들어 둔다. 샘플코드는 다음과 같다.</p>
+<p>아래 코드가 저장된 python.py 파일
+└─ ─ ─ ─ ─ ─ libwebp-1.4.0-windows-x64 폴더
+{.text-box}</p>
+<p>바탕화면이든 어디든 batch 파일을 써서, 해당 python 프로그램이 실행될 수 있도록 해주면 끝이다.
+단, 본인의 python에 아래 패키지들이 사전에 install 되어있어야 한다.</p>
+<p>첫번째 탐색기가 뜨면 변환하고 싶은 파일을 선택해주고, 두번째 탐색기에서는 저장할 폴더를 선택해주면 된다.
+물론 코드를 좀 수정해서, 타겟 폴더를 원하는 폴더에 고정해줄 수도 있다.</p>
+<pre><code class="language-python">import os
+import tkinter
+from tkinter import filedialog
+
+from PIL import Image
+from PIL.ExifTags import TAGS
+
+def get_image_width(image_path):
+    # Open the image
+    with Image.open(image_path) as img:
+        # Get the width
+        return img.width            
+
+if __name__ == '__main__':
+
+    # 폴더선택
+    root = tkinter.Tk()
+    root.withdraw()
+
+    file_path = filedialog.askopenfilenames(
+        parent=root, initialdir=&quot;/&quot;, title='Please select target files') # 대상파일선택
+
+    dir_path = filedialog.askdirectory(
+        parent=root, initialdir=&quot;/&quot;, title='Please select saving directory') # 저장폴더선택
+
+    programPath = os.getcwd() + &quot;/libwebp-1.4.0-windows-x64/bin/cwebp.exe&quot; # 프로그램저장경로(수정!!!)
+   
+    for fileConvertion in file_path :        
+       
+        filename = os.path.basename(fileConvertion)        
+        name, extension = os.path.splitext(filename, )        
+
+        # Example usage
+        image_path = fileConvertion
+        print(image_path)
+        width = get_image_width(image_path)
+        print(f&quot;Image width: {width}&quot;)
+        if width &gt; 700 :
+            command = programPath + ' &quot;' + fileConvertion + '&quot; -q 100 -resize 700 0 -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            print(command)
+        else :
+            command = programPath + ' &quot;' + fileConvertion + '&quot; -q 100 -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+   
+        os.system(command=command)
+</code></pre>
+<p>그런데, webp 변환 이후 결과물의 이미지 퀄리티가 떨어져 보이는건 느낌적인 느낌일까?</p>
+<p>단지 느낌만은 아니다.
+전반적으로 레드 컬러톤이 다운된다는 것을 알게 되었다. 해당 프로그램 설명페이지에 있는 수많은 옵션들을 건드려봐야 알 수 있을 것 같기는하다.</p>
+<h2>옵션 업데이트, exif 정보 유지</h2>
+<p>위에 언급했듯 변환을 하면서, 레드 컬러의 열화가 있고, exif정보가 날아가는 문제가 있었는데, 옵션조정과 exif 프로그램을 추가하여 정보를 유지하도록 했다.</p>
+<p>아래 코드가 저장된 python.py 파일
+└─ ─ ─ ─ ─ ─ libwebp-1.4.0-windows-x64 폴더
+└─ ─ ─ ─ ─ ─ exiftool-13.12_64 폴더
+{.text-box}</p>
+<p>파이썬 실행코드를 아래와 같이 수정해봤다.</p>
+<p>✶ 메뉴얼을 보고, 화질에 영향을 준다는 요소들을 전부 제외하거나 추가를 해봤지만, 옵션 조정으로 레드컬러를 보존하는 것도 신통치 않은 것 같다.
+✶ exiftool 프로그램을 다운 받은 뒤 동일한 경로에 추가해서 exif 정보 유지를 하도록 했는데 이건 어느정도 성공한 듯하다.
+{.text-box}</p>
+<p>샘플코드는 다음과 같다. 수많은 옵션 주석이 나의 간절함을 나타내는 듯하다.</p>
+<pre><code class="language-python">import os
+import tkinter
+from tkinter import filedialog
+
+from PIL import Image
+from PIL.ExifTags import TAGS
+
+def get_image_width(image_path):
+    # Open the image
+    with Image.open(image_path) as img:
+        # Get the width
+        return img.width
+   
+def get_image_height(image_path):
+    # Open the image
+    with Image.open(image_path) as img:
+        # Get the width
+        return img.height
+   
+if __name__ == '__main__':
+
+    # 폴더선택
+    root = tkinter.Tk()
+    root.withdraw()
+
+    file_path = filedialog.askopenfilenames(
+        parent=root, initialdir=&quot;/&quot;, title='Please select target files')
+
+    dir_path = filedialog.askdirectory(
+        parent=root, initialdir=&quot;/&quot;, title='Please select saving directory')
+
+    programPath = os.getcwd() + &quot;/libwebp-1.4.0-windows-x64/bin/cwebp.exe&quot;
+    programPath_exif = os.getcwd() + &quot;/exiftool-13.12_64/exiftool.exe&quot;
+   
+    for fileConvertion in file_path :        
+       
+        filename = os.path.basename(fileConvertion)        
+        name, extension = os.path.splitext(filename, )        
+
+        # Example usage
+        image_path = fileConvertion
+       
+        width = get_image_width(image_path)
+        height = get_image_height(image_path)       
+       
+        if width &gt; 702 :
+            changeheight =  int(round(height * 702 / width))           
+            command = programPath + ' &quot;' + fileConvertion + '&quot; -lossless -z 0 -exact -m 6 -resize 702 &quot;' + str(changeheight) + '&quot; -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            # command = programPath + ' &quot;' + fileConvertion + '&quot; -z 0 -exact -m 6 -noalpha -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            # command = programPath + ' &quot;' + fileConvertion + '&quot; -z 0 -exact -m 6 -resize 700 0 -noalpha -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            # command = programPath + ' &quot;' + fileConvertion + '&quot; -lossless -z 0 -exact -m 6 -resize 700 0 -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            # command = programPath + ' &quot;' + fileConvertion + '&quot; -lossless -q 100 -resize 700 0 -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            # command = programPath + ' &quot;' + fileConvertion + '&quot; -q 100 -m 6 -preset photo -short -resize 700 0 -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            command_exif = programPath_exif + ' -TagsFromFile' + ' &quot;' + fileConvertion + '&quot; &quot;' + dir_path + '/' + name + '.webp&quot;'
+        else :
+            command = programPath + ' &quot;' + fileConvertion + '&quot; -lossless -z 0 -exact -m 6 -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            # command = programPath + ' &quot;' + fileConvertion + '&quot; -z 0 -exact -m 6 -noalpha -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            # command = programPath + ' &quot;' + fileConvertion + '&quot; -lossless -z 0 -exact -m 6 -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            # command = programPath + ' &quot;' + fileConvertion + '&quot; -lossless -q 100 -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            # command = programPath + ' &quot;' + fileConvertion + '&quot; -q 100 -m 6 -preset photo -short -o &quot;' + dir_path + '/' + name + '.webp&quot;'
+            command_exif = programPath_exif + ' -TagsFromFile' + ' &quot;' + fileConvertion + '&quot; &quot;' + dir_path + '/' + name + '.webp&quot;'
+               
+        os.system(command=command)
+        os.system(command=command_exif)
+</code></pre>
+<p>일단은 여기까지.</p>
+<p>끝.</p>
+</div></article></main></body></html>

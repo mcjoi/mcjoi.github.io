@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 색칠된 셀의 행 삭제하기 또는 값 합산하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01978/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 색칠된 셀의 행 삭제하기 또는 값 합산하기</h1><div class="post-meta"><div class="post-meta-date"><span>2016-11-17</span></div></div></header>
+<div class="post-content"><h2>색칠된 셀의 행 삭제하기</h2>
+<p>문서를 검토하다 보면 특정 조건에 따라 셀에 색을 칠하는 경우가 많다.
+노가다이든, 조건부 서식이든..</p>
+<p>그 다음이 문제다.
+색 구분 해놓은걸 처리를 해야할 경우,
+다시 일일이 선택해서 뭔가를 해야하는 경우가 많다.
+대부분의 경우, 선택한걸 삭제하는 경우가 많으므로, 삭제하는 코드로 짯다.</p>
+<p>간단하다.</p>
+<p>선택 영역 내에서 기본 설정색(마치 흰색으로 보이는 아무것도 없는 색)이 아니면 행을 지우게 해놨다
+의외로 유용하다.</p>
+<ul>
+<li>단, 조건부 서식에서 설정된 색은 먹히지 않는다!!!!</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01978/01.gif" alt="myimg" /></p>
+<pre><code class="language-vb">Sub row_del_COLOR()
+
+Dim myRNG As Range
+Dim i As Integer
+Dim CmyRNG As Integer
+
+On Error Resume Next
+Application.DisplayAlerts = False
+    Set myRNG = Application.InputBox(&quot;영역&quot;, , , , , , , 8)
+Application.DisplayAlerts = True
+
+CmyRNG = myRNG.Count
+
+For i = CmyRNG To 1 Step -1
+    If myRNG(i).Interior.ColorIndex &lt;&gt; -4142 Then
+    myRNG(i).EntireRow.Select
+    Selection.Delete
+    End If
+Next
+
+On Error Resume Next
+Application.DisplayAlerts = False
+    myRNG(1).Activate
+Application.DisplayAlerts = True
+
+End Sub
+</code></pre>
+<h2>[보너스] 짝수값이 들어 있는 셀 색칠하기</h2>
+<p>특정 영역에서 값이 짝수이면, 회색을 칠하고, 우측셀에 +1 한 값을 넣어본다.
+아무 의미는 없다. 어느새 mod 함수를 까먹고 있었다는 사실을 알아냈다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01978/01.gif" alt="myimg" /></p>
+<pre><code class="language-vb">Sub range_T()
+
+Dim a As Range
+Dim k As Integer
+
+Set a = Range(&quot;a1:a10&quot;)
+For i = 1 To 10
+    k = Val(a(i))
+        If k Mod 2 = 0 Then
+          a(i).Offset(0, 1) = k + 1
+          a(i).Interior.Color = RGB(97, 97, 97)
+        End If
+Next i
+End Sub
+</code></pre>
+<h2>색칠된 셀의 합계 구하기</h2>
+<p>특정 조건에 대하여 셀 색을 칠하는 것은 조건부 서식으로 되는데,
+색이 칠해진 셀에 대하여, 합계를 구하는 방법이 묘연하다.</p>
+<p>배열수식으로 간단하게 만들어질 줄 알았는데, VBA를 사용해야하는 것 같다.
+없으면 만들어야지 뭐..</p>
+<h2>방법</h2>
+<p>다들 아는 것이겠지만, VBA 프로시저 중, 일반적으로 사용하는 SUB프로시저를 만들기엔 변수가 좀 많다. FUNCTION 프로시저로 UDF를 만들어서 사용하는 게 나을 것 같다.</p>
+<p>그래도 뭐가 나을지 모르니, 둘 다 해보자.</p>
+<h3>CASE #1. SUB 프로시저 사용</h3>
+<p>영역을 INPUTBOX로 받아서, 색상을 확인한다.흰색이 아니면, 값을 저장해서, 이후에 해당하는 값을 합산한다. 모든 영역에 검사가 끝나면, 최종적으로 합산된 값을 반환한다.</p>
+<p>그런데.. 어디다가 반환할 것인가?
+셀을 지정해주거나, 현재 셀로 해도 되지만, 뭐.. 일단 아무데나..</p>
+<p>작성된 코드는 아래와 같다.
+흰색 셀 색상 코드를 확인해서 넣어주는 것이 키포인트</p>
+<pre><code class="language-vb">Sub colorSum()
+
+On Error Resume Next
+Application.DisplayAlerts = False
+    Set 영역 = Application.InputBox(&quot;영역을 선택하세요&quot;, , , , , , , 8)
+Application.DisplayAlerts = True
+
+For i = 1 To 영역.Count
+    If 영역(i).Interior.Color &lt;&gt; 16777215 Then
+        합계 = 합계 + 영역(i).Value
+    End If
+Next i
+
+ActiveCell.Value = 합계
+
+End Sub
+</code></pre>
+<h3>CASE #2. FUNCTION 프로시저 사용</h3>
+<p>함수의 인수로 영역을 넣어준다.
+나머지 과정은 위와 동일하고, 함수이니, 현재 셀에 반환이 된다.</p>
+<p>그런데.. 색상값을 변경해도, 값이 변하지 않기 때문에, 함수가 재계산되지 않는다.
+그냥 F9를 누르지.. 머..</p>
+<p>작성된 코드는 아래와 같다.</p>
+<pre><code class="language-vb">'사용자 함수
+Function cSum(rng As Range) As Double
+    Application.Volatile
+    Set 영역 = rng
+    For i = 1 To 영역.Count
+        If 영역(i).Interior.Color &lt;&gt; 16777215 Then
+            합계 = 합계 + 영역(i).Value
+        End If
+    Next i
+    cSum = 합계
+End Function
+</code></pre>
+<p>조건부 서식에서의 색상만 인식했어도 좋았을텐데, 참 아쉽다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

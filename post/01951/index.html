@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 수식 에러의 근원. 복사와 자르기. 절대참조와 상대참조. | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01951/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 수식 에러의 근원. 복사와 자르기. 절대참조와 상대참조.</h1><div class="post-meta"><div class="post-meta-date"><span>2020-11-20</span></div></div></header>
+<div class="post-content"><h2>엑셀 수식에러의 근원. 복사와 자르기. 절대참조와 상대참조</h2>
+<p>수식에서 셀 참조를 할때, 절대참조와 상대참조가 있다는건 다 알고 있는 사실이다.
+드래그로 자동완성을 할것을, 고려할때는 이를 심각하게 생각하지만, 셀이나 열/행을 통째로 옮길 때는 잘 고려하지 않게 된다.</p>
+<p>아주 간단하지만, 모든실수의 근원, 예상은 가능하지만, 매번 혼란스러운 것. 고수들도 가끔 잊을 때가 있을 그것.</p>
+<p>셀 또는 열/행을 통째로 옮길 때, 수식이 어찌 되는지 간단한 샘플로 보자.
+N1과 N2로 구성된 표가 있다. 옆에는 N1열의 합계를 내는 수식이 있다고 하자.
+물론 상대참조로 되어있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01951/01.png" alt="myimg" /></p>
+<p>N1열의 합은 39이다.
+옆에 셀에 이 수식이 들어있는 셀을 카피/페이스트로 복사를 할 예정이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01951/02.png" alt="myimg" /></p>
+<p>열이 이동했으니, 수식도 이동하게 되서, N2열의 합인 3이 되었다.
+너무 당연하지 않은가?</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01951/03.png" alt="myimg" /></p>
+<p>수식을 보면 상대참조로 인해 참조셀도 같이 이동했음을 확인할 수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01951/04.png" alt="myimg" /></p>
+<p>그렇다면, 카피/페이스트가 아니라, 컷/페이스트로 옮겨 보자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01951/05.png" alt="myimg" /></p>
+<p>상대참조로 설정되어 있더라도, 수식까지 같이 옮겨진 것을 확인할 수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01951/06.png" alt="myimg" /></p>
+<p>어떤가?
+이미 알고 있었나?</p>
+<p>이번엔 행을 통째로 카피 혹은 잘라내기로 옮겨보자.
+이 행위는 실무에서 정말 많이 하는 행위이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01951/07.png" alt="myimg" /></p>
+<p>너무도 당연하지만, N1 참조셀들이 같은 방향으로 밀린다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01951/08.png" alt="myimg" /></p>
+<p>하지만, 잘라내기로 했을 경우, 역시 값이 밀리지 않음을 확인할 수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01951/09.png" alt="myimg" /></p>
+<p>아주 작은 부분이지만, 지나칠 수 있는 부분이다.
+하지만, 지나칠 경우, 엄청 큰 화를 불러올 수 있으므로,기억해두자.</p>
+<p>끝.</p>
+</div></article></main></body></html>

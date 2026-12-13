@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 시트이름으로 하이퍼링크 만들기(시트이름 찾아 넘어가기) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/00977/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 시트이름으로 하이퍼링크 만들기(시트이름 찾아 넘어가기)</h1><div class="post-meta"><div class="post-meta-date"><span>2016-11-29</span></div></div></header>
+<div class="post-content"><p><a href="https://www.youtube.com/watch?v=WOB56976LmY">YouTube</a></p>
+<h2>시트이름 찾아 넘어가기</h2>
+<p>월별 또는 일별로 시트이름을 만들어서 관리를 하고 있다고 치자. 시트가 많아지면 나중에 그 시트를 찾기가 몹시 짜증난다.
+그래서 첫 시트에 아래와 같이 시트 이름으로 바로 갈 수 있는 하이퍼링크 목차 페이지를 만들어 놓으면 편하다.
+다른 시트로 하이퍼링크를 거는 방법은 아래와 같다. Sheet2 의 A1 셀로 이동하는 방법은 아래와 같다. 간단하지만, 모르면 절대 모른다.</p>
+<p>HYPERLINK(&quot;#시트이름!셀주소&quot;, &quot;버튼이름)
+=HYPERLINK(&quot;#Sheet2!A1&quot;, &quot;Sheet2의 A1셀로 이동하는 하이퍼링크&quot;)
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00977/1.jpg" alt="img" /></p>
+<p>응용해서 시트이름이 쭈욱 나와있고, 하이퍼링크 버튼을 옆에 쭈욱 기재한다고 치자.
+시트이름을 셀주소로 넣고 &amp; 로 연결해주면 끝이다.</p>
+<p>=HYPERLINK(&quot;#&quot;&amp;B4&amp;&quot;!A1&quot;,B4&amp;&quot;으로 이동하기&quot;)
+{.text-box}</p>
+<p>자동채우기로 표를 완성하면 된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00977/2.jpg" alt="img" /></p>
+<p>이동한 시트에서 다시 목차 페이지로 돌아오는 버튼을 만들어 놓는것도 잊지 말자~</p>
+<p>끝.</p>
+</div></article></main></body></html>

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>windows - 확장자별 폴더생성, 이동 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/02998/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>windows - 확장자별 폴더생성, 이동</h1><div class="post-meta"><div class="post-meta-date"><span>2025-12-22</span></div></div></header>
+<div class="post-content"><h2>inspiration</h2>
+<p>바탕화면이나, 영상/이미지가 섞여있는 카메라 촬영물 폴더를 정리하다보면, 한 폴더 안에 섞여 있는 여러 확장자들을 분리해낼 필요가 있다.</p>
+<h2>execution - python</h2>
+<p>폴더 안에 있는 확장자들을 확인해서 폴더를 생성하고, 각 파일을 해당하는 폴더 안으로 밀어넣는 기능을 코드로 짜두기로 한다. (사실상 큰 의미 없는 일이기도 하다.)</p>
+<p>파이썬 라이브러리 찾기 귀찮아서 노가다 수준으로 작업 진행.
+룰은 mov, arw 파일만 폴더를 생성하여 옮겨준다. 필요하다면, 확장자 리스트를 변경하거나, 추가해주면 된다.</p>
+<p><code>sample.py</code></p>
+<pre><code class="language-python">import os
+import tkinter
+from tkinter import filedialog
+import shutil
+
+# 폴더선택
+root = tkinter.Tk()
+root.withdraw()
+dir_path = filedialog.askdirectory(
+    parent=root, initialdir=&quot;/&quot;, title='Please select a directory')
+print(&quot;\ndir_path : &quot;, dir_path)
+
+# 폴더내파일검사
+global_cache = {}
+
+def cached_listdir(path):
+    res = global_cache.get(path)
+    if res is None:
+        res = os.listdir(path)
+        global_cache[path] = res
+    return res
+
+def moveFile(ext, str):
+    # 현재 파일 위치
+    filePath = dir_path + '/' + item        
+    # 옮길 파일 위치
+    finalPath = dir_path + '/' + str + '/' + item           
+    if os.path.isfile(filePath):
+        shutil.move(filePath, finalPath)          
+
+if __name__ == '__main__':   
+    # 기본 폴더 생성
+    newdir = [&quot;RAW&quot;, &quot;MOV&quot;]
+    for nd in newdir :
+        newtDir = dir_path + '/' + nd
+        if not os.path.isdir(newtDir):
+            os.mkdir(newtDir)   
+
+    # 각 기본 폴더에 옮겨질 확장자 리스트 정의
+    extList = {&quot;RAW&quot; : [&quot;arw&quot;, &quot;nef&quot;],
+               &quot;MOV&quot; : [&quot;mov&quot;, &quot;mp4&quot;],
+               }     
+    for item in cached_listdir(dir_path):       
+        # RAW에 해당하는 확장자인 경우        
+        for extItem in extList[&quot;RAW&quot;] :
+            if item.rpartition(&quot;.&quot;)[2] == extItem :
+                moveFile(extItem, &quot;RAW&quot;)
+        # MOV에 해당하는 확장자인 경우
+        for extItem in extList[&quot;MOV&quot;] :
+            if item.rpartition(&quot;.&quot;)[2] == extItem :
+                moveFile(extItem, &quot;MOV&quot;)
+    print(&quot;complete&quot;)  
+</code></pre>
+<h2>execution - rust</h2>
+<p>러스트로 구현을 한다면 다음과 같이 되겠다.</p>
+<p>빌드 후 exe 파일을 실행하면, 폴더 선택창이 나오는데, 원하는 폴더를 선택하기만 하면 끝이다. 폴더는 무시되고, 파일은 확장자별로 이동이 된다.</p>
+<p><code>sample.rs</code></p>
+<pre><code class="language-rust">// 주석 해제하면 콘솔 창 없이 실행됩니다 (Windows 전용 GUI 서브시스템).
+// #![windows_subsystem = &quot;windows&quot;]
+
+use anyhow::{Context, Result};
+use std::{
+    collections::HashMap,
+    ffi::OsStr,
+    fs,
+    path::{Path, PathBuf},
+};
+
+fn main() {
+    if let Err(e) = run() {
+        // 문제가 생기면 메시지 박스로 알려줍니다.
+        let _ = rfd::MessageDialog::new()
+            .set_title(&quot;오류&quot;)
+            .set_description(format!(&quot;{e:#}&quot;))
+            .set_level(rfd::MessageLevel::Error)
+            .show();
+        // 콘솔 빌드일 경우를 위해서도 에러 출력
+        eprintln!(&quot;{e:#}&quot;);
+    }
+}
+
+fn run() -&gt; Result&lt;()&gt; {
+    // 1) 폴더 선택 대화상자
+    let maybe_dir = rfd::FileDialog::new()
+        .set_title(&quot;정리할 폴더를 선택하세요&quot;)
+        .pick_folder();
+
+    let dir = match maybe_dir {
+        Some(d) =&gt; d,
+        None =&gt; return Ok(()), // 사용자가 취소
+    };
+
+    // 2) 선택한 폴더 내의 파일만 순회 (하위 폴더는 건드리지 않음)
+    let mut moved: usize = 0;
+    let mut skipped: usize = 0;
+    let mut by_ext: HashMap&lt;String, usize&gt; = HashMap::new();
+
+    for entry in fs::read_dir(&amp;dir).with_context(|| format!(&quot;폴더 접근 실패: {}&quot;, dir.display()))?
+    {
+        let entry = entry?;
+        let path = entry.path();
+
+        // 디렉터리는 스킵
+        let meta = match entry.metadata() {
+            Ok(m) =&gt; m,
+            Err(_) =&gt; {
+                skipped += 1;
+                continue;
+            }
+        };
+        if !meta.is_file() {
+            continue;
+        }
+
+        // 3) 확장자 추출 (없으면 &quot;no_extension&quot;)
+        let ext = ext_key(path.as_path());
+
+        // 4) 대상 폴더 생성
+        let target_dir = dir.join(&amp;ext);
+        fs::create_dir_all(&amp;target_dir)
+            .with_context(|| format!(&quot;하위 폴더 생성 실패: {}&quot;, target_dir.display()))?;
+
+        // 5) 파일 이동 (이름 충돌 시 _1, _2 …를 붙여 고유화)
+        let file_name = match path.file_name() {
+            Some(n) =&gt; n.to_owned(),
+            None =&gt; {
+                skipped += 1;
+                continue;
+            }
+        };
+        let mut target_path = target_dir.join(&amp;file_name);
+        target_path = ensure_unique_path(&amp;target_path);
+
+        match fs::rename(&amp;path, &amp;target_path) {
+            Ok(_) =&gt; {
+                moved += 1;
+                *by_ext.entry(ext).or_insert(0) += 1;
+            }
+            Err(_) =&gt; {
+                // 오류 종류와 무관하게 copy + remove 로 폴백
+                fs::copy(&amp;path, &amp;target_path).with_context(|| {
+                    format!(
+                        &quot;파일 복사 실패: {} → {}&quot;,
+                        path.display(),
+                        target_path.display()
+                    )
+                })?;
+                fs::remove_file(&amp;path)
+                    .with_context(|| format!(&quot;원본 삭제 실패: {}&quot;, path.display()))?;
+                moved += 1;
+                *by_ext.entry(ext).or_insert(0) += 1;
+            }
+        }
+    }
+
+    // 6) 결과 요약 메시지
+    let mut lines = vec![
+        format!(&quot;정리 대상: {}&quot;, dir.display()),
+        format!(&quot;이동한 파일: {moved}개&quot;),
+        format!(&quot;스킵: {skipped}개&quot;),
+        &quot;&quot;.into(),
+        &quot;확장자별 이동 결과:&quot;.into(),
+    ];
+    if by_ext.is_empty() {
+        lines.push(&quot;- (이동된 파일 없음)&quot;.into());
+    } else {
+        let mut items: Vec&lt;_&gt; = by_ext.into_iter().collect();
+        // 보기 좋게 정렬 (개수 내림차순, 그다음 확장자)
+        items.sort_by(|a, b| b.1.cmp(&amp;a.1).then_with(|| a.0.cmp(&amp;b.0)));
+        for (ext, cnt) in items {
+            lines.push(format!(&quot;  • {}: {}개&quot;, ext, cnt));
+        }
+    }
+
+    let _ = rfd::MessageDialog::new()
+        .set_title(&quot;정리 완료&quot;)
+        .set_description(lines.join(&quot;\n&quot;))
+        .set_level(rfd::MessageLevel::Info)
+        .show();
+
+    Ok(())
+}
+
+/// 파일의 확장자를 소문자로 정규화하여 폴더명으로 사용할 키를 생성.
+/// 확장자가 없으면 &quot;no_extension&quot;을 반환.
+fn ext_key(path: &amp;Path) -&gt; String {
+    path.extension()
+        .and_then(OsStr::to_str)
+        .map(|s| s.trim_matches('.').to_lowercase())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| &quot;no_extension&quot;.to_string())
+}
+
+/// 대상 경로가 이미 존재하면 뒤에 _1, _2…를 붙여서 충돌을 피함.
+fn ensure_unique_path(path: &amp;Path) -&gt; PathBuf {
+    if !path.exists() {
+        return path.to_path_buf();
+    }
+    let base = path.to_path_buf(); // mut 제거
+    let dir = base
+        .parent()
+        .map(|p| p.to_path_buf())
+        .unwrap_or_else(|| PathBuf::from(&quot;.&quot;));
+    let stem = base
+        .file_stem()
+        .and_then(OsStr::to_str)
+        .unwrap_or(&quot;file&quot;)
+        .to_string();
+    let ext = base.extension().and_then(OsStr::to_str);
+
+    let mut idx: u32 = 1;
+    loop {
+        let mut candidate = dir.join(format!(&quot;{stem}_{idx}&quot;));
+        if let Some(e) = ext {
+            candidate.set_extension(e);
+        }
+        if !candidate.exists() {
+            return candidate;
+        }
+        idx += 1;
+    }
+}
+</code></pre>
+<h2>execution - excel - vba</h2>
+<p>생각만치 잘 되지 않았지만, 한번 해놓고 나면, 응용해서, 엑셀프로그램과 연동해서 쓸수 있다는 장점은 있다.
+파일 리스트 시트를 만든다거나.. 블로그 글들을 여러개 참고 했는데, 메모를 해놓지 않아, 참조 경로를 나열할 수가 없다.
+아쉬운 부분이지만, 혹시 이글을 보시는 분이 있다면 도움이 되길 바란다.</p>
+<p><a href="https://www.youtube.com/watch?v=2r0TpxY3zKQ">YouTube</a></p>
+<pre><code class="language-vb">Sub makeFolderMoveFileToFolderByExt()
+
+    Dim sht As Worksheet
+    Dim strDir As String
+    Dim strFile As String
+    Dim fso
+    Dim myFile
+    Dim ext As String
+    Dim extList() As String
+
+    ' 생성을 원하는 폴더리스트를 만들어줌 ==&gt; 요거만 수정해주면 됨
+    ReDim extList(4) '전체 확장자의 개수
+    ' 확장자 리스트
+    extList(1) = &quot;jpg&quot;
+    extList(2) = &quot;pdf&quot;
+    extList(3) = &quot;png&quot;
+    extList(4) = &quot;pdfx&quot;
+
+    '---------------------------------------------------------
+
+    Set sht = ActiveSheet
+
+    ' 폴더 입력창에 표시할 멘트
+    Msg = &quot;검색할 폴더명을 입력하세요: &quot; &amp; vbCr
+    Msg = Msg &amp; &quot;(예) c:\windows\&quot;
+
+    ' 폴더 경로 설정
+    strDir = Trim(InputBox(Msg))
+
+    '폴더 경로 설정시 취소 선택
+    If strDir = &quot;&quot; Then
+        MsgBox &quot;[취소]를 선택하셨습니다&quot;, , &quot;작업 취소&quot;
+        Exit Sub
+    End If
+
+    ' 입력받은 폴더명에 \가 없을때 강제로 붙여줌
+    If Right(strDir, 1) &lt;&gt; &quot;\&quot; Then strDir = strDir &amp; &quot;\&quot;
+    
+
+    '---------------------------------------------------------
+    ' 원하는 폴더를 추가해줌
+
+    '----------------
+    '배열의 개수 계산
+
+    extListCount = UBound(extList) - LBound(extList)
+
+     '디렉토리가 없는 경우 만들어줌
+     For i = 1 To extListCount
+        If Len(Dir(strDir &amp; extList(i), vbDirectory)) = 0 Then MkDir (strDir &amp; extList(i))
+     Next i
+
+    ' 선택한 폴더 안에 있는 파일 변수 지정 =&gt; 첫번째 파일이 지정됨
+    ' 단순한 파일명임
+    strFile = Dir(strDir)
+
+    Set fso = CreateObject(&quot;Scripting.FileSystemObject&quot;)
+
+    If strFile = &quot;&quot; Then
+        MsgBox &quot;폴더에 파일이 없습니다.&quot;
+        Exit Sub
+    Else: Set myFile = fso.getfile(strDir &amp; strFile)
+    End If
+
+    ' 첫번째 파일
+    'ext = Right(strFile, 3)
+    ext = findex(myFile)
+        '----------------
+        ' 파일 이동
+        '----------------
+
+    For i = 1 To extListCount
+        Select Case ext
+            Case extList(i):
+                myFile = fso.MoveFile(strDir &amp; strFile, strDir &amp; extList(i) &amp; &quot;\&quot; &amp; strFile)
+        End Select
+    Next i
+
+    ' 폴더 내에 있는 파일 순환 - 두번째 파일부터
+    Do While strFile &lt;&gt; &quot;&quot;
+            ' 다음 파일로 이동
+        strFile = Dir()
+        'ext = Right(strFile, 3)
+        If strFile = &quot;&quot; Then GoTo dd:
+        myFile = fso.getfile(strDir &amp; strFile)
+        ext = findex(myFile)
+
+        '----------------
+        ' 파일 이동
+        '----------------
+
+      For i = 1 To extListCount
+        Select Case ext
+            Case extList(i):
+                myFile = fso.MoveFile(strDir &amp; strFile, strDir &amp; extList(i) &amp; &quot;\&quot; &amp; strFile)
+        End Select
+     Next i
+
+    Loop
+
+dd:
+
+End Sub
+
+Private Function findex(ByVal x As String) As String
+
+    xcount = Len(x) - Len(Replace(x, &quot;.&quot;, &quot;&quot;))
+    k = Application.WorksheetFunction.Substitute(x, &quot;.&quot;, &quot;@&quot;, xcount)
+    j = Application.WorksheetFunction.Find(&quot;@&quot;, k)
+    findex = Mid(k, j + 1)
+    Exit Function
+
+End Function
+</code></pre>
+<p>끝.</p>
+</div></article></main></body></html>

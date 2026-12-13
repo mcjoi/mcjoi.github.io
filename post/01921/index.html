@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 한 개의 열에 모든 값이 들어있을 때, 분리하는 두 가지 방법 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01921/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 한 개의 열에 모든 값이 들어있을 때, 분리하는 두 가지 방법</h1><div class="post-meta"><div class="post-meta-date"><span>2022-08-17</span></div></div></header>
+<div class="post-content"><h2>한 개의 열에 모든 값이 들어있을 때, 분리하는 두 가지 방법</h2>
+<p>아래처럼 한 개의 열에 모든 관측치가 들어있을 때, 분리하는 두가지 방법을 알아보자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01921/01.jpg" alt="myimg" /></p>
+<h2>셀 주소를 활용</h2>
+<p>원하는 값이 있는 셀 주소를 텍스트 형태로 미리 표에 넣어둔다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01921/02.jpg" alt="myimg" /></p>
+<p>자동완성으로 채워준다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01921/03.jpg" alt="myimg" /></p>
+<p>표 안에서 a의 값을 =a (수식으로) 변경해준다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01921/04.jpg" alt="myimg" /></p>
+<p>모두 바꾸기 하면 해당 셀 주소 참조로 변경이 된다.
+단, A열의 위치가 B나 C로 변경되면 다시 작업을 반복해줘야한다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01921/05.jpg" alt="myimg" /></p>
+<h2>함수사용</h2>
+<p>기존에 내가 쓰던 방법이다. 위의 내용과 비교했을 때, 좀 귀찮은 방법이지만, 함수이니, 재활용은 가능하다.
+a1셀을 참조하고 싶은 첫번째 셀에 아래와 같은 함수를 넣어준다.</p>
+<p>=INDIRECT(&quot;a&quot;&amp;ROW(A1)+ROWS($A$1:A1)-1)
+{.text-box}</p>
+<p>row값을 1,3,5,7,9... 순서로 받는 함수이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01921/06.jpg" alt="myimg" /></p>
+<p>a2셀을 참조하고 싶은 첫번째 셀에 아래와 같은 함수를 넣어준다.</p>
+<p>=INDIRECT(&quot;a&quot;&amp;ROW(A2)+ROWS($A$2:A2)-1)
+{.text-box}</p>
+<p>row값을 2,4,6,8,10... 순서로 받는 함수이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01921/07.jpg" alt="myimg" /></p>
+<p>indirect 함수로 연결을 시키고, 자동 채우기를 하면, 아래와 같이 완성된다.
+단, 참조하는 열번호(A)가 바뀌게 되면 수식도 변경을 해줘야 한다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01921/08.jpg" alt="myimg" /></p>
+<p>즉, 두 가지 방법 모두 원본(참조)의 위치가 바뀌면 곤란하니 유지하자.</p>
+<p>끝.</p>
+</div></article></main></body></html>

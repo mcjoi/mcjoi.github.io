@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 조건에 맞는 값이 여러개일때 n번째 값 찾기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01926/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 조건에 맞는 값이 여러개일때 n번째 값 찾기</h1><div class="post-meta"><div class="post-meta-date"><span>2022-05-20</span></div></div></header>
+<div class="post-content"><h2>SMALL 함수</h2>
+<p>SMALL 함수를 처음 봤을 때, 사용하는 사람이 있었을까 싶었지만, 배열 순서를 확인할 때, 사용하는 함수라고 봐도 무방할 것 같다. 예를 들어, 조건의 결과가 <code>{TRUE;FALSE;TRUE;FALSE;TRUE;FALSE}</code> 로 뱉어졌다면, 이를 숫자로 바꿔주면 <code>{1;FALSE;1;FALSE;1;FALSE}</code> 이 될 것이고, 여기에 순서를 먹이면, <code>{1;FALSE;3;FALSE;5;FALSE}</code> 이런식이 될 것이다. 이 때, 두번째 작은 값을 찾는다고 하면 3이 되므로, 반환할 배열에서 3번째 인덱스 값을 받아오면 될 것이다.</p>
+<p>뭔.. 헛소린가 하면....
+차량열에 대한 조건을 코나로 주고 배열 처리를 하면 아래와 같은 배열값이 생긴다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01926/01.jpg" alt="myimg" /></p>
+<p>자, 이제 차량 열을 통해서, 1부터 영역의 수량만큼을 뱉어내는 배열을 만든다. ROW함수를 사용하해서 해당 행번호를 순서대로 만든 뒤에, INDEX함수로 첫번째 행번호를 찾고, 각 배열에서 빼준다음 1을 더해준다. (1을 빼주지 않으면, 0부터 시작된다.)</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01926/02.jpg" alt="myimg" /></p>
+<p>이제 IF함수로 TRUE인 경우에만 숫자를 넣도록, 위 두개의 수식을 연결 해준다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01926/03.jpg" alt="myimg" /></p>
+<p>자 드디어, SMALL 함수를 사용할 때가 되었다. 위에 만들어진 <code>{1;FALSE;FALSE;4;5;FALSE}</code> 에서 두번째로 작은 값을 찾는 수식이다. SMALL(배열, K) 에서 K값이 몇번째 작은 값을 찾겠느냐는 뜻이다. 결과는 FALSE는 무시가 되고, 4가 두번째로 작은 값이므로, 4가 나오고, 더 이상 배열이 아니게 된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01926/04.jpg" alt="myimg" /></p>
+<h2>index 함수</h2>
+<p>INDEX함수를 사용해 찾을 배열을 선택하고, 4번째가 찍히도록 만들어놓은 수식을 ROW 위치에 넣어주면 끝이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01926/05.jpg" alt="myimg" /></p>
+<p>어렵게 왔다. 좀 쉽게 할 수 있는 방법도 있을까?
+AGGREGATE 함수가 있지만, 방식은 동일하다. 썩 나이스해지지 않는다. 답은 아래 그림처럼 동일하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01926/06.jpg" alt="myimg" /></p>
+<p>횡설수설한 느낌은 있지만,</p>
+<p>끝.</p>
+</div></article></main></body></html>

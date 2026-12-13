@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>야외 플래시(스트로브) 촬영 시 TTL 측광 오류 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/05885/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>야외 플래시(스트로브) 촬영 시 TTL 측광 오류</h1><div class="post-meta"><div class="post-meta-date"><span>2023-09-12</span></div></div></header>
+<div class="post-content"><h2>상황</h2>
+<p>야외에서 플래시를 사용하는 이유는 태양광 등 강한 광원 아래에서 피사체에 원하는 그림자를 만들거나, 없애거나, 때로는 부족한 광량을 보완하기 위함이다.</p>
+<p>이런 상황이라면 일반적으로 피사체보다 배경의 밝기가 훨씬 밝은 경우가 많을 수밖에 없다.</p>
+<h2>TTL</h2>
+<p><code>through the lens</code> 라는 이름처럼 TTL은 카메라를 통해 들어온 빛을 기준으로 자동으로 플래시의 밝기를 결정하는 방식이다.
+여기서 문제가 되는 점은 측광 방식의 특성이다.</p>
+<p>✶ TTL 측광 방식은 멀티 패턴 측광이라면 특히 예전에 문제였던 ‘밝은 배경’으로 인해 플래시가 발광량을 줄여버리는 경우가 많다.
+{.text-box}
+✶ 직광이 아닌 바운스 방식으로 촬영한다고 해도, 실제 발광 후 반사되어 들어오는 광량을 기준으로 판단하기 때문에 피사체에 도달하는 빛의 양이 부족해질 수 있다. 거기에 고속 동조까지 사용하고 있다면 광량은 더더욱 부족해진다.
+{.text-box}
+✶ TTL로 야외 촬영을 하다 보면 ‘생각보다 어둡다’라는 느낌을 받을 수밖에 없다고 느꼈다. (물론, 실내라든지 어두운 환경이라면 무거운 장비를 들고 다닐 필요 없이 결과물은 매우 좋다.)
+{.text-box}</p>
+<h2>수동</h2>
+<p>수동으로 광량을 조절하는 것은 상당히 귀찮은 작업이지만, 야외 촬영을 주 목적으로 플래시를 사용한다면 선택이 아니라 필수라고 생각한다. 개인적으로 사용하는 TT350은 애초에 발광량이 강한 플래시는 아니기 때문에, 여기에 기재된 ‘고속 동조’ + ‘TTL’까지 함께 사용하면 이게 과연 발광을 하는 건지 확인이 안 될 때가 많다. (심리적인 효과뿐인 느낌이다.)</p>
+<h2>결론</h2>
+<p>개인적으로 플래시는 가지고 다닐 거라면 결국 수동으로 발광량을 조절하는 게 맞다고 생각한다.
+처음엔 귀찮고 안 쓸 것 같았지만, 막상 익숙해지고 나니 이제는 수동방식만 사용한다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

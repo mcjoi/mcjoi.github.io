@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 사용자 셀서식 - 숫자 표시형식에서 회계형식처럼 우측에 여백주기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01946/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 사용자 셀서식 - 숫자 표시형식에서 회계형식처럼 우측에 여백주기</h1><div class="post-meta"><div class="post-meta-date"><span>2021-01-15</span></div></div></header>
+<div class="post-content"><h2>숫자 셀 표시형식에서 회계형식처럼 우측에 여백주기</h2>
+<p>회계 형식을 선택하면, 우측정렬이 되지만, 우측에 여백이 하나 생긴다. (스페이스바 한번 누른 것처럼)
+숫자를 좀 더 보기 편하게 해준다. 하지만, 회계 형식은 가운데 정렬이 되지 않는다. 가운데 정렬을 위해서는 숫자 형식으로 바꿔줘야 할 필요가 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01946/01.png" alt="myimg" /></p>
+<h2>하고 싶은 것</h2>
+<p>가운데 정렬이 가능한 숫자 형식에서, 회계형식처럼 우측의 여백을 두어 예쁘게 만들고 싶다. 기본 숫자 형식에는 우측 여백이 아래 그림처럼 없다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01946/02.png" alt="myimg" /></p>
+<h2>해야 하는 것</h2>
+<p>표시형식을 달달 외우고 있다면, 이미 알고 있겠지만, 강제로 표시 형식에서 여백을 주는건 _-(언더바+대쉬) 이다.
+두번정도 적어주면 회계형식과 거의 비슷하게 된다. 다른건 눈치껏 쓰면 되지만, 이건 미리보기에도 표시하지 않아서, 알기 애매하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01946/03.png" alt="myimg" /></p>
+<p>의도대로 되었다면, 셀스타일에 저장해두면 나중에 쓰기 편하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01946/04.png" alt="myimg" /></p>
+<p>회사에서 엑셀을 쓰는 사람이라면, 꼭 알아야 한다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

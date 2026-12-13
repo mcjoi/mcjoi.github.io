@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>ppt - 리본메뉴 XML로 만들기 - 오피스2019 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01857/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>ppt - 리본메뉴 XML로 만들기 - 오피스2019</h1><div class="post-meta"><div class="post-meta-date"><span>2025-03-13</span></div></div></header>
+<div class="post-content"><h2>리본메뉴 XML로 만들기 - 오피스2019</h2>
+<p>리본메뉴는 VBA로도 충분히 만들 수 있는데, 내가 발견한 문제는 다음과 같다. 당연히 실력이 있는 누군가에게는 해결책이 있을 것이다. 단지 코드를 복잡하게 늘리고 싶지 않다.</p>
+<ul>
+<li>탭의 이름이 무조건 추가기능(add-in)이다.</li>
+<li>그룹이 'Menu Commands' 하나로 고정이다.</li>
+<li>아이콘을 FaceId 중에 골라서 선택해야한다.
+{.text-box}</li>
+</ul>
+<p>바꿔 말하면, 위의 문제가 아니라면, 그냥 써도 무방하다는 뜻이다. 사실 사용상 전혀 문제가 되지 않을 문제들이다.
+내가 사용한 방법은 auto_open() 과 auto_close() 프로시저를 사용해 아래와 같이 입력한 것이다.</p>
+<pre><code class="language-vb">Sub auto_open()
+    With Application.CommandBars(&quot;tools&quot;).Controls
+        With .Add(msoControlButton)
+            .Caption = &quot;MakeTable&quot;
+            .OnAction = &quot;tableMaker&quot; 'procedure name
+            .FaceId = 8 'icon
+            .Style = msoButtonIconAndCaption
+            .Visible = True            
+        End With
+        ''' 이하 버튼 생략
+    End With
+End Sub
+
+Sub auto_close()
+    Application.CommandBars(&quot;tools&quot;).Reset
+End Sub
+</code></pre>
+<p>이와 같이 실행하면, 아래와 같이 리본메뉴가 생성된다. 사실 너무 간편하다. 메뉴를 늘리는 작업도 크게 어렵지 않다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01857/01.png" alt="myimg" /></p>
+<p>그러던 중 XML을 사용해서, 리본메뉴를 생성하는 방법을 보았다. xml로 customUI를 구성했을 때의 장점은 위의 단점들을 상쇄시킨다. XML 파일의 기본 구성은 다음과 같다. 이는 오피스2019 기준이며, 아래의 모든 설명도 마찬가지이다.</p>
+<pre><code class="language-vb">&lt;customUI xmlns=&quot;http://schemas.microsoft.com/office/2009/07/customui&quot; &gt;
+  &lt;ribbon&gt;
+    &lt;tabs&gt;
+      &lt;tab id=&quot;customTab&quot; label=&quot;myaddin&quot;&gt;
+        &lt;group id=&quot;table&quot; label=&quot;table&quot;&gt;
+          &lt;button id=&quot;MakeTable&quot; label=&quot;MakeTable&quot; imageMso=&quot;AddCalendarMenu&quot; size=&quot;normal&quot; onAction=&quot;tableMaker&quot;/&gt;
+          &lt;button id=&quot;TableSize&quot; label=&quot;TableSize&quot; imageMso=&quot;AccessListCustom&quot; size=&quot;normal&quot; onAction=&quot;twidthandheight&quot;/&gt;
+          &lt;button id=&quot;delBlank&quot; label=&quot;delBlank&quot; imageMso=&quot;AccessFormDatasheet&quot; size=&quot;normal&quot; onAction=&quot;delBlank&quot;/&gt;
+        &lt;/group&gt;
+        &lt;!-- 이하 그룹 생략 --&gt;
+      &lt;/tab&gt;
+    &lt;/tabs&gt;
+  &lt;/ribbon&gt;
+&lt;/customUI&gt;
+</code></pre>
+<p>이를 통하면 그룹을 나눠관리할수가 있다. 아이콘도 faceId에서 imageMso를 사용하게 된다.</p>
+<p><a href="https://bert-toolkit.com/imagemso-list.html">imageMso</a></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01857/02.png" alt="myimg" /></p>
+<p>이를 구현하는 방법은 두가지가 있다.</p>
+<p>매크로를 사용해야 하므로 pptm 파일을 생성한 뒤, 확장자를 zip 파일로 변경해준다. 해당 압축 파일을 풀면 아래와 같은 폴더를 볼 수 있을 것이다. 여기에 <code>customUI</code> 폴더를 생성해 준다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01857/03.png" alt="myimg" /></p>
+<p>그 안에 xml 파일을 customUI14.xml로 저장한다. 이 때, xml 파일에 선언된 프로시저가 pptm의 vba에 선언이 되어있는지 사전에 미리 확인을 해야한다. 프로시저가 없다면 리본메뉴는 에러와 함께 보이지 않게 된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01857/04.png" alt="myimg" /></p>
+<p>다시 폴더를 zip 파일로 압축하고, 확장자를 원래대로 pptm으로 강제로 바꿔준다. pptm 파일을 실행해보자. 설정한데로 리본메뉴가 활성화 된 것을 확인할 수 있다.
+이제 ppam 파일로 저장해서, 자동으로 실행되도록 설정해주면 끝이다.</p>
+<p>여기서는 myaddin 메뉴가 xml로 생성한 customUI이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01857/05.png" alt="myimg" /></p>
+<p>수정할때마다 압축을 풀었다 했다 과정이 귀찮다면, 오픈소스 툴(Office RibbonX Editor)을 사용할 수 있다. 새로운 건 아니고, 아는사람은 아는 툴인듯하다.</p>
+<p><a href="https://github.com/fernandreu/office-ribbonx-editor">office-ribbonx-editor</a></p>
+<p>아래 그림에서처럼, 코드를 작성하고 저장하면, xml 파일이 저장된다.
+이외에 xml코드가 제대로 들어갔는지 검증하는 기능이나, 사용자 icon을 포함해주는 기능이라던지, 유용한 기능은 많지만, 귀찮은 관계로 다 사용해보지는 못했다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01857/06.png" alt="myimg" /></p>
+<p>꽤나 나이스한 프로그램이지만, 반드시 설치가 진행되어야 하므로 살짝 부담스럽긴 하다.</p>
+<p>사실 처음 적은 vba로 구성한 리본메뉴의 단점들이 크게 불편하지는 않았지만, 그냥 있길래 한번 해봤다. 취향에 따라 선택하면 될 것 같으며, 나는 그냥 vba로 구성해서 사용할 것 같은 느낌이다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

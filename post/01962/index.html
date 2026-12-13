@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 시트 숨기기&#47;해제하기 컨트롤러 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01962/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 시트 숨기기&#47;해제하기 컨트롤러</h1><div class="post-meta"><div class="post-meta-date"><span>2019-12-02</span></div></div></header>
+<div class="post-content"><h2>시트 숨기기/해제하기</h2>
+<p>여러명이 파일이 사용하다보면 필요에 따라 시트를 만들기도 하고, 숨기기도 하는데, 시트를 숨기기/해제하기는 영 귀찮고, 놓치기도 쉽다.
+가끔 외부로 내보내는 파일에 숨기기가 되어있는지 모르고 보내는 ㅎㄷㄷ한 때도 있다.</p>
+<p>이를 방지하기 위해 간단한 숨기기/해제하기 컨트롤을 VBA로 만들어 보았다. 허접한 코드이지만, 좀 수정하면 괜찮아 질지 모른다.
+사용법은 아래 동영상으로 올려뒀는데, 핵심은 2개의 사용자 버튼을 사용했다는 점이다.</p>
+<p><a href="https://www.youtube.com/watch?v=1xTLYjLZQOQ">YouTube</a></p>
+<p>첫번째는 목록을 만드는 거고, 두번째는 정보가 업데이트 됐을때, 이를 갱신하는 것이다.
+코드는 아래 있으니, 필요하신 분들은 가져다가 수정해서 쓰시면 되겠음.</p>
+<p><code>list.vb</code></p>
+<pre><code class="language-vb">Sub sheetVisibleOrNot()
+
+Application.ScreenUpdating = False
+
+Dim xlvallist(2) As String
+    xlvallist(1) = &quot;ON&quot;
+    xlvallist(2) = &quot;OFF&quot;
+
+Dim txt As String
+
+    If MsgBox(&quot;A, B, C열이 지워집니다.&quot; &amp; vbCr &amp; &quot;계속하시려면 '예(Y)'를 클릭하세요.&quot;, vbYesNo + vbExclamation, &quot;계속하실껀가요?&quot;) = vbYes Then
+        Range(&quot;a:c&quot;).EntireColumn.Delete
+        ActiveSheet.Range(&quot;a1&quot;).Activate
+
+        For i = 1 To Worksheets.Count
+            Cells(0 + i, 1) = Worksheets(i).Name
+            txt = Worksheets(i).Name
+            Cells(0 + i, 2).Activate
+
+            If Worksheets(i).visible = True Then
+                ActiveCell.Value = &quot;ON&quot;
+            Else
+                ActiveCell.Value = &quot;OFF&quot;
+            End If
+
+            Cells(0 + i, 3).Value = Chr(61) &amp; &quot;HYPERLINK(&quot;&quot;&quot; &amp; Chr(35) &amp; &quot;'&quot;&quot;&quot; &amp; Chr(38) &amp; &quot;&quot;&quot;&quot; &amp; txt &amp; &quot;&quot;&quot;&quot; &amp; Chr(38) &amp; &quot;&quot;&quot;'!A1&quot;&quot;,&quot;&quot;GO&quot;&quot;)&quot;
+
+            With ActiveCell.Validation
+                .Delete
+                .Add Type:=xlValidateList, AlertStyle:=xlValidAlertStop, Operator:=xlBetween, Formula1:=Join(xlvallist, &quot;,&quot;)
+            End With
+        Next i
+    End If
+
+    Range(&quot;a:a&quot;).EntireColumn.AutoFit
+
+    With ActiveCell
+        .Offset(3, 0).Font.ColorIndex = 3
+        .Offset(4, 0).Value = &quot;*숨기기 상태의 시트로는 이동할 수 없습니다.&quot;
+    End With
+
+Application.ScreenUpdating = True
+
+End Sub
+</code></pre>
+<p><code>control.vb</code></p>
+<pre><code class="language-vb">Sub controlVisibility()
+
+Dim endrow As Integer
+
+ActiveSheet.Cells(1, 2).Select
+endrow = Range(&quot;b1&quot;).End(xlDown).Row
+
+For i = 1 To endrow
+    If Cells(i, 2).Value = &quot;ON&quot; Then
+        Worksheets(i).visible = True
+    ElseIf Cells(i, 2).Value = &quot;OFF&quot; And Cells(i, 1).Value &lt;&gt; ActiveSheet.Name Then
+        Worksheets(i).visible = False
+    Else: MsgBox &quot;This WorkSheet is Must Be Visible&quot;
+    Cells(i, 2).Value = &quot;ON&quot;
+    End If
+Next i
+
+End Sub
+</code></pre>
+<p>끝.</p>
+</div></article></main></body></html>

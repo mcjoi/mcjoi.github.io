@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 엑셀VBA에서 정규식 사용하기 연습 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01885/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 엑셀VBA에서 정규식 사용하기 연습</h1><div class="post-meta"><div class="post-meta-date"><span>2023-05-23</span></div></div></header>
+<div class="post-content"><h2>엑셀VBA에서 정규식 사용하기 연습</h2>
+<p>입력폼에서 정규식을 사용하면 코드를 간결하게 만들수 있다. 고 하지만, 음 귀찮다. 간단한 것부터 해보자.
+먼저 VBE 편집기의 도구 &gt; 참조 &gt; Microsoft VBScript Regular Expressions 를 활성화 시키자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01885/01.png" alt="myimg" /></p>
+<p>정규식 object를 생성해야한다. 여기서는 re1이라는 이름으로 정규식 object를 생성했다.</p>
+<p>Set re1 = New RegExp
+{.text-box}</p>
+<p>생성된 re1 object 안에 pattern과 옵션을 설정한다.</p>
+<p>Pattern : 검색할 문자열의 패턴을 정해주는 필수항목
+IgnoreCase : 검색할 문자열에서 대/소문자 구분 - true인 경우, 무시
+Global : 패턴과 일치하는 전체항목을 찾을지, 첫번째 항목만 찾을지 결정 - true인 경우, 모든 항목 검색
+MultiLine : True인 경우, 줄바꿈을 무시하고 전체 서치
+{.text-box}</p>
+<h2>패턴 구문</h2>
+<p>아래와 같이 설정한 경우, 공백 전체를 검색하게 된다.</p>
+<pre><code class="language-vb">With re1
+    .Pattern = &quot;\s&quot;
+    .Global = True
+end with
+</code></pre>
+<h2>test</h2>
+<p>아래 코드로 공백 여부를 확인해 본다.
+re1을 정규식 Object로 만들면,  아래 메쏘드 중 하나를 실행할 수 있다.</p>
+<p>Execute : 패턴을 실행하며 결과값을 객체에 담는다. 하나씩 값을 꺼낼 수 있다.
+Replace : 패턴에 일치하는 값을 검색해서 인수로 입력한 값으로 대체한다.
+Test : 패턴을 찾아서 일치하는 것이 있는지 결과값을 리턴 한다.
+{.text-box}</p>
+<p>이를 대상 텍스트에 적용해보면, 아래와 같이 공백 포함 여부를 확인할 수 있다.</p>
+<pre><code class="language-vb">Private Sub regTest1()
+
+' 테스트 대상 텍스트
+Dim string1 As String
+
+string1 = &quot;my name is Hello World&quot;
+
+Set re1 = New RegExp
+
+' re1 : 공백이 있는지 확인
+With re1 
+    .Pattern = &quot;\s&quot;
+    .Global = True
+end with
+
+'re1 - test method 사용 예시
+If re1.Test(string1) Then
+    Debug.Print string1 &amp; &quot; - 공백확인 : yes&quot;
+Else
+    Debug.Print string1 &amp; &quot; - 공백확인 : no&quot;
+End If
+
+End Sub
+
+' Log&gt;&gt; my name is Hello World - 공백확인 : yes
+</code></pre>
+<h2>replace</h2>
+<p>replace 메쏘드를 통해 패턴과 일치하는 내용을 일괄 변경할 수 있다.
+아래 코드는 특정 텍스트를 replace 하는 예시이다.</p>
+<pre><code class="language-vb">Private Sub rg2()
+
+Dim originalText As String
+Dim replaceText As String
+Dim re2 As Object
+
+Set re2 = New RegExp
+
+With re2
+    .Pattern = &quot;the number is &quot;
+    .Global = False
+End With
+
+originalText = &quot;the number is 010-0000-0000&quot;
+replaceText = &quot;my phone number is &quot;
+
+Debug.Print re2.Replace(originalText, replaceText)
+
+End Sub
+
+' log&gt;&gt; my phone number is 010-0000-0000
+</code></pre>
+<h2>execute</h2>
+<p>execute를 통해 새로운 객체에 결과값을 받아서 호출할 수 있다.
+아래 코드는 숫자를 골라낸 예시이며, String 타입으로 받아오게된다.</p>
+<pre><code class="language-vb">Private Sub rg3()
+
+Dim originalText As String
+originalText = &quot;the number is 010-1234-4567&quot;
+
+Dim re3 As Object
+Set re3 = New RegExp
+
+With re3
+    .Pattern = &quot;[^\D]+&quot;
+    .Global = True
+End With
+
+Set re3Result = re3.Execute(originalText)
+
+For i = 0 To re3Result.Count - 1
+    Debug.Print re3Result(i)
+Next i
+
+End Sub
+
+
+' log&gt;&gt; 010
+' log&gt;&gt; 1234
+' log&gt;&gt; 5678
+</code></pre>
+<p>아씨... 귀찮아..</p>
+<p>여기까지만 하자. 끝.</p>
+</div></article></main></body></html>

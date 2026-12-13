@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 오피스 하위버전(2019)에서 xlookup함수 사용하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/00994/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 오피스 하위버전(2019)에서 xlookup함수 사용하기</h1><div class="post-meta"><div class="post-meta-date"><span>2025-12-22</span></div></div></header>
+<div class="post-content"><h2>inspiration</h2>
+<p>가끔 MS365에만 업데이트를 해주는 함수가 사용하고 싶을때가 있다. 이번엔 xlookup이다. 뭐가 문제인가. ai에게 만들어달라고 하면 된다.</p>
+<h2>execution</h2>
+<p>아래 함수는 xlookup 함수의 생성코드이다. 단 한번의 시도로 성공했다.
+사용자 함수로 저장을 해두면, 언제든 사용이 가능하다.</p>
+<p><code>sample.bas</code></p>
+<pre><code class="language-vb">Function XLOOKUP(ByVal lookup_value As Variant, _
+                 ByVal lookup_array As Range, _
+                 ByVal return_array As Range, _
+                 Optional ByVal if_not_found As Variant = CVErr(xlErrNA), _
+                 Optional ByVal match_mode As Long = 0, _
+                 Optional ByVal search_mode As Long = 1) As Variant
+    ' match_mode: 0 = 정확히 일치, 1 = 정확히 또는 다음 큰 값, -1 = 정확히 또는 다음 작은 값
+    ' search_mode: 1 = 첫번째부터, -1 = 마지막부터
+
+    Dim i As Long, n As Long
+    Dim arrL As Variant, arrR As Variant
+   
+    ' 범위를 배열로 변환
+    arrL = lookup_array.value
+    arrR = return_array.value
+    n = UBound(arrL, 1) * UBound(arrL, 2) ' 총 원소 수
+   
+    Dim stepVal As Long
+    stepVal = IIf(search_mode = -1, -1, 1)
+   
+    ' 방향(행/열) 판정
+    Dim isRow As Boolean
+    isRow = (UBound(arrL, 1) = 1) ' 행벡터인지 확인
+   
+    If isRow Then
+        Dim j As Long
+        If stepVal = 1 Then
+            For j = 1 To UBound(arrL, 2)
+                If arrL(1, j) = lookup_value Then
+                    XLOOKUP = arrR(1, j)
+                    Exit Function
+                End If
+            Next j
+        Else
+            For j = UBound(arrL, 2) To 1 Step -1
+                If arrL(1, j) = lookup_value Then
+                    XLOOKUP = arrR(1, j)
+                    Exit Function
+                End If
+            Next j
+        End If
+    Else
+        If stepVal = 1 Then
+            For i = 1 To UBound(arrL, 1)
+                If arrL(i, 1) = lookup_value Then
+                    XLOOKUP = arrR(i, 1)
+                    Exit Function
+                End If
+            Next i
+        Else
+            For i = UBound(arrL, 1) To 1 Step -1
+                If arrL(i, 1) = lookup_value Then
+                    XLOOKUP = arrR(i, 1)
+                    Exit Function
+                End If
+            Next i
+        End If
+    End If
+   
+    ' 찾지 못한 경우
+    XLOOKUP = if_not_found
+End Function
+</code></pre>
+<h2>사용방법</h2>
+<p>argument의 구성은 다음과 같다. 친절하게 주석도 달아주는 것이 아주 좋다.</p>
+<p><code>lookup_value</code> : 찾을 값
+<code>lookup_array</code> : 찾을 값이 있는 배열
+<code>return_array</code> : 반환할 값이 있는 배열
+<code>(option) if_not_found</code> : 값이 없을때 뱉어줄 값
+<code>(option) match_mode</code> : 0 = 정확히 일치, 1 =정확히 다음 큰 값, -1 = 정확히 다음 작은 값
+<code>(option) search_mode</code> : 1 = 첫번째부터, -1 = 마지막부터
+{.text-box}</p>
+<p>그런데 수식을 곰곰히 보니... index, match 함수의 사용방식인 듯하다.</p>
+<p>아래 그림을 보자.
+gender를 기준으로 값을 왼쪽 열에서 불러오는 예시와, 가로 방향으로 데이터가 있을때 불러오는 예시이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00994/00994_1.webp" alt="img" /></p>
+<p>자... 이제 엑셀 능력자들이 소멸하는 일만 남은 것이다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

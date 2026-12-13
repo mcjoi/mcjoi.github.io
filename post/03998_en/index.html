@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>windows - Mouse Click Animation | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/03998_en/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>windows - Mouse Click Animation</h1><div class="post-meta"><div class="post-meta-date"><span>2025-12-22</span></div></div></header>
+<div class="post-content"><h2>inspiration</h2>
+<p>Adding mouse click or touch motion in a Flutter app is no big deal. But what about apps running on Windows 10. If you can use Lottie animations, you could turn boring click motions into something that feels like a macOS app.</p>
+<p>Windows has a long history, but since Vista, I haven't really come across programs or open-source projects that deal with click animations. Sure, it's mostly a trivial feature, but the built-in Windows functionality is just terrible.</p>
+<p>Still, I decided to give it a try.</p>
+<h2>Two Scenarios</h2>
+<p>#1 Send the click coordinates from Windows to Flutter
+You run the Flutter app as an invisible layer, and when click coordinates are received, it plays an animation.
+{.text-box}</p>
+<p>#2 Send the clicked coordinates from Flutter to Windows
+Flutter plays the animation, and the coordinates sent to Windows trigger the actual click.
+{.text-box}</p>
+<p>These are simple scenarios, but ChatGPT recommended #2. Following that advice led to a few days of trial and error. Eventually, I realized that #1 is the reliable approach.</p>
+<h2>Win32 and FFI</h2>
+<p>On Flutter Android, whenever you try to do anything, you often need to touch native code?and it can easily break. Windows is no different: you have to deal with C++.</p>
+<p>There are two ways to do this: write everything in Dart, or build a C++ DLL in Visual Studio and call it from Flutter.</p>
+<p>Since I had no idea if it would even work, I did it for fun. Otherwise, I would have given up immediately.</p>
+<h2>Scenario Details</h2>
+<p>→ Flutter runs the DLL file.
+→ Windows, via the DLL, writes click coordinates to a text file whenever a click occurs.
+→ Flutter reads the coordinates from the text file and uses them to determine where to play the animation.
+→ The Flutter app runs fullscreen with a transparent background, in the background.
+{.text-box}</p>
+<h2>Packages Used</h2>
+<p>For controlling the DLL, we just import io and ffi. For window management, we use window_manager. To play animations, we use the lottie package.</p>
+<h2>Calling the DLL</h2>
+<p>The DLL must be executed from main(). I didn't know why, but following ChatGPT's instructions, it should be defined like this.</p>
+<p><code>calling .dll files</code></p>
+<pre><code class="language-dart">typedef StartHookThreadC = Void Function();
+typedef StartHookThreadDart = void Function();
+</code></pre>
+<p>You run the startHookThread function. Its only function is to save click coordinates in C:\temp.
+Flutter only reads the coordinates saved in the text file.</p>
+<p><code>calling .dll files</code></p>
+<pre><code class="language-dart">final dylib = DynamicLibrary.open('click_hooking.dll');
+final StartHookThreadDart startHookThread = dylib
+      .lookupFunction&lt;StartHookThreadC, StartHookThreadDart&gt;('StartHookThread');
+ 
+startHookThread();
+</code></pre>
+<h2>Lottie Animation</h2>
+<p>Rive provides incredible features, but Lottie just runs animations and that's perfect. You don't need a full authoring tool like Rive to create animations; After Effects and Bodymovin can handle it.</p>
+<p>By using a Stack with Positioned widgets, you can play click animations exactly where you want, ending this tedious setup.</p>
+<p>First, here's the <code>C++</code> source code that needs to be built as a <code>DLL</code> using Visual Studio.</p>
+<p><code>mouse_hook.cpp</code></p>
+<pre><code class="language-cpp">// mouse_hook.cpp
+#include &lt;windows.h&gt;
+#include &quot;pch.h&quot;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+
+HHOOK mouseHook;
+std::string outputPath = &quot;C:\\Temp\\click_position.txt&quot;;
+
+LRESULT CALLBACK MouseProc(int nCode, WPARAM wParam, LPARAM lParam) {
+    if (nCode &gt;= 0 &amp;&amp; wParam == WM_LBUTTONDOWN) {
+        MSLLHOOKSTRUCT* mouseInfo = (MSLLHOOKSTRUCT*)lParam;
+        int x = mouseInfo-&gt;pt.x;
+        int y = mouseInfo-&gt;pt.y;
+
+        std::ofstream out(outputPath);
+        if (out.is_open()) {
+            out &lt;&lt; x &lt;&lt; &quot;,&quot; &lt;&lt; y;
+            out.close();
+        }
+    }
+    return CallNextHookEx(mouseHook, nCode, wParam, lParam);
+}
+
+void SetClickHook() {
+    HMODULE hInstance = GetModuleHandle(NULL);
+    mouseHook = SetWindowsHookEx(WH_MOUSE_LL, MouseProc, hInstance, 0);
+
+    if (mouseHook == NULL) {        
+        MessageBoxW(NULL, L&quot;Failed to set hook&quot;, L&quot;Error&quot;, MB_ICONERROR);
+        return;
+    }
+
+    MSG msg;
+    while (GetMessage(&amp;msg, NULL, 0, 0)) {
+        TranslateMessage(&amp;msg);
+        DispatchMessage(&amp;msg);
+    }   
+}
+
+extern &quot;C&quot; __declspec(dllexport) void RemoveClickHook() {
+    if (mouseHook) {
+        UnhookWindowsHookEx(mouseHook);     
+    }
+}
+
+DWORD WINAPI HookThreadProc(LPVOID) {
+    SetClickHook();
+    return 0;
+}
+
+extern &quot;C&quot; __declspec(dllexport) void StartHookThread() {
+    CreateThread(NULL, 0, HookThreadProc, NULL, 0, NULL);
+}
+</code></pre>
+<p>On the Flutter side, there isn't much to configure, but calling the <code>DLL</code> itself was a bit unfamiliar.</p>
+<p>Also, even when using a dual-monitor setup, I limited the mouse click animation to appear only within the range from coordinate (0,0) up to 1920x1080.</p>
+<p>For the Lottie animation specified in assets/click2.json, make sure to update the file name if necessary. Alternatively, you could add a feature to dynamically select different motions. Currently, the default animation duration is set to under 0.8 seconds. If you use a different animation length, you'll need to adjust the duration code accordingly.</p>
+<p><code>main.dart</code></p>
+<pre><code class="language-dart">// main.dart
+import 'dart:async';
+import 'dart:ffi';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
+import 'package:window_manager/window_manager.dart';
+
+//
+//
+// call dll
+typedef StartHookThreadC = Void Function();
+typedef StartHookThreadDart = void Function();
+
+//
+//
+// main
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await windowManager.ensureInitialized();
+
+  await windowManager.waitUntilReadyToShow(
+    WindowOptions(
+      skipTaskbar: false,
+      alwaysOnTop: true,
+      fullScreen: true,
+      backgroundColor: Colors.transparent,
+    ),
+    () async {
+      await windowManager.setIgnoreMouseEvents(true);
+      await windowManager.setPosition(Offset.zero);
+
+      await windowManager.show();
+
+      debugPrint(&quot;Window manager initialized&quot;);
+    },
+  );
+
+  debugPrint(&quot;Loading DLL...&quot;);
+  final dylib = DynamicLibrary.open('click_hooking.dll');
+  final StartHookThreadDart startHookThread = dylib
+      .lookupFunction&lt;StartHookThreadC, StartHookThreadDart&gt;('StartHookThread');
+  startHookThread();
+
+  debugPrint(&quot;Setting mouse hook...&quot;);
+  startHookThread();
+  debugPrint(&quot;Mouse hook thread started&quot;);
+
+  runApp(const MyApp());
+}
+
+//
+//
+//MyApp
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+
+      home: LayoutBuilder(
+        builder: (context, constraints) {
+          return SizedBox(
+            width: constraints.maxWidth,
+            height: constraints.maxHeight,
+            child: ClickEffectOverlay(),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class ClickEffectOverlay extends StatefulWidget {
+  const ClickEffectOverlay({super.key});
+  @override
+  State&lt;ClickEffectOverlay&gt; createState() =&gt; _ClickEffectOverlayState();
+}
+
+class _ClickEffectOverlayState extends State&lt;ClickEffectOverlay&gt; {
+  final List&lt;_ClickEffect&gt; _effects = [];
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final size = MediaQuery.of(context).size;
+      debugPrint(&quot;position : ${size.width} x ${size.height}&quot;);
+    });
+
+    _startListeningForMessages();
+  }
+
+  void _startListeningForMessages() {
+    debugPrint(&quot;Start listening for click coordinates...&quot;);
+    Timer.periodic(const Duration(milliseconds: 100), (_) {
+      _readClickPosition();
+    });
+  }
+
+  void _readClickPosition() async {
+    final file = File('C:/Temp/click_position.txt');
+    if (await file.exists()) {
+      final content = await file.readAsString();
+      final parts = content.trim().split(',');
+      if (parts.length == 2) {
+        final xRaw = double.tryParse(parts[0]);
+        final yRaw = double.tryParse(parts[1]);
+
+        if (xRaw != null &amp;&amp; yRaw != null &amp;&amp; xRaw != 0 &amp;&amp; yRaw != 0) {          
+          final dpiScale = MediaQuery.of(context).devicePixelRatio;   
+          final x = xRaw / dpiScale;
+          final y = yRaw / dpiScale;
+
+          debugPrint('Scaled click: x = $x, y = $y');
+
+          _showClickEffect(Offset(x, y));
+          await file.writeAsString('0,0');
+        }
+      }
+    }
+  }
+
+  void _showClickEffect(Offset offset) {
+    
+    if (offset.dx &lt; 0 || offset.dy &lt; 0 || offset.dx &gt; 1920 || offset.dy &gt; 1080)
+      return;
+
+    setState(() {
+      _effects.add(_ClickEffect(offset));
+    });
+
+    Timer(const Duration(milliseconds: 800), () {
+      if (_effects.isNotEmpty) {
+        setState(() {
+          _effects.removeAt(0);
+        });
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final ratio = MediaQuery.of(context).devicePixelRatio;
+
+    debugPrint(&quot;position : ${size.width} x ${size.height}, DPI: $ratio&quot;);
+
+    return Container(
+      color: Color.fromRGBO(1, 1, 1, 0.01),
+      child: Stack(
+        children: [          
+          ..._effects
+              .where(
+                (e) =&gt;
+                    e.offset.dx &gt;= 0 &amp;&amp;
+                    e.offset.dx &lt;= 1920 &amp;&amp;
+                    e.offset.dy &gt;= 0 &amp;&amp;
+                    e.offset.dy &lt;= 1080,
+              )
+              .map((e) {
+                return Positioned(
+                  left: e.offset.dx - 50,
+                  top: e.offset.dy - 50,
+                  child: SizedBox(
+                    width: 100,
+                    height: 100,
+                    child: Lottie.asset('assets/click2.json'),
+                  ),
+                );
+              })
+              .toList(),
+        ],
+      ),
+    );
+  }
+}
+
+class _ClickEffect {
+  final Offset offset;
+  _ClickEffect(this.offset);
+}
+</code></pre>
+<h2>Result</h2>
+<p>For click motions, a simple one-time animation is enough. You don't need Rive animations, and LottieFiles provides animations you can download and use easily without much effort.</p>
+<p>The GIF below shows the result of a Lottie animation. The quality isn’t bad at all, though the GIF format makes it look slightly choppy.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03998/img.gif" alt="img" /></p>
+<p>Should I add a separate button to change the animation?<br />
+Should right-clicks have a separate animation?</p>
+<p>not today.</p>
+<p>The End.</p>
+</div></article></main></body></html>

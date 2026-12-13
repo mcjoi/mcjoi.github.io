@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>windows - Desktop Shortcut | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/03997_en/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>windows - Desktop Shortcut</h1><div class="post-meta"><div class="post-meta-date"><span>2025-12-22</span></div></div></header>
+<div class="post-content"><h2>What is it?</h2>
+<p>I was tired of digging for folders and files, so I made a shortcut app.
+You can do this with Windows shortcuts or tools like Rainmeter, but they're too broad for my use.
+So I rebuilt it with Flutter desktop.</p>
+<h2>Structure</h2>
+<p>Goal: a floating panel with program launches, site shortcuts, and folder shortcuts.
+Windows shortcuts are enough, but mine kept disappearing when I cleaned the desktop.
+So I made this.</p>
+<p>✶ No input UI. Edit the accompanying <code>json</code> file instead.
+✶ Fixed width. Height grows with the number of bookmarks.
+✶ Use icons, but show a hover tooltip so I remember what each one is.
+{.text-box}</p>
+<h2>Package</h2>
+<p>Flutter Windows has matured enough to build an exe without much trouble.
+Packages I used:</p>
+<h2>window manager</h2>
+<p>I picked the first package on pub.dev for controlling the window.
+Not sure if it's the best, but it does what I need.</p>
+<p><code>init</code></p>
+<pre><code class="language-dart"> // Initialize the window manager
+  await windowManager.ensureInitialized();
+</code></pre>
+<p><code>window manager</code></p>
+<pre><code class="language-dart">  double windowWidth = 240;
+  double windowHeight = 340 + addsize();
+
+  double posX = 1920 - windowWidth - 20; 
+  double posY = 1080 - windowHeight - 50; 
+
+  WindowOptions windowOptions = WindowOptions(
+    size: Size(windowWidth, windowHeight),
+    alwaysOnTop: true,
+    minimumSize: Size(windowWidth, windowHeight),
+    maximumSize: Size(windowWidth, windowHeight),
+  );
+</code></pre>
+<p><code>window manager</code></p>
+<pre><code class="language-dart">  windowManager.waitUntilReadyToShow(windowOptions, () async {
+    windowManager.setPosition(Offset(posX, posY));
+    windowManager.setHasShadow(false);
+    windowManager.setMaximizable(false);
+    windowManager.setMinimizable(false);
+    // windowManager.setClosable(false);
+    windowManager.setPreventClose(true);
+    windowManager.addListener(MyWindowListener());
+
+    await windowManager.show();
+    await windowManager.focus();
+  });
+</code></pre>
+<h2>flutter_acrylic</h2>
+<p>I wanted some visual style, so I used acrylic.
+But the window border kept misaligning by ~5px, not sure if it's Windows 10 or me.
+So I ended up using transparent only.
+It looked fine on Windows 10, but Windows 11 doesn't seem to like it.</p>
+<p><code>effect</code></p>
+<pre><code class="language-dart">  await Window.initialize();
+
+  await Window.setEffect(
+    effect: WindowEffect.acrylic,
+    // color: fc.Colors.black.withAlpha(200),
+    dark: true,
+  );
+</code></pre>
+<h2>system_tray</h2>
+<p>Because the window is always on top, it can get in the way.
+I used system_tray to minimize it into the tray when needed.
+The sample code works out of the box.</p>
+<h2>Result</h2>
+<p>Using a json file for bookmarks was convenient at first.
+But once the list grows and changes often, it gets annoying.
+I'll need a settings page eventually.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03997/03997_desktop_bookmark.gif" alt="img" /></p>
+<p>end.</p>
+</div></article></main></body></html>

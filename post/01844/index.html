@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Chrome Extension 만들기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01844/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>Chrome Extension 만들기</h1><div class="post-meta"><div class="post-meta-date"><span>2026-07-01</span></div></div></header>
+<div class="post-content"><h2>AI 그리고 Chrome Extension</h2>
+<p>그간 <code>js</code> 기반의 무언가를 하기 껄끄러웠었는데, 이제는 AI덕분에 5분컷 작업이 되었다. <code>js</code>를 활용할 수 있다면 가장 먼저 해보고 싶었던 작업인 <code>chrome extension</code>을 셀프로 만들어 본다.</p>
+<h3>실행 방법</h3>
+<p>Chrome 브라우저 주소 창에서 <code>chrome://extensions</code> 를 입력한다. 우상단에 보이는 개발자 모드를 활성화시킨다. 좌상단 <code>압축해제된 확장 프로그램 로드</code> 버튼을 클릭하면 폴더 선택 창이 나온다. 미리 만들어둔 프로그램의 폴더를 선택한다. 이제 익스텐션에 등록이 된다. 이제 등록된 프로그램을 활성화하면 끝이다.</p>
+<h3>예제 #1 웹페이지 테이블 클립보드로 복사하기</h3>
+<p>웹페이지에 있는 테이블을 엑셀로 붙일때, 매번 드래그를 해다가 붙이는 과정을 회사에서 종종 하곤하는데, 이 작업을 편하게 할 수 있는 프로그램을 만들어보기로 한다. 프롬프팅의 문제이긴 하지만, ChatGPT가 이를 만들어내는데까지 3분도 채 걸리지 않은 것 같다. 작동도 아주 잘 된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01844/02.jpg" alt="myimg" /></p>
+<p>구성은 다음과 같다.</p>
+<p>table-area-copy/
+├── manifest.json
+├── popup.html
+├── popup.js
+└── content.js
+{.text-box}</p>
+<p>생성된 코드는 다음과 같다.</p>
+<p><code>manifest.json</code></p>
+<pre><code class="language-json">{
+  &quot;manifest_version&quot;: 3,
+  &quot;name&quot;: &quot;Table Area Copy&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;페이지에서 테이블 영역을 선택해 Excel용 데이터로 복사합니다.&quot;,
+  &quot;permissions&quot;: [
+    &quot;activeTab&quot;,
+    &quot;scripting&quot;,
+    &quot;clipboardWrite&quot;
+  ],
+  &quot;action&quot;: {
+    &quot;default_popup&quot;: &quot;popup.html&quot;,
+    &quot;default_title&quot;: &quot;테이블 영역 복사&quot;
+  }
+}
+</code></pre>
+<p><code>popup.html</code></p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta
+    name=&quot;viewport&quot;
+    content=&quot;width=device-width, initial-scale=1.0&quot;
+  &gt;
+
+  &lt;title&gt;테이블 복사&lt;/title&gt;
+
+  &lt;style&gt;
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 300px;
+      margin: 0;
+      padding: 18px;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        &quot;Segoe UI&quot;,
+        sans-serif;
+      background: #f7f8fa;
+      color: #222;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: #666;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #315efb;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    #message {
+      min-height: 20px;
+      margin-top: 10px;
+      margin-bottom: 0;
+      color: #d93025;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;h1&gt;테이블 영역 복사&lt;/h1&gt;
+
+  &lt;p&gt;
+    버튼을 누른 뒤 페이지에서 복사할 테이블 영역을 드래그하세요.
+  &lt;/p&gt;
+
+  &lt;button id=&quot;start-button&quot; type=&quot;button&quot;&gt;
+    영역 선택 시작
+  &lt;/button&gt;
+
+  &lt;p id=&quot;message&quot;&gt;&lt;/p&gt;
+
+  &lt;script src=&quot;popup.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><code>popup.js</code></p>
+<pre><code class="language-js">const startButton = document.getElementById(&quot;start-button&quot;);
+const messageElement = document.getElementById(&quot;message&quot;);
+
+startButton.addEventListener(&quot;click&quot;, async () =&gt; {
+  try {
+    startButton.disabled = true;
+    messageElement.textContent = &quot;&quot;;
+
+    const [currentTab] = await chrome.tabs.query({
+      active: true,
+      currentWindow: true
+    });
+
+    if (!currentTab?.id) {
+      throw new Error(&quot;현재 활성 탭을 찾을 수 없습니다.&quot;);
+    }
+
+    await chrome.scripting.executeScript({
+      target: {
+        tabId: currentTab.id
+      },
+      files: [&quot;content.js&quot;]
+    });
+
+    window.close();
+  } catch (error) {
+    console.error(error);
+
+    messageElement.textContent =
+      &quot;이 페이지에서는 영역 선택 기능을 실행할 수 없습니다.&quot;;
+
+    startButton.disabled = false;
+  }
+});
+</code></pre>
+<p><code>content.js</code></p>
+<pre><code class="language-js">(() =&gt; {
+  const INSTANCE_KEY = &quot;__smartAreaCopyInstance&quot;;
+
+  if (window[INSTANCE_KEY]?.destroy) {
+    window[INSTANCE_KEY].destroy();
+  }
+
+  const EXTENSION_ATTRIBUTE = &quot;data-smart-area-copy&quot;;
+  const MIN_WIDTH = 40;
+  const MIN_HEIGHT = 20;
+
+  let hoveredElement = null;
+  let candidateElements = [];
+  let candidateIndex = 0;
+  let destroyed = false;
+
+  const style = document.createElement(&quot;style&quot;);
+  const highlight = document.createElement(&quot;div&quot;);
+  const guide = document.createElement(&quot;div&quot;);
+  const info = document.createElement(&quot;div&quot;);
+  const toast = document.createElement(&quot;div&quot;);
+
+  style.setAttribute(EXTENSION_ATTRIBUTE, &quot;&quot;);
+  highlight.setAttribute(EXTENSION_ATTRIBUTE, &quot;&quot;);
+  guide.setAttribute(EXTENSION_ATTRIBUTE, &quot;&quot;);
+  info.setAttribute(EXTENSION_ATTRIBUTE, &quot;&quot;);
+  toast.setAttribute(EXTENSION_ATTRIBUTE, &quot;&quot;);
+
+  style.textContent = `
+    [${EXTENSION_ATTRIBUTE}].smart-copy-highlight {
+      position: fixed;
+      z-index: 2147483645;
+      display: none;
+      border: 2px solid #315efb;
+      background: rgba(49, 94, 251, 0.12);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.9) inset,
+        0 4px 16px rgba(0, 0, 0, 0.16);
+      pointer-events: none;
+      transition:
+        left 60ms ease,
+        top 60ms ease,
+        width 60ms ease,
+        height 60ms ease;
+    }
+
+    [${EXTENSION_ATTRIBUTE}].smart-copy-guide {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      z-index: 2147483647;
+      transform: translateX(-50%);
+      max-width: calc(100vw - 32px);
+      padding: 10px 16px;
+      border-radius: 9px;
+      background: rgba(24, 24, 27, 0.94);
+      color: white;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        &quot;Segoe UI&quot;,
+        sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      pointer-events: none;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.24);
+    }
+
+    [${EXTENSION_ATTRIBUTE}].smart-copy-info {
+      position: fixed;
+      z-index: 2147483647;
+      display: none;
+      max-width: 360px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: #315efb;
+      color: white;
+      font-family:
+        ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        Consolas,
+        monospace;
+      font-size: 11px;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    [${EXTENSION_ATTRIBUTE}].smart-copy-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 2147483647;
+      display: none;
+      max-width: 380px;
+      padding: 12px 16px;
+      border-radius: 9px;
+      background: rgba(24, 24, 27, 0.95);
+      color: white;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        &quot;Segoe UI&quot;,
+        sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      pointer-events: none;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.24);
+    }
+
+    html.smart-area-copy-mode,
+    html.smart-area-copy-mode * {
+      cursor: crosshair !important;
+    }
+  `;
+
+  highlight.className = &quot;smart-copy-highlight&quot;;
+  guide.className = &quot;smart-copy-guide&quot;;
+  info.className = &quot;smart-copy-info&quot;;
+  toast.className = &quot;smart-copy-toast&quot;;
+
+  guide.textContent =
+    &quot;복사할 영역을 클릭하세요. ↑·↓로 선택 범위를 변경하고 ESC로 취소할 수 있습니다.&quot;;
+
+  document.documentElement.appendChild(style);
+  document.body.append(highlight, guide, info, toast);
+  document.documentElement.classList.add(&quot;smart-area-copy-mode&quot;);
+
+  /**
+   * 요소가 확장 프로그램이 생성한 UI인지 확인합니다.
+   */
+  function isExtensionElement(element) {
+    return Boolean(
+      element?.closest?.(`[${EXTENSION_ATTRIBUTE}]`)
+    );
+  }
+
+  /**
+   * 요소가 화면에 표시되는지 확인합니다.
+   */
+  function isVisible(element) {
+    if (!(element instanceof HTMLElement)) {
+      return false;
+    }
+
+    const style = window.getComputedStyle(element);
+    const rect = element.getBoundingClientRect();
+
+    return (
+      style.display !== &quot;none&quot; &amp;&amp;
+      style.visibility !== &quot;hidden&quot; &amp;&amp;
+      Number(style.opacity) !== 0 &amp;&amp;
+      rect.width &gt;= MIN_WIDTH &amp;&amp;
+      rect.height &gt;= MIN_HEIGHT
+    );
+  }
+
+  /**
+   * 선택 대상으로 취급할 수 있는 블록인지 확인합니다.
+   */
+  function isSelectableBlock(element) {
+    if (!isVisible(element)) {
+      return false;
+    }
+
+    if (
+      element === document.body ||
+      element === document.documentElement ||
+      isExtensionElement(element)
+    ) {
+      return false;
+    }
+
+    const rect = element.getBoundingClientRect();
+
+    if (
+      rect.width &gt; window.innerWidth * 0.99 &amp;&amp;
+      rect.height &gt; window.innerHeight * 0.95
+    ) {
+      return false;
+    }
+
+    const tagName = element.tagName.toLowerCase();
+    const role = element.getAttribute(&quot;role&quot;);
+
+    const preferredTags = new Set([
+      &quot;table&quot;,
+      &quot;section&quot;,
+      &quot;article&quot;,
+      &quot;main&quot;,
+      &quot;ul&quot;,
+      &quot;ol&quot;,
+      &quot;dl&quot;,
+      &quot;div&quot;
+    ]);
+
+    const preferredRoles = new Set([
+      &quot;table&quot;,
+      &quot;grid&quot;,
+      &quot;treegrid&quot;,
+      &quot;rowgroup&quot;,
+      &quot;list&quot;,
+      &quot;listbox&quot;
+    ]);
+
+    if (preferredTags.has(tagName)) {
+      return true;
+    }
+
+    return preferredRoles.has(role);
+  }
+
+  /**
+   * 요소의 직접 자식 중 화면에 보이는 요소만 반환합니다.
+   */
+  function getVisibleChildren(element) {
+    return [...element.children].filter((child) =&gt; {
+      return isVisible(child) &amp;&amp; !isExtensionElement(child);
+    });
+  }
+
+  /**
+   * 반복되는 행 구조를 가지고 있는지 점수화합니다.
+   */
+  function getRepeatStructureScore(element) {
+    const children = getVisibleChildren(element);
+
+    if (children.length &lt; 2) {
+      return 0;
+    }
+
+    const signatures = children.map((child) =&gt; {
+      const visibleChildCount = getVisibleChildren(child).length;
+
+      return [
+        child.tagName,
+        child.getAttribute(&quot;role&quot;) || &quot;&quot;,
+        visibleChildCount
+      ].join(&quot;:&quot;);
+    });
+
+    const signatureCounts = new Map();
+
+    for (const signature of signatures) {
+      signatureCounts.set(
+        signature,
+        (signatureCounts.get(signature) || 0) + 1
+      );
+    }
+
+    const largestGroup = Math.max(...signatureCounts.values());
+
+    return largestGroup / children.length;
+  }
+
+  /**
+   * 선택 후보의 우선순위를 계산합니다.
+   */
+  function calculateCandidateScore(element, depth) {
+    const tagName = element.tagName.toLowerCase();
+    const role = element.getAttribute(&quot;role&quot;);
+    const children = getVisibleChildren(element);
+    const repeatScore = getRepeatStructureScore(element);
+
+    let score = 0;
+
+    if (tagName === &quot;table&quot;) {
+      score += 100;
+    }
+
+    if ([&quot;table&quot;, &quot;grid&quot;, &quot;treegrid&quot;].includes(role)) {
+      score += 90;
+    }
+
+    if ([&quot;ul&quot;, &quot;ol&quot;, &quot;dl&quot;].includes(tagName)) {
+      score += 50;
+    }
+
+    if ([&quot;section&quot;, &quot;article&quot;, &quot;main&quot;].includes(tagName)) {
+      score += 30;
+    }
+
+    if (tagName === &quot;div&quot;) {
+      score += 15;
+    }
+
+    if (children.length &gt;= 2) {
+      score += Math.min(children.length, 10) * 2;
+    }
+
+    score += repeatScore * 50;
+
+    // 마우스와 가까운 요소를 조금 더 우선합니다.
+    score -= depth * 3;
+
+    return score;
+  }
+
+  /**
+   * 마우스 아래 요소에서 선택 가능한 부모 후보들을 구합니다.
+   */
+  function buildCandidates(target) {
+    const candidates = [];
+    let current = target;
+    let depth = 0;
+
+    while (
+      current &amp;&amp;
+      current instanceof HTMLElement &amp;&amp;
+      current !== document.body &amp;&amp;
+      depth &lt; 10
+    ) {
+      if (isSelectableBlock(current)) {
+        candidates.push({
+          element: current,
+          score: calculateCandidateScore(current, depth),
+          depth
+        });
+      }
+
+      current = current.parentElement;
+      depth += 1;
+    }
+
+    // 가까운 요소를 기본으로 유지하되,
+    // 데이터 구조가 강한 table/grid 요소는 우선합니다.
+    return candidates
+      .sort((a, b) =&gt; {
+        const scoreDifference = b.score - a.score;
+
+        if (Math.abs(scoreDifference) &gt;= 35) {
+          return scoreDifference;
+        }
+
+        return a.depth - b.depth;
+      })
+      .map((candidate) =&gt; candidate.element);
+  }
+
+  function describeElement(element) {
+    const tag = element.tagName.toLowerCase();
+    const id = element.id ? `#${element.id}` : &quot;&quot;;
+
+    const classNames = [...element.classList]
+      .filter((className) =&gt; !className.startsWith(&quot;smart-&quot;))
+      .slice(0, 3)
+      .map((className) =&gt; `.${className}`)
+      .join(&quot;&quot;);
+
+    const role = element.getAttribute(&quot;role&quot;);
+    const roleText = role ? ` [role=&quot;${role}&quot;]` : &quot;&quot;;
+
+    return `${tag}${id}${classNames}${roleText}`;
+  }
+
+  /**
+   * 현재 후보 요소 위치로 하이라이트를 이동합니다.
+   */
+  function renderHighlight(element) {
+    if (!element || !element.isConnected) {
+      highlight.style.display = &quot;none&quot;;
+      info.style.display = &quot;none&quot;;
+      return;
+    }
+
+    const rect = element.getBoundingClientRect();
+
+    highlight.style.display = &quot;block&quot;;
+    highlight.style.left = `${rect.left}px`;
+    highlight.style.top = `${rect.top}px`;
+    highlight.style.width = `${rect.width}px`;
+    highlight.style.height = `${rect.height}px`;
+
+    info.textContent = describeElement(element);
+    info.style.display = &quot;block&quot;;
+
+    const preferredTop = rect.top - 27;
+    const top =
+      preferredTop &gt;= 4
+        ? preferredTop
+        : Math.min(rect.bottom + 5, window.innerHeight - 32);
+
+    info.style.left = `${Math.max(4, rect.left)}px`;
+    info.style.top = `${top}px`;
+    info.style.maxWidth = `${Math.max(
+      100,
+      Math.min(rect.width, 360)
+    )}px`;
+  }
+
+  /**
+   * 셀 텍스트를 Excel에 안전한 한 줄 문자열로 정리합니다.
+   */
+  function normalizeCellText(text) {
+    return String(text || &quot;&quot;)
+      .replace(/\u00a0/g, &quot; &quot;)
+      .replace(/\t/g, &quot; &quot;)
+      .replace(/\r?\n+/g, &quot; &quot;)
+      .replace(/\s+/g, &quot; &quot;)
+      .trim();
+  }
+
+  function getElementText(element) {
+    const input = element.matches(
+      &quot;input:not([type='hidden']), textarea, select&quot;
+    )
+      ? element
+      : element.querySelector(
+          &quot;input:not([type='hidden']), textarea, select&quot;
+        );
+
+    if (input instanceof HTMLSelectElement) {
+      return normalizeCellText(
+        input.selectedOptions[0]?.textContent || input.value
+      );
+    }
+
+    if (
+      input instanceof HTMLInputElement ||
+      input instanceof HTMLTextAreaElement
+    ) {
+      return normalizeCellText(input.value);
+    }
+
+    return normalizeCellText(element.innerText);
+  }
+
+  /**
+   * 표준 HTML 테이블을 colspan/rowspan까지 고려해 배열로 변환합니다.
+   */
+  function extractNativeTable(table) {
+    const matrix = [];
+    const rows = [...table.rows];
+
+    rows.forEach((row, rowIndex) =&gt; {
+      matrix[rowIndex] ||= [];
+
+      let columnIndex = 0;
+
+      for (const cell of [...row.cells]) {
+        while (matrix[rowIndex][columnIndex] !== undefined) {
+          columnIndex += 1;
+        }
+
+        const text = getElementText(cell);
+        const rowSpan = Math.max(1, cell.rowSpan || 1);
+        const colSpan = Math.max(1, cell.colSpan || 1);
+
+        for (
+          let rowOffset = 0;
+          rowOffset &lt; rowSpan;
+          rowOffset += 1
+        ) {
+          const targetRowIndex = rowIndex + rowOffset;
+          matrix[targetRowIndex] ||= [];
+
+          for (
+            let columnOffset = 0;
+            columnOffset &lt; colSpan;
+            columnOffset += 1
+          ) {
+            const targetColumnIndex = columnIndex + columnOffset;
+
+            matrix[targetRowIndex][targetColumnIndex] =
+              rowOffset === 0 &amp;&amp; columnOffset === 0 ? text : &quot;&quot;;
+          }
+        }
+
+        columnIndex += colSpan;
+      }
+    });
+
+    return matrix;
+  }
+
+  /**
+   * ARIA grid/table 구조를 배열로 변환합니다.
+   */
+  function extractAriaGrid(container) {
+    const rows = [
+      ...container.querySelectorAll(
+        ':scope [role=&quot;row&quot;]'
+      )
+    ].filter(isVisible);
+
+    return rows
+      .map((row) =&gt; {
+        const cells = [
+          ...row.querySelectorAll(
+            ':scope &gt; [role=&quot;cell&quot;], ' +
+            ':scope &gt; [role=&quot;gridcell&quot;], ' +
+            ':scope &gt; [role=&quot;columnheader&quot;], ' +
+            ':scope &gt; [role=&quot;rowheader&quot;]'
+          )
+        ].filter(isVisible);
+
+        return cells.map(getElementText);
+      })
+      .filter((row) =&gt; row.length &gt; 0);
+  }
+
+  /**
+   * 자식 요소의 화면상 X 위치를 기준으로 셀 순서를 정렬합니다.
+   */
+  function sortElementsByPosition(elements) {
+    return [...elements].sort((a, b) =&gt; {
+      const rectA = a.getBoundingClientRect();
+      const rectB = b.getBoundingClientRect();
+
+      const rowDifference = rectA.top - rectB.top;
+
+      if (Math.abs(rowDifference) &gt; 5) {
+        return rowDifference;
+      }
+
+      return rectA.left - rectB.left;
+    });
+  }
+
+  /**
+   * 반복되는 div 행을 찾습니다.
+   */
+  function findGenericRows(container) {
+    const directChildren = getVisibleChildren(container);
+
+    const directRowCandidates = directChildren.filter((child) =&gt; {
+      return getVisibleChildren(child).length &gt;= 2;
+    });
+
+    if (directRowCandidates.length &gt;= 2) {
+      return directRowCandidates;
+    }
+
+    const descendants = [
+      ...container.querySelectorAll(
+        ':scope &gt; div &gt; div, ' +
+        ':scope &gt; section &gt; div, ' +
+        ':scope [role=&quot;row&quot;]'
+      )
+    ].filter((element) =&gt; {
+      return (
+        isVisible(element) &amp;&amp;
+        getVisibleChildren(element).length &gt;= 2
+      );
+    });
+
+    if (descendants.length &lt; 2) {
+      return [];
+    }
+
+    // 같은 부모 아래 반복되는 후보 그룹 중 가장 큰 것을 선택합니다.
+    const groups = new Map();
+
+    for (const element of descendants) {
+      const parent = element.parentElement;
+
+      if (!parent) {
+        continue;
+      }
+
+      if (!groups.has(parent)) {
+        groups.set(parent, []);
+      }
+
+      groups.get(parent).push(element);
+    }
+
+    return [...groups.values()]
+      .sort((a, b) =&gt; b.length - a.length)[0] || [];
+  }
+
+  /**
+   * div 기반 행에서 셀 후보를 가져옵니다.
+   */
+  function extractCellsFromGenericRow(row) {
+    let cells = getVisibleChildren(row);
+
+    if (cells.length &lt;= 1) {
+      return [getElementText(row)];
+    }
+
+    // wrapper가 하나 더 있는 경우 한 단계 내려갑니다.
+    if (
+      cells.length === 2 &amp;&amp;
+      cells.some((cell) =&gt; getVisibleChildren(cell).length &gt;= 2)
+    ) {
+      const expanded = cells.flatMap((cell) =&gt; {
+        const children = getVisibleChildren(cell);
+        return children.length &gt;= 2 ? children : [cell];
+      });
+
+      if (expanded.length &gt; cells.length) {
+        cells = expanded;
+      }
+    }
+
+    return sortElementsByPosition(cells)
+      .map(getElementText)
+      .filter((text, index, array) =&gt; {
+        // 빈 셀은 중간 열 정렬을 위해 유지하되,
+        // 모든 셀이 비는 상황만 방지합니다.
+        return text !== &quot;&quot; || array.some(Boolean);
+      });
+  }
+
+  /**
+   * div, section, list 형태의 반복 구조를 배열로 변환합니다.
+   */
+  function extractGenericGrid(container) {
+    if (
+      container.matches(&quot;ul, ol&quot;) &amp;&amp;
+      getVisibleChildren(container).length &gt; 0
+    ) {
+      const items = getVisibleChildren(container);
+
+      return items.map((item) =&gt; {
+        const children = getVisibleChildren(item);
+
+        if (children.length &gt;= 2) {
+          return sortElementsByPosition(children).map(getElementText);
+        }
+
+        return [getElementText(item)];
+      });
+    }
+
+    const rows = findGenericRows(container);
+
+    if (rows.length &gt;= 2) {
+      return sortElementsByPosition(rows)
+        .map(extractCellsFromGenericRow)
+        .filter((row) =&gt; row.some(Boolean));
+    }
+
+    const children = getVisibleChildren(container);
+
+    if (children.length &gt;= 2) {
+      return [
+        sortElementsByPosition(children).map(getElementText)
+      ];
+    }
+
+    const text = getElementText(container);
+
+    return text ? [[text]] : [];
+  }
+
+  /**
+   * 선택된 요소 유형에 맞는 추출 방식을 결정합니다.
+   */
+  function extractData(element) {
+    if (element instanceof HTMLTableElement) {
+      return extractNativeTable(element);
+    }
+
+    const nestedTable = element.querySelector(&quot;:scope &gt; table&quot;);
+
+    if (nestedTable instanceof HTMLTableElement) {
+      return extractNativeTable(nestedTable);
+    }
+
+    const role = element.getAttribute(&quot;role&quot;);
+
+    if (
+      [&quot;table&quot;, &quot;grid&quot;, &quot;treegrid&quot;, &quot;rowgroup&quot;].includes(role) ||
+      element.querySelector('[role=&quot;row&quot;]')
+    ) {
+      const ariaResult = extractAriaGrid(element);
+
+      if (ariaResult.length &gt; 0) {
+        return ariaResult;
+      }
+    }
+
+    return extractGenericGrid(element);
+  }
+
+  /**
+   * 행마다 열 개수가 다른 경우 빈 문자열로 보정합니다.
+   */
+  function normalizeMatrix(matrix) {
+    const validRows = matrix.filter((row) =&gt; {
+      return Array.isArray(row) &amp;&amp; row.some((cell) =&gt; cell !== &quot;&quot;);
+    });
+
+    if (validRows.length === 0) {
+      return [];
+    }
+
+    const maxColumnCount = Math.max(
+      ...validRows.map((row) =&gt; row.length)
+    );
+
+    return validRows.map((row) =&gt; {
+      return [
+        ...row,
+        ...Array(Math.max(0, maxColumnCount - row.length)).fill(&quot;&quot;)
+      ];
+    });
+  }
+
+  function matrixToTsv(matrix) {
+    return matrix
+      .map((row) =&gt; {
+        return row
+          .map((cell) =&gt; normalizeCellText(cell))
+          .join(&quot;\t&quot;);
+      })
+      .join(&quot;\n&quot;);
+  }
+
+  async function copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch (error) {
+      console.warn(&quot;Clipboard API 복사 실패:&quot;, error);
+    }
+
+    const textarea = document.createElement(&quot;textarea&quot;);
+
+    textarea.value = text;
+    textarea.setAttribute(&quot;readonly&quot;, &quot;&quot;);
+    textarea.style.position = &quot;fixed&quot;;
+    textarea.style.left = &quot;-9999px&quot;;
+    textarea.style.top = &quot;-9999px&quot;;
+
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    const copied = document.execCommand(&quot;copy&quot;);
+
+    textarea.remove();
+
+    if (!copied) {
+      throw new Error(&quot;클립보드 복사에 실패했습니다.&quot;);
+    }
+  }
+
+  function showToast(message, duration = 2400) {
+    toast.textContent = message;
+    toast.style.display = &quot;block&quot;;
+
+    window.setTimeout(() =&gt; {
+      toast.style.display = &quot;none&quot;;
+    }, duration);
+  }
+
+  function handleMouseMove(event) {
+    if (destroyed || isExtensionElement(event.target)) {
+      return;
+    }
+
+    const target = document.elementFromPoint(
+      event.clientX,
+      event.clientY
+    );
+
+    if (
+      !(target instanceof HTMLElement) ||
+      isExtensionElement(target)
+    ) {
+      return;
+    }
+
+    if (target === hoveredElement) {
+      return;
+    }
+
+    hoveredElement = target;
+    candidateElements = buildCandidates(target);
+    candidateIndex = 0;
+
+    renderHighlight(candidateElements[candidateIndex]);
+  }
+
+  async function handleClick(event) {
+    if (destroyed || isExtensionElement(event.target)) {
+      return;
+    }
+
+    const selectedElement = candidateElements[candidateIndex];
+
+    if (!selectedElement) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    try {
+      const rawMatrix = extractData(selectedElement);
+      const matrix = normalizeMatrix(rawMatrix);
+
+      if (matrix.length === 0) {
+        showToast(
+          &quot;선택한 영역에서 복사할 행이나 셀을 찾지 못했습니다.&quot;
+        );
+        return;
+      }
+
+      const tsv = matrixToTsv(matrix);
+
+      if (!tsv.trim()) {
+        showToast(&quot;복사할 텍스트가 없습니다.&quot;);
+        return;
+      }
+
+      await copyToClipboard(tsv);
+
+      const rowCount = matrix.length;
+      const columnCount = Math.max(
+        ...matrix.map((row) =&gt; row.length)
+      );
+
+      destroy();
+
+      showTemporaryResultToast(
+        `${rowCount}행 × ${columnCount}열을 복사했습니다. Excel에 붙여넣으세요.`
+      );
+    } catch (error) {
+      console.error(&quot;영역 복사 실패:&quot;, error);
+
+      showToast(
+        error instanceof Error
+          ? error.message
+          : &quot;데이터 복사에 실패했습니다.&quot;
+      );
+    }
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === &quot;Escape&quot;) {
+      event.preventDefault();
+      destroy();
+      return;
+    }
+
+    if (
+      event.key !== &quot;ArrowUp&quot; &amp;&amp;
+      event.key !== &quot;ArrowDown&quot;
+    ) {
+      return;
+    }
+
+    if (candidateElements.length === 0) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (event.key === &quot;ArrowUp&quot;) {
+      candidateIndex = Math.min(
+        candidateIndex + 1,
+        candidateElements.length - 1
+      );
+    } else {
+      candidateIndex = Math.max(candidateIndex - 1, 0);
+    }
+
+    renderHighlight(candidateElements[candidateIndex]);
+  }
+
+  function handleScroll() {
+    const selectedElement = candidateElements[candidateIndex];
+
+    if (selectedElement) {
+      renderHighlight(selectedElement);
+    }
+  }
+
+  function showTemporaryResultToast(message) {
+    const resultToast = document.createElement(&quot;div&quot;);
+
+    resultToast.setAttribute(EXTENSION_ATTRIBUTE, &quot;&quot;);
+    resultToast.className = &quot;smart-copy-toast&quot;;
+    resultToast.textContent = message;
+    resultToast.style.display = &quot;block&quot;;
+
+    document.body.appendChild(resultToast);
+
+    window.setTimeout(() =&gt; {
+      resultToast.remove();
+    }, 2600);
+  }
+
+  function destroy() {
+    if (destroyed) {
+      return;
+    }
+
+    destroyed = true;
+
+    document.removeEventListener(&quot;mousemove&quot;, handleMouseMove, true);
+    document.removeEventListener(&quot;click&quot;, handleClick, true);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown, true);
+    window.removeEventListener(&quot;scroll&quot;, handleScroll, true);
+    window.removeEventListener(&quot;resize&quot;, handleScroll);
+
+    document.documentElement.classList.remove(
+      &quot;smart-area-copy-mode&quot;
+    );
+
+    style.remove();
+    highlight.remove();
+    guide.remove();
+    info.remove();
+    toast.remove();
+
+    delete window[INSTANCE_KEY];
+  }
+
+  document.addEventListener(&quot;mousemove&quot;, handleMouseMove, true);
+  document.addEventListener(&quot;click&quot;, handleClick, true);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown, true);
+  window.addEventListener(&quot;scroll&quot;, handleScroll, true);
+  window.addEventListener(&quot;resize&quot;, handleScroll);
+
+  window[INSTANCE_KEY] = {
+    destroy
+  };
+})();
+</code></pre>
+<h3>예제 #2 새탭 실행시 to-do list / 메모 노출</h3>
+<p>새 탭에 단순히 링크 몇개만 있는 공간이 아까워서, 기능을 좀 추가 해봤다.아래와 같은 모양이 된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01844/01.jpg" alt="myimg" /></p>
+<h3>예제 #3 전체 웹페이지 캡쳐</h3>
+<p>여러 캡쳐프로그램에서 해당 기능을 지원하지만, 어차피 웹페이지에서 사용할 것이기 때문에, 익스텐션으로 있으면 편해질 것으로 생각된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01844/03.jpg" alt="myimg" /></p>
+<h2>결론</h2>
+<p>세상을 깜짝 놀라게 할 기능들은 아니지만, 나의 생산성을 올릴 수 있음에는 틀림없는 듯 하다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

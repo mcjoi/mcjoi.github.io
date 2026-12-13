@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - A4사이즈로 시트 만들기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01911/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - A4사이즈로 시트 만들기</h1><div class="post-meta"><div class="post-meta-date"><span>2022-10-13</span></div></div></header>
+<div class="post-content"><h2>워드로 엑셀 쓰기</h2>
+<p>신나게 표를 만들고 나서, A4로 출력을 하려고 하면, 원치 않는 사이즈로 나올 때가 있다. %로 조정해서 사이즈를 맞출 수는 있지만, 그러다 보면 글씨가 작아지는 등 시행착오를 동반하게 된다.</p>
+<p>시작하자마자, 100% 비율의 A4 사이즈를 맞춘다면 좋을 것 같다. 특히 셀병합을 하기 위해서 적당히 작은 셀들로 구성이 되어 있으면 좋겠다.</p>
+<p>이를 위한 매크로를 짜서 실행하면 다음과 같이 설정된다.
+A열부터 좀 넉넉하게 Z열까지 열 너비를 적당히 줄이고, 용지 사이즈는 A4, 세로로 설정했다.</p>
+<p>여백은 &quot;좁게&quot; 옵션과 비슷하게 설정했다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01911/01.png" alt="myimg" /></p>
+<p>가장 외곽에 테두리를 치고, 인쇄 미리보기를 하면 다음과 같다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01911/02.jpg" alt="myimg" /></p>
+<p>사용된 코드는 다음과 같다.</p>
+<pre><code class="language-vb">Sub seta4()
+
+Dim rng As range
+Dim sht As Worksheet
+
+Set rng = ActiveSheet.range(&quot;a:z&quot;)
+
+    With rng
+        .Select
+        .ColumnWidth = 3.86
+        .RowHeight = 18
+    End With
+
+Cells.VerticalAlignment = xlCenter
+
+    With ActiveSheet.PageSetup
+        .CenterHorizontally = True
+        .Orientation = xlPortrait 'landscape
+        .PaperSize = xlPaperA4
+        
+        'inch표시
+        .TopMargin = Application.InchesToPoints(0.748031)
+        .BottomMargin = Application.InchesToPoints(0.748031)      
+        .LeftMargin = Application.InchesToPoints(0.23622)
+        .RightMargin = Application.InchesToPoints(0.23622)
+        .HeaderMargin = Application.InchesToPoints(0.314961)
+        .FooterMargin = Application.InchesToPoints(0.314961)
+
+    End With
+
+End Sub
+</code></pre>
+<p>제대로 됐는지는 좀 써봐야겠다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

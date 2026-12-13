@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>ppt - 도형 잠그기(office2019) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01994/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>ppt - 도형 잠그기(office2019)</h1><div class="post-meta"><div class="post-meta-date"><span>2026-01-02</span></div></div></header>
+<div class="post-content"><h2>도형 잠그기</h2>
+<p>오피스365에는 도형 잠그기 기능이 있어 배경 등으로 사용된 박스, 이미지가 선택되지 않도록 할 수 있다. 애석하게도 오피스2019버전에는 도형 잠그기 기능이 없는데.. 우회하는 방법으로 비슷하게 사용은 할 수 있다.</p>
+<h2>VBA코드</h2>
+<p>VBA사용 코드를 모르는 경우, 아래 글을 참고한다.</p>
+<p><a href="/post/01995/">VBA사용법</a></p>
+<p>vba에 표준 모듈 2개와 클래스 모듈 1개를 만든다. 클래스 모듈의 이름을 <code>clsPPTEvent</code> 로 한다.</p>
+<p><code>module #1</code></p>
+<pre><code class="language-vb">'proc module
+Option Explicit
+' 선택된 도형에 잠금 태그 추가
+Sub MarkSelectedShapesAsLocked()
+    Dim Sel As Selection
+    Dim shp As Shape
+   
+    Set Sel = ActiveWindow.Selection
+   
+    If Sel.Type = ppSelectionShapes Then
+        For Each shp In Sel.ShapeRange
+            shp.Tags.Add &quot;LOCKED&quot;, &quot;1&quot;
+        Next shp
+        MsgBox &quot;선택된 도형에 LOCKED 태그를 달았습니다.&quot;
+    Else
+        MsgBox &quot;도형을 선택한 상태에서 실행하세요.&quot;
+    End If
+End Sub
+
+Sub UnlockLockedShapesOnCurrentSlide()
+    Dim sld As Slide
+    Dim shp As Shape
+   
+    ' 현재 창에서 보고 있는 슬라이드
+    Set sld = ActiveWindow.View.Slide   
+    For Each shp In sld.Shapes
+        If shp.Tags(&quot;LOCKED&quot;) = &quot;1&quot; Then
+            shp.Tags.Delete &quot;LOCKED&quot;
+        End If
+    Next shp   
+    MsgBox &quot;현재 슬라이드의 잠금(LOCKED 태그)을 모두 해제했습니다.&quot;
+End Sub
+
+Sub UnlockAllLockedShapes()
+    Dim sld As Slide
+    Dim shp As Shape
+   
+    For Each sld In ActivePresentation.Slides
+        For Each shp In sld.Shapes
+            If shp.Tags(&quot;LOCKED&quot;) = &quot;1&quot; Then
+                shp.Tags.Delete &quot;LOCKED&quot;
+            End If
+        Next shp
+    Next sld   
+    MsgBox &quot;프레젠테이션의 모든 잠금(LOCKED 태그)을 해제했습니다.&quot;
+End Sub
+</code></pre>
+<p><code>module #2</code></p>
+<pre><code class="language-vb">'==========================================
+'exe module
+Option Explicit
+Public PPTEvent As clsPPTEvent
+Sub StartLockMonitor()
+    Set PPTEvent = New clsPPTEvent
+    Set PPTEvent.App = PowerPoint.Application
+    MsgBox &quot;도형 잠금 감시가 시작되었습니다.&quot;
+End Sub
+</code></pre>
+<p><code>class module</code></p>
+<pre><code class="language-vb">'==========================================
+'class module
+Option Explicit
+Public WithEvents App As Application
+Private Sub App_WindowSelectionChange(ByVal Sel As Selection)
+    On Error Resume Next  
+    Dim shp As Shape
+    Dim sld As Slide   
+    If Sel.Type = ppSelectionShapes Then
+        For Each shp In Sel.ShapeRange
+            If shp.Tags(&quot;LOCKED&quot;) = &quot;1&quot; Then
+                'MsgBox &quot;잠금된 도형은 선택할 수 없습니다.&quot;, vbExclamation
+                ' 선택 강제 해제
+                App.ActiveWindow.Selection.Unselect
+                Exit Sub
+            End If
+        Next shp
+    End If
+End Sub
+</code></pre>
+<p>실행 방식은
+→ 1번 표준 모듈의 <code>MarkSelectedShapesAsLocked</code> 로 선택한 도형에 마킹을 한다.
+→ 2번 표준 모듈의 <code>StartLockMonitor</code> 로 모니터링을 시작한다.</p>
+<p>해제를 원한다면,
+→ 1번 표준모듈의 <code>UnlockLockedShapesOnCurrentSlide</code> 또는 <code>UnlockAllLockedShapes</code> 를 사용한다.
+→ 선택된 슬라이드만 해제할지 전체를 해제할지에 따라 나뉜다.</p>
+<p>작동은 하지만, 사용하려면, 적어도 선택/시작/해제 버튼이 3개나 필요하므로..
+그냥 둔다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

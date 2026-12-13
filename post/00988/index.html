@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 셀 값 드롭다운 메뉴 사용하기 - 데이터 유효성 검사(목록) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/00988/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 셀 값 드롭다운 메뉴 사용하기 - 데이터 유효성 검사(목록)</h1><div class="post-meta"><div class="post-meta-date"><span>2016-11-25</span></div></div></header>
+<div class="post-content"><h2>드롭다운 메뉴 사용하기</h2>
+<p>엑셀에서도 웹에서처럼 입력되어야 하는 값이 정해져 있을 때나, 불필요한 값의 입력을 막기 위해 드롭다운 메뉴을 많이 활용하게 됩니다. 아래와 같이 과일명을 채울 때 드롭다운 메뉴를 활용한다고 가정해봅시다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/01.jpg" alt="img" /></p>
+<p>드롭다운 메뉴를 적용할 영을 드래그하여 선택합니다.
+리본메뉴의 데이터 &gt; 데이터 유효성 검사를 선택합니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/02.jpg" alt="img" /></p>
+<p>데이터 유효성 검사창에서 제한대상을 목록으로 설정합니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/03.jpg" alt="img" /></p>
+<p>입력대상을 선택하는 방법은 두가지가 있습니다.
+원본에 직접 입력하는 방법과 목록을 선택하는 방법이 있습니다.</p>
+<p>아래는 원본을 직업 입력하는 방법입니다.
+종류가 몇가지 안될 때나, 문서에 해당 원본을 넣을 곳이 마땅치 않을 때 씁니다.
+각 항목은 콤마(,)로 구분합니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/04.jpg" alt="img" /></p>
+<p>확인을 누르고 셀을 선택하면 드롭다운 메뉴가 생겼습니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/05.jpg" alt="img" /></p>
+<p>입력했던 과일명이 나타납니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/06.jpg" alt="img" /></p>
+<p>목록 이외의 값을 입력할 경우, 입력값이 잘못되었다는 얼럿 창이 표시됩니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/07.jpg" alt="img" /></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/08.jpg" alt="img" /></p>
+<p>다음은 목록을 선택하는 방법입니다.
+목록선택 버튼을 클릭하면,</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/09.jpg" alt="img" /></p>
+<p>목록선택 창이 뜹니다.
+시트에서 원하는 영역을 선택합니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/10.jpg" alt="img" /></p>
+<p>확인을 누르면 됩니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/11.jpg" alt="img" /></p>
+<p>동일하게 목록 값이 뜹니다.
+단, 원본 데이터가 들어있는 셀이 삭제되면, 해당 드롭다운 메뉴에서도사라집니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/12.jpg" alt="img" /></p>
+<p>가끔 공백을 넣어야할 경우에는 영역을 공백까지 잡고, 공백을 입력할 수 있도록 합니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00988/13.jpg" alt="img" /></p>
+<p>기타 옵션사항은 직접 만져보시면 쉽게 확인 할 수 있습니다.
+한글판이니까요.</p>
+<p>끝.</p>
+</div></article></main></body></html>

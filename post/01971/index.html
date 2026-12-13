@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 구간별 개수를 세는 방법(배열함수&#47;countif함수) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01971/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 구간별 개수를 세는 방법(배열함수&#47;countif함수)</h1><div class="post-meta"><div class="post-meta-date"><span>2018-01-09</span></div></div></header>
+<div class="post-content"><p><a href="https://www.youtube.com/watch?v=L1SyQ4sSARE">YouTube</a></p>
+<h2>엑셀 구간별 개수를 세는 방법(배열함수/countif함수)</h2>
+<p>얼마전, 포인트 구간별 해당자수를 구할 일이 있었다. 동료가 작성한 엑셀 문서를 봤는데, 놀라운 수식을 썼더라.
+아래 왼쪽 테이블처럼 점수들이 혼재되어 있다고 치자.
+모두 51점에서 100점 사이에 위치한다고 치고, <code>91~100 / 81~90 / 71~80 / 61~70 / 51~60</code> 구간대별 개수를 세고 싶다고 하자.</p>
+<p>왼쪽 표처럼 점수가 있다. 당신이라면 어떻게 하겠는가...</p>
+<p>동료가 가져온 엑셀 테이블이다.
+countif로 기준점수이상의 값을 찾는 수식을 쓰고, 놀랍게도, 상위값을 빼기로 했다.놀라운 노가다에 가까운 창의적 발상이다.값은 제대로 나오지만, 구간이 10개라면,,, 또는 그 이상이라면, 노가다에서 개노가다로 바뀌겠지.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01971/01.png" alt="myimg" /></p>
+<p>배열수식으로 고쳐봤다. 기준값보다 크거나 작은 값을 정해서, sum배열함수로 넣었다.
+첫번째 기준값(가장 큰 값)에서는 예외가 있으나, 이후 값에서는 예외 없이 수식 처리 할 수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01971/02.png" alt="myimg" /></p>
+<p>이외에, vlookup함수로 구간별 등급을 찾을 수 있는데, vlookup 함수에서 TRUE 옵션(생략하면 TRUE)을 쓰면, 유사값을 찾아낼 수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01971/03.png" alt="myimg" /></p>
+<p>끝.</p>
+</div></article></main></body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - Evaluate를 활용한 수식 복사(copy formula) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01862/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - Evaluate를 활용한 수식 복사(copy formula)</h1><div class="post-meta"><div class="post-meta-date"><span>2024-12-06</span></div></div></header>
+<div class="post-content"><h2>Evaluate를 활용한 수식 복사(copy formula)</h2>
+<p>아래와 같은 표가 있을 때, total 열을 반복적으로 복사를 해야하는 상황.....(예시가 적절하지는 않은 것 같다...)이 있다면, total을 산출하는 수식을 복사한다면 편할 수 있다.</p>
+<p>일반적으로는 열을 옮겨서(잘라내기, cut) 수식을 유지하겠지만, 아주 간헐적으로 해당 내용을 그대로 사용하고 싶다면, 수식을 따로 text형태로 일일이 복사해줘야하는데, 이를 대신해줄만한 사용자 함수를 add-in으로 등록해 두면 사용할 수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01862/01.png" alt="myimg" /></p>
+<p>예시에서는 간단한 수식이지만, 가령 배열수식같이 복잡하다는 가정을 해보자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01862/02.png" alt="myimg" /></p>
+<p>아래 그림처럼, 사용자 함수를 통해 수식을 열 복사시 사용할 수 있다.
+아래 그림에서 fxCopyFormula는 사용자 함수이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01862/03.png" alt="myimg" /></p>
+<p>fxCopyFormula 함수는 vba의 Evaluate 함수를 사용한 사용자 함수이며, 코드는 아래와 같다.
+구글링을 통해서 수식을 찾아보니 Application.Volatile 구문이 있는데, 재계산을 위한 구문인것 같은데, 왜 사용해야하는지 정확하게는 모르겠다. 시간될 때 찾아봐야곘다.</p>
+<pre><code class="language-vb">Function fxCopyFormula(rng As Range)
+    Application.Volatile
+    fxCopyFormula = Application.Caller.Parent.Evaluate(rng.Value)
+End Function
+</code></pre>
+<p>xla파일을 만들어둔다면, 별 힘들이지 않고 사용할 수 있다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

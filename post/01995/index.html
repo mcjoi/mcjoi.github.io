@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>VBA&#47;매크로 사용하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01995/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>VBA&#47;매크로 사용하기</h1><div class="post-meta"><div class="post-meta-date"><span>2025-12-31</span></div></div></header>
+<div class="post-content"><h2>VBA(매크로)</h2>
+<p>엑셀과 파워포인트의 기능은 수십년간 쌓여온 노하우에 의해 축적된 기술의 총집합이라 할 수 있다. 감히 누가 여기에 이견을 달 수 있을까? 하지만, 너무 많은 기능들은 오히려 접근성을 떨어뜨리는 원인이 되니, 가끔은 자주쓰는 기능을 입맛에 맞게 VBA(매크로)로 구성해 둔다면, 혼란에서 벗어날 수 있다.</p>
+<br>
+<br>
+<h2>추가 기능(add-in)</h2>
+<p>엑셀이든 파워포인트든 VBA 코드가 포함된 파일(.xlsm, .pptm)로 저장할 수 있지만, 새로 파일을 만들었을 때 해당 기능을 사용할 수 없고, 문서를 주고 받는 경우, 상당한 거부감이 들 수밖에 없다. 그래서 일반적으로 프로그램 실행시 백그라운드에서 자동으로 동작하는 추가기능(add-in) 형태로 구성을 하게 된다.</p>
+<p>엑셀과 파워포인트의 추가기능 형태는 다소 차이가 있다.</p>
+<br>
+<br>
+<h2>엑셀</h2>
+<p>엑셀에서 사용하는 파일 포맷은 다음과 같다.</p>
+<p>.xlsx : 통합문서, VBA 미포함
+.xlsm : 매크로 포함 통합문서
+.xlam : 추가기능(add-in)
+{.text-box}</p>
+<Br>
+<Br>
+<p>저장 및 관리하는 프로세스는 다음과 같다.</p>
+<p>.xlsx 파일에 VBA 코드를 작성
+.xlam 파일로 저장한다.
+xlstart 폴더에 저장한다.
+(일반적인 xlstart경로 : <code>C:\Users\[username]\AppData\Roaming\Microsoft\Excel\XLSTART</code>)
+xlstart 경로에 저장된 파일은 엑셀 프로그램이 실행되면 그것이 어떤 파일이든 무조건 동반 실행된다.
+.xlam 파일은 추가기능 파일이기 때문에, VBE를 켜지 않으면 확인이 불가능하다. 따라서 리본 메뉴에 자동 노출되는 코드를 함께 작성해줘야 한다.
+리본 메뉴 등록 코드를 작성했다면, add-in 메뉴가 생기고 해당 메뉴 클릭시 등록해둔 VBA 프로시저들이 노출된다.
+{.text-box}</p>
+<br>
+<Br>
+<hr />
+<br>
+<Br>
+<h2>파워포인트</h2>
+<p>엑셀에서 사용하는 파일 포맷은 다음과 같다.</p>
+<p>.pptx : 기본 문서 파일 포맷
+.pptm : 매크로 포함 문서 파일
+.ppam : 추가기능(add-in)
+{.text-box}</p>
+<Br>
+<Br>
+<p>엑셀이든 파워포인트이든 기본적으로 모든 추가기능은 내가 원하는 저장위치에서 호출이 가능하다.
+하지만, 위에 적은 바와 같이, 엑셀의 경우, 시작되는 시점에 자동으로 불러오는 xlstart 폴더가 존재하기 때문에, 해당 폴더에 xlam파일을 저장하는 것이 편하다.</p>
+<p>하지만 파워포인트는 시작과 동시에 불러오는 방식이 아니라, 추가기능 파일을 등록해서 사용하는 방식이다. MS에서는 편의상 addin폴더를 두고, 추가기능 파일 등록시 해당 폴더가 열리게 되어있다.</p>
+<br>
+<br>
+<p>저장 및 관리하는 프로세스는 다음과 같다.</p>
+<p>.pptx 파일에 VBA 코드를 작성
+.pptm 파일로 저장한다.(관리 폴더에 저장해둔다.)
+.ppam 파일로 저장한다.(다른 이름으로 저장) 자동으로 addin 폴더가 뜨고 확인하면 저장된다.
+(일반적인 addin 폴더 경로 : <code>C:\Users\ [username] \AppData\Roaming\Microsoft\AddIns</code>)
+powerpoint 추가기능으로 저장해둔 .ppam 파일을 호출한다.
+수정이 필요한 경우, 추가기능으로 불러온 .ppam 파일을 해제하고, 관리 폴더에 둔 .pptm파일을 수정, .ppam 파일로 다시 저장한다.
+{.text-box}</p>
+<br>
+<br>
+<p>엑셀과 마찬가지로 리본메뉴 등록 코드가 VBA로 작성이 되어있어야 한다. 여기까지 대략적인 설명은 끝이다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

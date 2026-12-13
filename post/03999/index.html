@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>flutter - Google API key 감추기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/03999/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>flutter - Google API key 감추기</h1><div class="post-meta"><div class="post-meta-date"><span>2025-12-22</span></div></div></header>
+<div class="post-content"><h2>보안 문제</h2>
+<p>개인적으로 DB를 사용하기 부담이 되는 경우가 많아 <code>Google Sheets API</code>를 자주 사용하곤 하는데, 최근 웹퍼블리싱을 하는 경우, 개발자 모드에서 나의 <code>API key</code>가 그대로 노출이 된다는 사실을 알게 되었다.</p>
+<p>알게 되서 다행이다 라는 생각보다는... 아놔 귀찮다... 라는 생각이 먼저 드는건 왜일까..</p>
+<h2>.env</h2>
+<p>뭐 대단한 정보를 가지고 있거나, 처리하지는 않겠지만, 그래도 몰랐으면 모를까.. 이미 알게 되었었으니, 그 중 가장 간단한 방법을 선택하여 처리를 해본다.</p>
+<p>이게 맞는지 모르겠지만, <code>.env</code> 파일을 생성하고, 플러터의 <code>dot_env</code> 패키지를 사용해서 파일을 읽으면 끝이다. 정상작동까지는 확인했지만, 보안이란게 그렇지 않은가?</p>
+<p>완벽한 방법은 없다.</p>
+<h2>.env 파일 구성</h2>
+<p>의외의 어려움은 .env 파일을 구성할 때 나타났는데, <code>API key</code> 에는 <code>\n</code>을 처리해야하는 부분이 있는데, <code>json</code> 구성과 <code>.env</code> 파일 구성은 chatGPT에게 템플릿을 만들어 달라고 하는 것이 여러모로 안전하다.</p>
+<p><code>.dart file</code></p>
+<pre><code class="language-dart">var cremap = {
+  &quot;type&quot;: dotenv.get(&quot;type&quot;),
+  &quot;project_id&quot;: dotenv.get(&quot;project_id&quot;),
+  &quot;private_key_id&quot;: dotenv.get(&quot;private_key_id&quot;),
+  &quot;private_key&quot;: dotenv.get(&quot;private_key&quot;),
+  &quot;client_email&quot;: dotenv.get(&quot;client_email&quot;),
+  &quot;client_id&quot;: dotenv.get(&quot;client_id&quot;),
+  &quot;auth_uri&quot;: dotenv.get(&quot;auth_uri&quot;),
+  &quot;token_uri&quot;: dotenv.get(&quot;token_uri&quot;),
+  &quot;auth_provider_x509_cert_url&quot;: dotenv.get(&quot;auth_provider_x509_cert_url&quot;),
+  &quot;client_x509_cert_url&quot;: dotenv.get(&quot;client_x509_cert_url&quot;),
+  &quot;universe_domain&quot;: dotenv.get(&quot;universe_domain&quot;)
+};
+
+var cremapJson = jsonEncode(cremap);
+final gsheets = GSheets(cremapJson);
+</code></pre>
+<p><code>.env file</code></p>
+<pre><code class="language-dart">type = service_account
+private_key = &quot;-----BEGIN PRIVATE KEY-----\nMI
+</code></pre>
+<p>딱히 특별한 것은 없다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 텍스트(항목&#47;내용) 분리하기(텍스트 슬라이싱) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01859/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 텍스트(항목&#47;내용) 분리하기(텍스트 슬라이싱)</h1><div class="post-meta"><div class="post-meta-date"><span>2025-02-11</span></div></div></header>
+<div class="post-content"><h2>텍스트(항목/내용) 분리하기(텍스트 슬라이싱)</h2>
+<p>테이블이 아래와 같이, 항목과 내용이 같은 셀에 들어 있을 때,</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01859/01.png" alt="myimg" /></p>
+<p>아래처럼 분리하는 방법을 생각해 보자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01859/02.png" alt="myimg" /></p>
+<p>위의 예시같은 비교적 정상적으로 분리되어있는 케이스는 많지 않기 때문에, 실제 다양한 방법으로 전처리를 진행해야하지만, 본 글은 예시이므로, 비교적 가장 쉽게 접근할 수 있는 방법을 사용해 본다.</p>
+<p>위의 샘플에서는 왼쪽에서 시작되어, 스페이스가 두번 이상 떨어진 곳 이전까지, 분리를 해주면 된다. 아래 수식으로 간단하게 처리할 수 있다.</p>
+<p>대상 : ExifTool Version Number         : 13.12
+=LEFT([대상셀],SEARCH(&quot;  &quot;,[대상셀])-1)
+결과 : ExifTool Version Number
+{.text-box}</p>
+<p>left함수는 지정된 값까지 반환하기 때문에, search 함수의 결과값 24에 -1을 넣어서, 여백 하나를 지워줘야한다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01859/03.png" alt="myimg" /></p>
+<p>샘플에서 확인할 수 있는 규칙은 콜론(:)을 기준으로 스페이스 1개 이후에 값이 시작된다는 것이다.</p>
+<p>대상 : ExifTool Version Number         : 13.12
+우선 위와 마찬가지로, search 함수로 기준이 될 콜론의 위치를 찾아준다. 여기서는 33이다.
+<code>=SEARCH(&quot;:&quot;,[대상셀])</code>
+ 
+콜론 뒤로 스페이스 한개가 있으니, +2를 해서 시작점의 위치를 정정해준다.
+<code>=SEARCH(&quot;:&quot;,[대상셀]) +2</code>
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01859/04.png" alt="myimg" /></p>
+<p>시작점을 알았으니, 중간값을 찾아오는 mid 함수로 발라낼 시작점과 시작점으로부터 몇글자를 가져올지 찾아주면 된다. 그런데, 여러 셀에 해당 함수를 적용해야하니, 끝부분에서 발라낼 글자수가 전부 다르다. 이는 len함수를 통해 전체 글자수를 계산하고 시작점까지의 글자수를 빼주면, 나머지 글자수가 될 것이니 걱정할 것 없다. 여기까지 하면, 아래 수식이 완성되었을 것이다.</p>
+<p>=MID([대상셀],SEARCH(&quot;:&quot;,[대상셀])+2,LEN([대상셀])-SEARCH(&quot;:&quot;, [대상셀] )+2)
+결과 : 13.12
+{.text-box}</p>
+<p>물론, 원본데이터에 추가적인 변화가 있다면... 꾹 참고 하거나, 버려버리거나를 빠른 시간 내에 판단을 하는 것이 좋다. 수식을 만들기 전에 열을 복사해서 ctrl + h로 특정한 규칙을 제외(여백이 의미가 없다면 싹다 날려버리거나..)하거나 생성하는 것도 방법이고, 두개 열을 할당해서 two-step으로 작업을 하는것도 방법이다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

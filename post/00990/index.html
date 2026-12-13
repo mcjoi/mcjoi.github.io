@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 용량 비정상적으로 커졌을 때 줄이기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/00990/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 용량 비정상적으로 커졌을 때 줄이기</h1><div class="post-meta"><div class="post-meta-date"><span>2026-01-27</span></div></div></header>
+<div class="post-content"><h2>inspiration</h2>
+<p>엑셀용량이 비정상적으로 커진 파일들을 의외로 자주 보게된다. 몇가지 이유가 있겠지만 일반화 시키기는 어렵다.
+일반적인 상황에서는 아래 글에서 도움을 받을 수 있다.</p>
+<p><a href="https://www.oppadu.com/%EC%97%91%EC%85%80-%ED%8C%8C%EC%9D%BC-%ED%81%AC%EA%B8%B0-%EC%A4%84%EC%9D%B4%EA%B8%B0">엑셀 파일 크기 줄이기, 모든 해결방법 총정리 - 오빠두 엑셀</a></p>
+<p>불행히도 위의 경우가 모든 것이 아닌데, 용량이 늘어나서 로딩 속도가 길어지는 것도 문제지만, 관리상 짜증나는 경우는 다음과 같다.</p>
+<p>✶ cell style이 몇 백개 되는 경우
+✶ 이름관리자에서 선언된 이름이 몇 백개 되는 경우
+✶ 원치 않는 사용영역(UsedRange)이 설정된 경우
+{.text-box}</p>
+<h2>execution-1</h2>
+<p>이 중 '원치 않는 사용영역(usedRange)이 설정된 경우'는 그 무엇보다 짜증나는 상황이고 용량도 어마무시하게 늘어난다.</p>
+<p>대부분 엑셀을 잘하는 친구들이 <code>ctrl/shift</code> 와 방향키로 손이 안보이게 움직이다가 맨 마지막셀 어딘가에 스페이스바나 글자 하나를 입력한 경우라 할 수 있다.</p>
+<p>서너개의 시트로 구성된 워크북이라면, 일일이 <code>ctrl + end</code> 키로 <code>usedrange</code> 를 체크하면 되겠지만, 수십개의 시트가 있다면 그 또한 쉬운 일이 아니다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00990/01.png" alt="img" /></p>
+<p>과거 USEDRANGE의 마지막 셀주소를 찾는 글을 쓴 적이 있는데, 아주 약간만 변형해서, 사용해 본다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00990/02.png" alt="img" /></p>
+<p><code>sample.bas</code></p>
+<pre><code class="language-vb">Sub LastCellNumBySheet()
+
+Dim sht As Worksheet
+Dim LastRow As Integer
+Dim LastColumn As Integer
+
+For x = 1 To Worksheets.Count
+
+Set sht = ThisWorkbook.Worksheets(x)
+
+Cells(x + 1, 4) = x
+Cells(x + 1, 5) = sht.UsedRange.Rows(sht.UsedRange.Rows.Count).Row
+Cells(x + 1, 6) = sht.UsedRange.Columns(sht.UsedRange.Columns.Count).Column
+Cells(x + 1, 7) = sht.Name
+
+Next x
+
+End Sub
+</code></pre>
+<p>위 코드를 실행하면 왼쪽부터 SHEET INDEX, 마지막 셀의 ROW(행), COLUMN(열), SHEETNAME 순서로 나온다.
+귀찮아서, HEAD는 안붙였다.</p>
+<p>아래 예시에서 보면, Sheet1번의 마지막 행이 이상하다는 걸 알수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00990/03.png" alt="img" /></p>
+<h2>execution-2</h2>
+<p>하지만, 위의 방법이 먹히지 않는 경우가 있는데, 도무지 이유도 알 수 없고, 심지어 모든 값을 다 지워도, 용량이 줄지 않는 때가 있더란 말이다.
+그래도, 끝없이 구글링을 한 결과, 먹히는 VBA를 찾아냈으니, 모든 케이스가 먹히지 않는다면, 시도해 보길 바란다. 링크가 깨져서 직접 코드를 올린다. 단, 그 어떤 검증도 되지 않았으니, 심각한 위기 상황에만 사용을 고려해보길 바란다. 🤪</p>
+<p><code>sample.bas</code></p>
+<pre><code class="language-vb">Option Explicit
+ 
+Sub dietFileSize()
+     
+    Dim j               As Long
+    Dim k               As Long
+    Dim LastRow         As Long
+    Dim LastCol         As Long
+    Dim ColFormula      As Range
+    Dim RowFormula      As Range
+    Dim ColValue        As Range
+    Dim RowValue        As Range
+    Dim Shp             As Shape
+    Dim ws              As Worksheet
+     
+    Application.ScreenUpdating = False
+    Application.DisplayAlerts = False
+     
+    On Error Resume Next
+
+    If MsgBox(&quot;Backup your File before run this macro!!&quot; &amp; vbCrLf &amp; &quot;Do you wanna run?&quot;, vbYesNo) Then
+
+        For Each ws In Worksheets
+            With ws
+                'Find the last used cell with a formula and value
+                'Search by Columns and Rows
+                On Error Resume Next
+                Set ColFormula = .Cells.Find(What:=&quot;*&quot;, After:=Range(&quot;A1&quot;), LookIn:=xlFormulas, _
+                LookAt:=xlPart, SearchOrder:=xlByColumns, SearchDirection:=xlPrevious)
+                Set ColValue = .Cells.Find(What:=&quot;*&quot;, After:=Range(&quot;A1&quot;), LookIn:=xlValues, _
+                LookAt:=xlPart, SearchOrder:=xlByColumns, SearchDirection:=xlPrevious)
+                Set RowFormula = .Cells.Find(What:=&quot;*&quot;, After:=Range(&quot;A1&quot;), LookIn:=xlFormulas, _
+                LookAt:=xlPart, SearchOrder:=xlByRows, SearchDirection:=xlPrevious)
+                Set RowValue = .Cells.Find(What:=&quot;*&quot;, After:=Range(&quot;A1&quot;), LookIn:=xlValues, _
+                LookAt:=xlPart, SearchOrder:=xlByRows, SearchDirection:=xlPrevious)
+                On Error GoTo 0
+                
+                'Determine the last column
+                If ColFormula Is Nothing Then
+                    LastCol = 0
+                Else
+                    LastCol = ColFormula.Column
+                End If
+                If Not ColValue Is Nothing Then
+                    LastCol = Application.WorksheetFunction.Max(LastCol, ColValue.Column)
+                End If
+                
+                'Determine the last row
+                If RowFormula Is Nothing Then
+                    LastRow = 0
+                Else
+                    LastRow = RowFormula.row
+                End If
+                If Not RowValue Is Nothing Then
+                    LastRow = Application.WorksheetFunction.Max(LastRow, RowValue.row)
+                End If
+                
+                'Determine if any shapes are beyond the last row and last column
+                For Each Shp In .Shapes
+                    j = 0
+                    k = 0
+                    On Error Resume Next
+                    j = Shp.TopLeftCell.row
+                    k = Shp.TopLeftCell.Column
+                    On Error GoTo 0
+                    If j &gt; 0 And k &gt; 0 Then
+                        Do Until .Cells(j, k).Top &gt; Shp.Top + Shp.Height
+                            j = j + 1
+                        Loop
+                        If j &gt; LastRow Then
+                            LastRow = j
+                        End If
+                        Do Until .Cells(j, k).Left &gt; Shp.Left + Shp.Width
+                            k = k + 1
+                        Loop
+                        If k &gt; LastCol Then
+                            LastCol = k
+                        End If
+                    End If
+                Next
+                
+                .Range(.Cells(1, LastCol + 1), .Cells(.Rows.Count, .Columns.Count)).EntireColumn.Delete
+                .Range(&quot;A&quot; &amp; LastRow + 1 &amp; &quot;:A&quot; &amp; .Rows.Count).EntireRow.Delete
+            End With
+        Next
+    
+    End If
+     
+    Application.ScreenUpdating = True
+    Application.DisplayAlerts = True
+     
+End Sub
+</code></pre>
+<p>되긴 되더라.</p>
+<p>끝.</p>
+</div></article></main></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>sheets - 엑셀에서 구글시트로 데이터 값 복사할때 소수점 처리 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01945/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>sheets - 엑셀에서 구글시트로 데이터 값 복사할때 소수점 처리</h1><div class="post-meta"><div class="post-meta-date"><span>2021-01-20</span></div></div></header>
+<div class="post-content"><h2>엑셀에서 구글시트로 데이터 값 복사하기</h2>
+<p>엑셀에서 구글시트로 데이터를 보낼때는 당연히 파일열기를 통해 열어 줘야한다.
+하지만 급하게 일부 값만 복사할 경우가 있는데, 파일열기를 사용하기는 좀 귀찮고 부담스럽다.</p>
+<p>다음의 두가지 경우에는 카피-페이스트가 아니라, 파일열기를 통해 열자.</p>
+<p>수식까지 복사하고 싶은 경우 : 당연히 지원되는 수식만 가능하다.
+숫자에 생략된 소수점이 없는 경우 : 생략된 소수점이 있는 경우, 생략된 상태로 복사된다.
+{.text-box}</p>
+<p>이번에는 2번 케이스(숫자에 생략된 소수점이 있을 때)에 대한 해결 방법이다.
+왼쪽이 엑셀 / 우측이 구글시트이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01945/01.jpg" alt="myimg" /></p>
+<p>값을 단순히 카피-페이스트 하게 되면, 잘 복사 된것 처럼 보이지만..</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01945/02.jpg" alt="myimg" /></p>
+<p>실제... 엑셀에 있는 값은 소수점이 생략된 숫자이다.
+하지만, 구글시트에는 소수점이 없어지고, 그냥 정수로 값이 붙었다.</p>
+<p>그냥 넘어갈 경우, 큰 화를 부를 수 있는 경우이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01945/03.jpg" alt="myimg" /></p>
+<p>엑셀에 생략된 숫자에 대한 소수점을 모두 보이게 노가다를 하면 된다.
+이 작업을 위해 이전에 생략된 소수점을 보이게 하는 매크로를 짜둔 적이 있다.</p>
+<p><a href="/post/01954/">/post/01954/</a></p>
+<p>요 매크로를 사용하는 것을 가정하고... 소수점을 보이게 할 영역을 찍어준다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01945/04.jpg" alt="myimg" /></p>
+<p>생략된 소수점 이하 자리가 보이게 된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01945/05.jpg" alt="myimg" /></p>
+<p>다시 카피-페이스트를 하게 되면, 기존과 동일하게 정수처럼 보이지만,</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01945/06.jpg" alt="myimg" /></p>
+<p>실제 확인하면 소수점까지 잘 붙어 있는 걸 확인할 수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01945/07.jpg" alt="myimg" /></p>
+<p>더 좋은 방법이 있으시면 알려주세요.</p>
+<p>끝.</p>
+</div></article></main></body></html>

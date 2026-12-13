@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 피벗테이블 없이 동적인 리스트로 요약테이블 항목 만들기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01967/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 피벗테이블 없이 동적인 리스트로 요약테이블 항목 만들기</h1><div class="post-meta"><div class="post-meta-date"><span>2019-09-04</span></div></div></header>
+<div class="post-content"><h2>피벗테이블 없이 동적인 리스트로 요약테이블 항목 만들기(match, index, countif)</h2>
+<p>배열함수로 VBA처럼 조건문을 활용해야는 경우가 많은데, 아무래도 생각을 좀 해야하는 관계로,
+사용에 소극적이 될수 밖에 없다. 하지만, 한번 생각하고 서식에 두고두고 써먹을 수 있다면 의미가 있다고 생각한다.
+지금 적는 글도 그와 다르지 않으니, 테이블에서 중복값을 없애고 새로운 요약테이블 항목을 만드는 작업이다.</p>
+<p>내 경우에는 이해는 해도 막상 자유자재로 응용을 할수 있을까란 생각이 들었다.
+하지만, 아무렴어떤가.. 지금의 문제를 해결한게 중하지.. ㅋ
+아래 그림의 A열과 같이, 중복값을 처리할 target area가 있다고 하자. 영역을 tarr2로 이름정의를 해두었다.
+사용되는 함수와 내용을 차근차근 본다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01967/01.png" alt="myimg" /></p>
+<h2>match</h2>
+<p>match 함수는 4개의 인자를 가진다.</p>
+<p><code>lookup_value</code> : 찾으려는 값
+<code>lookup_array</code> : 찾으려는 값이 들어있을 것 같은 배열
+<code>match_type</code> : 정확하게 일치하는 값을 찾을지에 대한 파라미터(0을 넣으면 정확하게 일치하는 값을 찾음)
+{.text-box}</p>
+<p>중요한 점은 찾으려는 값이 첫번째로 등장하는 배열(lookup_array)상의 순서(index)를 반환한다는 점이다. 값이 아니라 순서를 반환한다는 것을 잊지 말아야 한다.</p>
+<p>아래 우측 테이블처럼, countif를 c열의 값을 위에서부터 차례대로 한행씩 확장되게 걸어두고, 같은 값이 존재하는지 여부를 확인하면, 현재는 아래 그림처럼 같은 값이 없으니, 전부 0을 반환할 것이다. match 함수에서는 해당 값이 0인 첫번째 순서가 true가 되므로, 결과가 1이 된 것이다.
+(배열 수식 처리를 해줘야하는 것을 잊으면 안된다.)</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01967/02.png" alt="myimg" /></p>
+<h2>index</h2>
+<p>index 함수로 반환된 순서 값을 값으로 변경하는 작업을 진행한다. tarr2 배열에서, match 함수로 불러들인 결과를 넣어주면 된다. F열 1번행에서는 결과가 1이었으므로, tarr2 배열에서의 첫번째 값인 5가 반환된다. F열 2번행부터는 위에 5가 생겼기 때문에, match함수의 결과가 H열 match2처럼 달라졌을음 알 수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01967/03.png" alt="myimg" /></p>
+<h2>iferror</h2>
+<p>iferror 문으로 더 이상 추가할 값이 없을 때, 예외를 지정해주면 길고 긴 싸움이 끝난다.
+예외가 나오기 전까지 자동 채우기를 해주면 된다. 애초에 넉넉하게 행을 확보해두고 작업하는 것이 좋다.</p>
+<p>myimg</p>
+<p>끝.</p>
+</div></article></main></body></html>

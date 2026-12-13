@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - VBA에디터(VBE)를 VSCODE로 사용하기(XLWINGS) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01874/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - VBA에디터(VBE)를 VSCODE로 사용하기(XLWINGS)</h1><div class="post-meta"><div class="post-meta-date"><span>2023-12-08</span></div></div></header>
+<div class="post-content"><h2>엑셀의 VBE는 별로다.</h2>
+<p>VSCODE로 사용할 수 있다면... 득과 실이 있겠지만, 아무래도 득이 더 크지 않을까?</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01874/01.png" alt="myimg" /></p>
+<h2>XLWINGS</h2>
+<p>XLWINGS는 파이썬 패키지이다. 엑셀과 파이썬을 연계해주는 많은 파이썬 패키지들이 있지만,
+파이썬으로 엑셀파일을 컨트롤하는 프로그래밍을 하는 것이 아니라, VB를 사용하고, 그냥 IDE만 변경해준다는 개념이 XLWINGS에 있길래 시도해봤다. 사실 다른 툴들은 시도해 보지도 않았다.</p>
+<p><a href="https://www.xlwings.org/">xlwings.org</a></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01874/02.png" alt="myimg" /></p>
+<h2>설치</h2>
+<p>#1. 엑셀을 설치(?)
+#2. 파이썬을 설치
+#3. VSCODE 설치
+VSCODE 설정(파이썬sdk설정, vba snippet extension 등)은.. 알아서 하시리라 믿고...
+#4. 파이썬 패키지 설치(PYWIN32, XLWINGS, WATCHGOD)
+pywin32패키지는 설치 후, 파이썬 SDK 경로의 Scripts 폴더에 생기는 pywin32_postinstall.py 를  관리자 모드에서 실행해 줘야 한다. dll 파일을 windows/sysyem32에 복사하는 것 이외에, 레지스트리도 등록이 되고, 뭔 이상한 프로그램을 설치하는데.. 뭔지 정확하게 모르겠다.
+#5. (VBA가 포함된)엑셀 파일 작성/저장
+#6. 파일이 저장된 폴더를 VSCODE에서 열고, XLWINGS 실행
+{.text-box}</p>
+<h2>실행</h2>
+<p>파이썬 터미널에서, 아래 명령어를 사용한다. 동기화의 방향(import/export)이, 내 예상과 반대라서 당황했다..
+엑셀매크로 파일 불러오기/코드 동기화(파일은 해당하지 않음)</p>
+<p>xlwings vba edit -f 파일명.xlsm
+{.text-box}</p>
+<p>동기화 : VSCODE → 엑셀(파일을 포함한 동기화)</p>
+<p>xlwings vba import -f 파일명.xlsm
+{.text-box}</p>
+<p>눈치껏 봐서 알겠지만, VSCODE에서 파일을 생성할 경우에는, Attribute VB_Name = &quot;모듈 이름&quot; 을 선언해 줘야한다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01874/03.png" alt="myimg" /></p>
+<p>동기화 : 엑셀 → VSCODE(파일을 포함한 동기화)</p>
+<p>xlwings vba export -f 파일명.xlsm
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01874/04.png" alt="myimg" /></p>
+<p>#7. VSCODE에서 코드 작성, 저장시, VBE UPDATE
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01874/05.png" alt="myimg" /></p>
+<p>얼마전 파이썬하고, FLUTTER를 전부 외장 SSD로 SDK이전작업을 했는데, 망할놈의 PYWIN32가 포터블 파이썬에서는 잘 작동을 안하더라(NO MODULE... 어쩌고 에러).
+덕분에 새로 파이썬을 설치하는 수고로움이 있었지만, 그래도.. 뭐 되니까..</p>
+<p>끝.</p>
+</div></article></main></body></html>

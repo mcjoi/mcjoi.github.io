@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>ppt - 원하는 페이지 jpg로 바로 내보내기(이미지 저장) | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01899/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>ppt - 원하는 페이지 jpg로 바로 내보내기(이미지 저장)</h1><div class="post-meta"><div class="post-meta-date"><span>2023-01-16</span></div></div></header>
+<div class="post-content"><h2>지금 이미지 파일로.. 바로.. 당장..</h2>
+<p>필요할 때 사용할만한 매크로를 만들어봤다. 이런 경우가 흔치는 않지만, 예를 들어, 특정한 페이지를 수정을 했다고 했을 때, 문서를 다 보내기는 그렇고, 일정 부분만 스크린 샷 잡기도 애매할 때 써먹을만 할 것이다.</p>
+<p>매크로를 실행하고, 페이지 번호를 넣으면 해당 페이지가 이미지로 전환되도록 설계하였다.
+저장 위치는 PPT 파일이 위치한 곳과 동일하게 저장되도록 했으며, 여러 페이지를 동시에 변환할 때는 그냥 JPG로 내보내기 하는 기능이 있기 때문에 구지 따로 넣지 않았다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01899/01.gif" alt="myimg" /></p>
+<p>개발새발 코드는 아래와 같으며, PPAM 추가 기능 파일로 만들어 놓는다면 가끔 사용하기 편할 것이다.</p>
+<pre><code class="language-vb">Sub jpgExport()
+
+filePath = ActivePresentation.Path
+
+pagenum = CInt(InputBox(&quot;Input PageNumber&quot;))
+
+If IsNumeric(pagenum) And pagenum &lt;= ActivePresentation.Slides.Count Then
+
+    With ActivePresentation.Slides(pagenum)
+        .Export filePath &amp; _
+            &quot;/Slide&quot; &amp; pagenum &amp; &quot;.jpg&quot;, &quot;JPG&quot;
+    End With
+Else: MsgBox (&quot;non-numeric value or wrong page number&quot;)
+End If
+
+End Sub
+</code></pre>
+<p>이상. 이런짓을 왜 하고 있는지는 모르겠지만, 굿럭.</p>
+<h2>업데이트</h2>
+<p>사용을 하다보니, 의외로 여러 페이지를 동시에 이미지 파일로 만들어야 하는 경우가 있었다. 코드를 살짝 수정해본다. 대상 슬라이드를 입력하는 인풋메시지 창에 컴마(,)로 구분하여 슬라이드 번호를 입력해주면 된다.</p>
+<p><strong>위의 코드도 마찬가지이지만, 사용 전 주의사항은..</strong></p>
+<ul>
+<li>ppt파일이 반드시 어딘가에 저장이 된 상태여야 한다는 것이다. 새로 만들기 해서 presentation1.pptx 상태일때는 이미지 저장 경로를 정할수가 없다. 임의로 정하는 예외처리를 할까 하다가... 큰 의미가 없어서 하지 않는다.</li>
+<li>인풋박스에서 &quot;-&quot;를 통해서 슬라이드 범위를 지정하도록 할까 했었지만, 그럴바에는 전체를 jpg파일르 export하는 기본 기능을 사용하는 것이 낫다.
+{.text-box}</li>
+</ul>
+<pre><code class="language-vb">Sub jpgExport()
+    filepath = ActivePresentation.Path
+    slidenum = InputBox(&quot;Input PageNumber&quot;)
+
+    If InStr(slidenum, &quot;,&quot;) Then
+        slicePageNum = Split(Replace(slidenum, &quot; &quot;, &quot;&quot;), &quot;,&quot;)
+        For i = LBound(slicePageNum) To UBound(slicePageNum)
+            pagenum = CInt(slicePageNum(i))
+            If IsNumeric(pagenum) And pagenum &lt;= ActivePresentation.Slides.Count Then
+                With ActivePresentation.Slides(pagenum)
+                    .Export filepath &amp; _
+                        &quot;/Slide&quot; &amp; pagenum &amp; &quot;.jpg&quot;, &quot;JPG&quot;
+                End With
+            Else: MsgBox (&quot;non-numeric value or wrong page number&quot;)
+            End If
+        Next i
+    Else
+        pagenum = CInt(slidenum)
+        If IsNumeric(pagenum) And pagenum &lt;= ActivePresentation.Slides.Count Then
+            With ActivePresentation.Slides(pagenum)
+                .Export filepath &amp; _
+                    &quot;/Slide&quot; &amp; pagenum &amp; &quot;.jpg&quot;, &quot;JPG&quot;
+            End With
+        Else: MsgBox (&quot;non-numeric value or wrong page number&quot;)
+        End If
+    End If
+
+    MsgBox (&quot;export complete&quot;)
+End Sub
+</code></pre>
+<p>심심해서 만들었는데, 나름 쓸모가 많은 듯하여 기분이 좋다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

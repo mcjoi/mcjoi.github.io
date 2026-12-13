@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 정의된 이름 편하게 확인하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01910/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 정의된 이름 편하게 확인하기</h1><div class="post-meta"><div class="post-meta-date"><span>2022-11-07</span></div></div></header>
+<div class="post-content"><h2>이름정의로 정의된 이름 확인하기</h2>
+<p>이름정의 기능은 잘쓰면 아주 유용하지만, 어설프게 사용한다면, 꼬여서 상당히 골치가 아파질 수 있는 기능이다. 정의된 이름 관련 리본 메뉴는 수식 탭에서 확인할 수 있다. 직관적으로 찾기 좀 애매한 위치에 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01910/01.jpg" alt="myimg" /></p>
+<h2>정의된 이름 관리</h2>
+<p>정의된 이름은 &quot;수식에서 사용&quot; 버튼을 통해 수식안에 넣을 수 있고, &quot;이름관리자&quot;에서 편집 혹은 삭제가 가능하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01910/02.png" alt="myimg" /></p>
+<p>또는, 주소창에서 등록된 이름을 확인, 이동할 수 있고,</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01910/03.jpg" alt="myimg" /></p>
+<p>F5키를 눌러 해당 영역으로 이동할 수도 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01910/04.png" alt="myimg" /></p>
+<h2>정의된 이름 좀 편하게 확인 가능?</h2>
+<p>그럼에도 이름이 여러개 만들어지다 보면, 프로그래밍하다가 변수명이 뭐였는지 잘 기억이 안나는 것처럼, 꼬이게 된다.
+그래서 아래와 같이 등록된 이름을 확인할 수 있는 창을 만들어 보았다.
+정의된 이름 리스트가 나오고, 해당 이름의 정의된 위치가 나온다. 더블 클릭하면 해당 영역으로 이동할 수 있게 해 주었다. 물론, 영역이 변경되거나, 신규로 등록된 이름의 경우, 해당 창을 껏다 켜줘야 한다. 리프레시 버튼을 추가해주는 것이 좋을 거 같기는 하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01910/05.png" alt="myimg" /></p>
+<p>편하게 이름을 확인하고, 틀어진 셀위치가 없는지 확인해보자.</p>
+<p>딴건 모르겠고, 이번에는 Range의 Parent 개념을 이해할 필요가 있다. 정의된 이름의 Array(or List?)인 workbook.Names(idx)를 호출할때, RefersToRange 메소드를 사용하는데, 이 때, 해당 Range의 Parent, 즉 시트를 먼저 Select 해주고 난 다음, Range를 Activate해줘야 한다. 그렇지 않으면, 에러를 만나게 된다. 쓸데없이 이것 때문에 시간을 좀 허비했다.
+{.text-box}</p>
+<p>끝.</p>
+</div></article></main></body></html>

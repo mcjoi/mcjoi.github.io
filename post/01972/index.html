@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 시트 복사하기 - 특정 리스트로 갯수, 시트명 설정 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01972/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 시트 복사하기 - 특정 리스트로 갯수, 시트명 설정</h1><div class="post-meta"><div class="post-meta-date"><span>2017-12-19</span></div></div></header>
+<div class="post-content"><p><a href="https://www.youtube.com/watch?v=yhjGiq0acDE">YouTube</a></p>
+<h2>엑셀VBA로 시트 복사하기 - 특정 리스트로 갯수, 시트명 설정</h2>
+<p>제목만큼이나 난해하다.
+1, 2, 3번 시트가 있다. 이 중 2번 시트를 여러개 복사하는데, 3번 시트에 있는 리스트의 갯수만큼 복사하고, 이에 해당하는 이름을 붙이고 싶다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01972/01.gif" alt="myimg" /></p>
+<pre><code class="language-vb">' Null은 없을 것
+' 영역이 붙어 있을 것
+Sub 시트생성()
+    Dim s As Integer
+    Dim e As Integer   
+
+    On Error Resume Next
+    Application.DisplayAlerts = False
+
+    '시트명으로 사용할 변수 영역 선택
+    Set rename_area = Application.InputBox(&quot;업체명 위치를 입력하세요&quot;, , , , , , , 8)
+    Application.DisplayAlerts = True
+    Application.ScreenUpdating = False
+
+    '영역 내 변수 영역을 값으로 변환(시트명으로 사용)
+    rename = rename_area.Value
+
+    '시트명으로 사용할 리스트 갯수
+    e = rename_area.Count
+
+    '시트명으로 사용할 변수의 갯수만큼 특정 시트 복사하기
+    For s = 1 To e
+        ActiveWorkbook.Sheets(&quot;공문&quot;).Copy _
+        after:=ActiveSheet
+    Next s
+
+    '복사된 시트를 포함하여 전체 시트 갯수 세기
+    e2 = Worksheets.Count
+
+    '기존에 있었던 시트를 제외하고, 그 다음 시트부터 이름 바꾸기
+    '이름은 미리 담아두었던, 변수명으로 사용
+    '동일한 이름을 막기 위해, 시트명 뒤에 숫자 넣기
+
+    For i = 4 To e2
+        Worksheets(i).Name = rename(i - 3, 1) &amp; i - 3
+    Next i
+
+    Application.ScreenUpdating = True
+
+End Sub
+</code></pre>
+<p>한동안 안쓰니,,
+다 까먹는다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

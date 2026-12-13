@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - vlookup, rank, dsum | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/00997/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - vlookup, rank, dsum</h1><div class="post-meta"><div class="post-meta-date"><span>2025-12-22</span></div></div></header>
+<div class="post-content"><h2>vlookup</h2>
+<p>아래 그림처럼 데이터 테이블이 있고, 찾고자 하는 기준이 있다면, 그 값을 찾아, 원하는 열의 값을 반환해주는 함수이다.</p>
+<p>표 중에서 사과의 가격을 찾고 싶다고 하자.
+(값이 가로로 배치 되어 있으니, Vlookup(vertical)을 쓰고, 세로로 배치되어 있다면 Hlookup(horizontal)을 쓴다.)</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_01.jpg" alt="img" /></p>
+<p>찾을값이 들어갈 셀에서 <code>=Vlookup</code>을 쳐보자. 인수들이 나온다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_02.jpg" alt="img" /></p>
+<p>인수는 총 4개로, 아래와 같이 구성된다.</p>
+<p><code>Lookup_value</code> → 찾을값(셀을 지정하거나, 값을 그냥 입력해도 된다)
+<code>Table_array</code> → 값을 찾을 표(영역 또는 표이름, 이름정의)
+<code>Col_index_num</code> → 표 안에서 몇 번째 열의 값을 반환할지(첫번째 열은 1)
+<code>Range_lookup</code> → 정확하게 일치하는 값을 찾는다면 false, 유사한 값을 찾는다면, true 를 기입한다.
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_03.jpg" alt="img" /></p>
+<p>찾을 값에 b3, 즉 사과의 열을 넣고, 표가 들어있는 영역을 두번째 인수에 넣는다.
+만약 자동채우기로 값을 찾을수 있는 경우를 대비해서, 절대참조로 기입하는 것이 좋다.
+표의 제목셀은 포함하지 않고 영역을 선택한다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_04.jpg" alt="img" /></p>
+<p>가격이 표에서 두번째 열에 있으니 2를 입력한다. 값은 정확히 일치한 값만 찾기 위해 false를 넣는다.(또는 0)</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_05.jpg" alt="img" /></p>
+<p>값이 반환됐다. 매우 주의해야 할 점은 중복되는 값이 있다면, 첫번째 값을 반환한다는 것이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_06.jpg" alt="img" /></p>
+<h2>rank</h2>
+<p>rank 함수는 순서를 매길 때 사용되는 함수이다.
+아래처럼 등수를 매길 일이 있다고 치자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_07.jpg" alt="img" /></p>
+<p>RANK함수의 인수는 총 3개이며, 순위를 환산할 숫자, 전체 배열, 그리고, 내림차순/오름차순 옵션이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_08.jpg" alt="img" /></p>
+<p>등수를 기재할 셀 위에서 등수를 산출할 숫자 또는 셀주소를 입력하고, 참조 영역을 넣는다. 그리고, 오름차순/내림차순 옵션을 설정한다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_09.jpg" alt="img" /></p>
+<p>0번이 내림차순이고, 입력 안하면 내림차순으로 된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_10.jpg" alt="img" /></p>
+<p>전체 등수를 산출해야하므로 참조 영역은 절대참조로 하고, 자동입력을 하면 등수가 매겨진다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_11.jpg" alt="img" /></p>
+<h2>dsum</h2>
+<p>아래 그림처럼 데이터베이스가 있다.
+이 중에 이름이 &quot;가&quot;이고, 배열1 열의 값이 3을 넘는 행의 배열1 값들의 합을 구해야 한다 하자.
+일단 조건표가 필요하다, 고급필터의 조건을 입력하는 것처럼 조건표를 만들자.
+이름이 &quot;가&quot; 배열1이 &gt;3 이 되겠다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_12.jpg" alt="img" /></p>
+<p>조건표를 만들었으면,답이 들어갈 셀에서 DSUM 함수를 치자. 세 개의 변수 입력을 해야한다.
+왼쪽부터 아래 순서대로 넣는다.</p>
+<p>• 데이터 베이스
+• 필드
+• 조건
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_13.jpg" alt="img" /></p>
+<p>VLOOKUP하고 다르게 데이터 베이스이므로 1행의 라벨 부분까지 넣어줘야, 조건과 매칭을 시킬 수 있다. 그 말인 즉, 조건표에도 라벨 부분과 이름을 통일해야 한다는 뜻이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_14.jpg" alt="img" /></p>
+<p>합을 원하는 열, C1을 두번째 변수에 넣고, 라벨을 포함한 조건 표를 마지막으로 선택해주면 끝이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_15.jpg" alt="img" /></p>
+<p>만약 이름이 가이고, 배열1이 3을 넘는 배열2의 값을 더한다면, 아래처럼 변수를 넣으면 되겠다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_16.jpg" alt="img" /></p>
+<p>답은 6이 될것이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_17.jpg" alt="img" /></p>
+<p>아무리 이 기능이 좋아도, 조건표 그리기 귀찮아서 잘 안쓰게 된다는...</p>
+<p>끝.</p>
+</div></article></main></body></html>

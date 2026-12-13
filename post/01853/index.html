@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>sheets - 이미지 URL의 EXIF 정보 얻어내기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01853/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>sheets - 이미지 URL의 EXIF 정보 얻어내기</h1><div class="post-meta"><div class="post-meta-date"><span>2023-07-24</span></div></div></header>
+<div class="post-content"><h2>sheets로 이미지 URL의 EXIF 정보 얻어내기</h2>
+<p>아래 그림처럼 플러터에서 이미지를 띄워주고, 하단에 EXIF 정보를 표기하고 싶다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01853/01.png" alt="myimg" /></p>
+<p>DB를 Sheets에 저장했다. 즉, 이미지는 별도의 웹에 올려져 있고, 이미지 경로만 있는 셈이다.</p>
+<p>EXIF 정보를 보기하는 방법은 두가지로, 플러터에서 이미지를 호출, bytecode로 변환, EXIF 정보추출하는 방법과 Sheets에서 미리 EXIF 정보를 추출 각 컬럼에 정보를 기재하는 방식이다.</p>
+<p>플러터에서 추출하는 첫번째 방법은 이미지를 호출하는 것과 맞물려서, 퍼포먼스에 악영향을 줄 것이기 때문에 배제가 되었다. 두번째 방법은 Sheets의 appscript를 활용하여, EXIF 정보를 받아오는 방식으로 사전에 한번만 해놓으면 DB에 값이 들어가기 때문에, 플러터 앱 구동 시점에 무리가 전혀 없을 것이다.</p>
+<p>정리가 된다면 Sheets 상의 DB테이블은 아래 이미지처럼 될 것이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01853/02.png" alt="myimg" /></p>
+<p>그럼, appscript를 고민할 차례. 구글링을 통해 개발새발 노가다로 짜깁기를 한 결과는 아래와 같다.</p>
+<pre><code class="language-js">function getExifDataFromUrl() {
+  var app = SpreadsheetApp.getActiveSpreadsheet();
+  var o_sht = app.getSheetByName(&quot;gal&quot;);
+
+  for (let r = 1; r &lt; o_sht.getLastRow() + 1; r++) {
+    Logger.log(r);
+
+    if (o_sht.getRange(r, 6).getValue() == &quot;&quot;) {
+      if (o_sht.getRange(r, 1).getValue() == &quot;img&quot;) {
+        var url = o_sht.getRange(r, 3).getValue();
+        o_sht.getRange(r, 6).setValue(getExifData(url)[0]);
+        o_sht.getRange(r, 7).setValue(getExifData(url)[1]);
+        o_sht.getRange(r, 8).setValue(getExifData(url)[2]);
+      } else {
+        if (r &gt;= 2) {
+          o_sht.getRange(r, 6).setValue(&quot;-&quot;);
+          o_sht.getRange(r, 7).setValue(&quot;-&quot;);
+          o_sht.getRange(r, 8).setValue(&quot;-&quot;);
+        }
+      }
+    }
+  }
+}
+
+function getExifData(imageUrl) {
+  var response = UrlFetchApp.fetch(imageUrl, {
+    headers: { &quot;Contents-Type&quot;: &quot;img/jpeg&quot; },
+  });
+
+  var fileBlob = response.getBlob();
+  var res = Drive.Files.insert({ title: &quot;temp&quot; }, fileBlob);
+  var meta = res.imageMediaMetadata;
+  Drive.Files.remove(res.id);
+
+  return [meta.cameraModel, meta.lens, meta.aperture];
+}
+</code></pre>
+<p>생각보다, 잘 되서 석연치 않기는 하지만, 좀 오래 걸리긴 하는데, 음.. 뭘 걷어내야할지는 잘 모르겠다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

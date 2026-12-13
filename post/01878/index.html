@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - Sheet와 WorkSheet type의 다른점 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01878/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - Sheet와 WorkSheet type의 다른점</h1><div class="post-meta"><div class="post-meta-date"><span>2023-08-08</span></div></div></header>
+<div class="post-content"><h2>Sheet와 WorkSheet type의 다른점</h2>
+<p>변수를 선언하다보면, type 중 Sheet와 WorkSheet가 뭐가 다른지 싶다. 살짝 구글링을 해본 결과를 기술해 두자면,
+Sheet는 WorkSheet를 포함한다.</p>
+<p>Sheet &gt; WorkSheet
+{.text-box}</p>
+<p>Sheet를 구성하는 타입은 WorkSheet 외에도 더 있다. 단, 현재는 다 없어진(?)거나 다름없고, ChartSheet 아니면 WorkSheet만 남았다고 생각해도 무방하다 한다.</p>
+<p>WorkSheet : the sheet with the gridlines and cells
+Chart : the sheet which contains a single chart
+DialogSheet : deprecated
+Macro sheets : deprecated
+International Macro sheet : deprecated
+{.text-box}</p>
+<p>아래 article을 참고했다.</p>
+<p><a href="https://exceloffthegrid.com/sheets-and-worksheets-in-vba/">difference between Sheets and Worksheets</a></p>
+<p>그래서 나는 그냥 아무거나 쓴다.
+아래 코드는 sheet를 검사하여, listobject의 수를 반환한다.</p>
+<pre><code class="language-vb">Sub listobjectcount()
+
+Dim obj As Object
+Dim sht As Worksheet
+
+    For Each obj In ActiveWorkbook.Sheets
+        Debug.Print &quot;[WorkSheet name] &quot; &amp; obj.Name
+        Debug.Print &quot;[Sheet type] &quot; &amp; TypeName(obj)
+
+        Set sht = Worksheets(obj.Name)
+
+        With sht            
+
+            If .ListObjects.Count &gt; 0 Then
+                For Each lic In .ListObjects
+                    Debug.Print lic.Name
+                Next lic
+            Else: Debug.Print &quot;There are no ListObjects&quot;
+            End If
+
+        End With
+
+    Next obj
+
+End Sub
+
+
+'&lt;&lt;Result&gt;&gt;
+'[Sheet type] Worksheet
+'[WorkSheet name] Sheet1
+'Table1
+'Table13
+'Table14
+'[Sheet type] Worksheet
+'[WorkSheet name] Sheet2
+'There are no ListObjects
+</code></pre>
+<p>몰라서 찾아봤는데, 모르고 있는게 많다는 사실만 확인하게 됐다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>windows - Exif 표시 프레임 만들기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/03996/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>windows - Exif 표시 프레임 만들기</h1><div class="post-meta"><div class="post-meta-date"><span>2025-10-20</span></div></div></header>
+<div class="post-content"><h2>Exif information</h2>
+<p>Exif 정보를 사진에 넣어 표시를 하려고 해본 사람이라면 오픈 서비스로 운영되는 아래 사이트를 본 적이 있을 것이다.</p>
+<p><a href="https://exif-frame.yuru.cam/">exif-frame</a></p>
+<p>간결한 사용법과 높은 퀄리티의 결과물을 쉽게 얻을 수 있다.
+서비스 사이트를 본 적은 없더라도 결과물을 본 적은 있을 것이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/01.webp" alt="img" /></p>
+<p>결과물을 보면 레이아웃에 아주 많이 신경을 썼음을 알수 있다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/02.webp" alt="img" /></p>
+<h2>flutter migration</h2>
+<p>이를 참고해서, 내 맘에 드는 정보만 넣는 플러터 앱을 짜봤다. 생각보다 많은 부분을 생각해야하는 서비스임을 확인했다.
+다소 부족한 점은 있지만, 언제든 커스터마이징 할 수 있으니, 크게 신경쓰지 않았다.
+특히, 카메라 브랜드에 따라 로고가 바뀌는 부분은.. 음 귀찮다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/03.png" alt="img" /></p>
+<p>여튼, 내 블로그에 맞게 사이즈를 강제로 맞췄으며, 가로 사진이든 세로 사진이든 적당히 맞는 크기로 텍스트를 조절해 놨다.
+이걸로 만족해야하지 싶다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/04.png" alt="img" /></p>
+<p>특히 세로 사진의 경우, 가로 사이즈를 500px로 고정을 했다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/05.png" alt="img" /></p>
+<p>하고 나니 텍스트가 좀 큰 것 같다. 자간을 줄이고, 텍스트도 1pt 정도 줄였다. 한결 나은 듯하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/06.png" alt="img" /></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/07.png" alt="img" /></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/08.png" alt="img" /></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/09.png" alt="img" /></p>
+<p>액션캠을 테스트해본다. 기기 이름을 ACTION4로 가져올수는 있겠으나..
+음.. 표시항목이 좀 다른것 같다. 그리고 촬영일이 좀 다르게 되어있는것 같은데.. 이는 차차 확인을 해봐야하겠다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/10.png" alt="img" /></p>
+<p>니콘 로고도 억지로 적용해 봤는데, 역시 소니 로고를 기본으로 한 만큼 예쁘게 들어가지는 않았다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/11.png" alt="img" /></p>
+<p>이번엔 스마트폰. 갤럭시 s9은 언제까지 쓸수 있을것인가..</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/12.png" alt="img" /></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/13.png" alt="img" /></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/14.png" alt="img" /></p>
+<p>프로그램은 UI고 나발이고, 최대한 심플하게 구성을 했다.</p>
+<p>✶ 레프트 메뉴에서 exiftool 경로를 선택하고, 이미지 폴더를 선택.
+✶ 원하는 이미지를 선택하여 미리보기를 하고, 포맷을 정한 뒤 내보내면 끝이다.
+✶ webp 옵션을 주려고 했더니, 역시.. image 패키지로 webp를 원활하게 컨트롤 하는것은 아직인듯하다.
+✶ cwebp를 따로 실행하도록 할까 하다가.. 말았다. 아직 webp의 색 틀어짐을 바로 잡지 못했기 때문이다.
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/15.webp" alt="img" /></p>
+<p>아쉬운 점은 나에게 남은 렌즈가 하나뿐이라, 큰 의미가 없다는 점이랄까..
+이상... 오늘의 삽질은 여기까지.</p>
+<p>아래 경로에서 다운받을 수 있다.</p>
+<p><a href="https://github.com/mcjoi/_dev_factory/tree/main/diy_exif">diy_exif_frame</a></p>
+<hr />
+<h2>웹에서 간단한 exif 정보 입력</h2>
+<p>마음을 먹고 exif 프레임을 적용하는 것이 아니라면, 구지 프로그램을 켜기 귀찮아지니, 웹에서 할수 있도록 블로그 페이지 안에다가 해당 기능을 아예 박아버렸다. 역시 웹으로 구현하는 것이 신경쓸 일이 더 적기는 하다.</p>
+<p>아래 페이지에서 다운이 가능하다. 물론 나만 쓰겠지만.</p>
+<p>diy_exif_tool_web (Android CMS)</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/16.jpg" alt="img" /></p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03996/17.jpg" alt="img" /></p>
+<p>끝.</p>
+</div></article></main></body></html>

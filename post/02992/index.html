@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>github 파일 올리기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/02992/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>github 파일 올리기</h1><div class="post-meta"><div class="post-meta-date"><span>2026-11-12</span></div></div></header>
+<div class="post-content"><h2>github file upload</h2>
+<p>본 블로그의 이미지를 github에 올려서 호스팅 하기 위한 스크립트이다. 매번 codespace에 접속해서 올렸는데, 영 귀찮다. api를 사용하면 아주 쉽게 올릴 수 있다는걸 왜 이제 알았을까나.</p>
+<p>업로드할 파일 경로를 입력한다.
+파일을 저장할 repo의 경로를 입력한다.
+{.text-box}</p>
+<p>파일명이 중복이 되는 경우, overwriting 된다. 아직은 이미지가 하나씩밖에 없지만, 여러 파일을 한꺼번에 올리거나, 파일을 선택해서 올리거나 하는 기능을 보완해야 한다.</p>
+<pre><code class="language-python">import os
+import base64
+from pathlib import Path
+from urllib.parse import quote
+
+import requests
+
+# GitHub 설정
+GITHUB_TOKEN = &quot;your token&quot;
+
+OWNER = &quot;mcjoi&quot;
+REPO = &quot;img1-repo&quot;
+BRANCH = &quot;master&quot;
+
+
+def upload_image(file_path, github_folder):
+    file_path = Path(file_path)
+
+    if not file_path.is_file():
+        raise FileNotFoundError(f&quot;파일이 없습니다: {file_path}&quot;)
+
+    file_name = file_path.name
+
+    # GitHub 폴더 경로 정리
+    github_folder = github_folder.replace(&quot;\\&quot;, &quot;/&quot;).strip(&quot;/&quot;)
+    repo_path = (
+        f&quot;{github_folder}/{file_name}&quot;
+        if github_folder else file_name
+    )
+    encoded_path = quote(repo_path, safe=&quot;/&quot;)
+
+    # 이미지 Base64 변환
+    with open(file_path, &quot;rb&quot;) as f:
+        content = base64.b64encode(f.read()).decode(&quot;utf-8&quot;)
+
+    api_url = (
+        f&quot;https://api.github.com/repos/{OWNER}/{REPO}&quot;
+        f&quot;/contents/{encoded_path}&quot;
+    )
+
+    headers = {
+        &quot;Authorization&quot;: f&quot;Bearer {GITHUB_TOKEN}&quot;,
+        &quot;Accept&quot;: &quot;application/vnd.github+json&quot;,
+        &quot;X-GitHub-Api-Version&quot;: &quot;2022-11-28&quot;,
+    }
+
+    data = {
+        &quot;message&quot;: f&quot;Upload {file_name}&quot;,
+        &quot;content&quot;: content,
+        &quot;branch&quot;: BRANCH,
+    }
+
+    # 기존 파일 확인 (있으면 덮어쓰기)
+    existing = requests.get(
+        api_url,
+        headers=headers,
+        params={&quot;ref&quot;: BRANCH},
+        timeout=30
+    )
+
+    if existing.status_code == 200:
+        data[&quot;sha&quot;] = existing.json()[&quot;sha&quot;]
+    elif existing.status_code != 404:
+        existing.raise_for_status()
+
+    # GitHub 업로드
+    response = requests.put(
+        api_url,
+        headers=headers,
+        json=data,
+        timeout=60
+    )
+    response.raise_for_status()
+
+    # 업로드된 이미지 URL
+    image_url = (
+        f&quot;https://raw.githubusercontent.com/&quot;
+        f&quot;{OWNER}/{REPO}/refs/heads/{BRANCH}/{encoded_path}&quot;
+    )
+
+    return image_url
+
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;===== GitHub 이미지 업로드 =====&quot;)
+
+    local_file = input(&quot;로컬 이미지 파일 경로: &quot;).strip().strip('&quot;')
+    github_folder = input(
+        &quot;GitHub 업로드 폴더 (예: life/05859): &quot;
+    ).strip()
+
+    try:
+        url = upload_image(local_file, github_folder)
+        print(&quot;\n업로드 완료!&quot;)
+        print(&quot;이미지 URL:&quot;, url)
+    except Exception as e:
+        print(&quot;\n업로드 실패:&quot;, e)
+
+</code></pre>
+<p>지금의 내 repo에 맞게 코드를 수정해본다.</p>
+<pre><code class="language-python">
+import os
+import base64
+from pathlib import Path
+from urllib.parse import quote
+import tkinter as tk
+from tkinter import ttk, filedialog, messagebox
+
+import requests
+
+# ============================================
+# GitHub 설정
+# ============================================
+
+GITHUB_TOKEN = &quot;your token&quot;
+
+
+OWNER = &quot;mcjoi&quot;
+REPO = &quot;img1-repo&quot;
+BRANCH = &quot;master&quot;
+
+API_BASE = f&quot;https://api.github.com/repos/{OWNER}/{REPO}&quot;
+
+IMAGE_EXTENSIONS = {
+    &quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.png&quot;, &quot;.webp&quot;,
+    &quot;.bmp&quot;, &quot;.tif&quot;, &quot;.tiff&quot;, &quot;.gif&quot;
+}
+
+SESSION = requests.Session()
+SESSION.headers.update({
+    &quot;Authorization&quot;: f&quot;Bearer {GITHUB_TOKEN}&quot;,
+    &quot;Accept&quot;: &quot;application/vnd.github+json&quot;,
+    &quot;X-GitHub-Api-Version&quot;: &quot;2022-11-28&quot;
+})
+
+
+# ============================================
+# GitHub 경로 및 API
+# ============================================
+
+def github_api_path(folder=&quot;&quot;):
+    folder = folder.replace(&quot;\\&quot;, &quot;/&quot;).strip(&quot;/&quot;)
+
+    if folder:
+        return f&quot;{API_BASE}/contents/{quote(folder, safe='/')}&quot;
+
+    return f&quot;{API_BASE}/contents&quot;
+
+
+def get_github_folders():
+
+    # 브랜치의 전체 트리 조회
+    url = f&quot;{API_BASE}/git/trees/{quote(BRANCH, safe='')}&quot;
+
+    response = SESSION.get(
+        url,
+        params={&quot;recursive&quot;: 1},
+        timeout=60
+    )
+
+    response.raise_for_status()
+
+    data = response.json()
+
+    if data.get(&quot;truncated&quot;):
+        raise RuntimeError(
+            &quot;GitHub 폴더 목록이 일부 생략되었습니다.&quot;
+        )
+
+    folders = sorted(
+        {
+            item[&quot;path&quot;]
+            for item in data.get(&quot;tree&quot;, [])
+            if item.get(&quot;type&quot;) == &quot;tree&quot;
+        },
+        key=str.lower
+    )
+
+    return [&quot;&quot;] + folders
+
+
+def get_github_files(folder):
+
+    # 선택한 폴더에 있는 파일 목록 조회
+    response = SESSION.get(
+        github_api_path(folder),
+        params={&quot;ref&quot;: BRANCH},
+        timeout=30
+    )
+
+    response.raise_for_status()
+
+    data = response.json()
+
+    if not isinstance(data, list):
+        raise RuntimeError(&quot;폴더 목록을 가져올 수 없습니다.&quot;)
+
+    files = [
+        {
+            &quot;name&quot;: item[&quot;name&quot;],
+            &quot;path&quot;: item[&quot;path&quot;],
+            &quot;size&quot;: item.get(&quot;size&quot;, 0),
+            &quot;sha&quot;: item.get(&quot;sha&quot;, &quot;&quot;)
+        }
+        for item in data
+        if item.get(&quot;type&quot;) == &quot;file&quot;
+    ]
+
+    return sorted(
+        files,
+        key=lambda x: x[&quot;name&quot;].lower()
+    )
+
+
+# ============================================
+# 이미지 업로드
+# ============================================
+
+def upload_image(file_path, github_folder):
+
+    file_path = Path(file_path)
+
+    if not file_path.is_file():
+        raise FileNotFoundError(
+            f&quot;파일이 없습니다: {file_path}&quot;
+        )
+
+    file_name = file_path.name
+
+    github_folder = (
+        github_folder.replace(&quot;\\&quot;, &quot;/&quot;).strip(&quot;/&quot;)
+    )
+
+    repo_path = (
+        f&quot;{github_folder}/{file_name}&quot;
+        if github_folder else file_name
+    )
+
+    encoded_path = quote(repo_path, safe=&quot;/&quot;)
+
+    api_url = f&quot;{API_BASE}/contents/{encoded_path}&quot;
+
+    with open(file_path, &quot;rb&quot;) as f:
+        content = base64.b64encode(
+            f.read()
+        ).decode(&quot;utf-8&quot;)
+
+    data = {
+        &quot;message&quot;: f&quot;Upload {file_name}&quot;,
+        &quot;content&quot;: content,
+        &quot;branch&quot;: BRANCH
+    }
+
+    # 동일 파일이 존재하면 SHA를 전달하여 덮어쓰기
+    existing = SESSION.get(
+        api_url,
+        params={&quot;ref&quot;: BRANCH},
+        timeout=30
+    )
+
+    if existing.status_code == 200:
+        existing_data = existing.json()
+
+        if existing_data.get(&quot;type&quot;) != &quot;file&quot;:
+            raise RuntimeError(
+                &quot;동일한 이름의 폴더가 존재합니다.&quot;
+            )
+
+        data[&quot;sha&quot;] = existing_data[&quot;sha&quot;]
+
+    elif existing.status_code != 404:
+        existing.raise_for_status()
+
+    response = SESSION.put(
+        api_url,
+        json=data,
+        timeout=60
+    )
+
+    response.raise_for_status()
+
+    image_url = (
+        f&quot;https://raw.githubusercontent.com/&quot;
+        f&quot;{OWNER}/{REPO}/refs/heads/&quot;
+        f&quot;{BRANCH}/{encoded_path}&quot;
+    )
+
+    return image_url
+
+
+# ============================================
+# GUI 프로그램
+# ============================================
+
+class GithubUploader:
+
+    def __init__(self, root):
+
+        self.root = root
+        self.root.title(&quot;GitHub 이미지 업로드&quot;)
+        self.root.geometry(&quot;900x720&quot;)
+        self.root.minsize(700, 550)
+
+        self.github_folder = None
+        self.github_files = []
+        self.local_files = []
+
+        self.folders = []
+        self.visible_folders = []
+
+        self.create_ui()
+
+        # 실행 즉시 GitHub 폴더 목록 표시
+        self.load_folders()
+
+    def create_ui(self):
+
+        main = ttk.Frame(self.root, padding=15)
+        main.pack(fill=&quot;both&quot;, expand=True)
+
+        # ====================================
+        # 1. GitHub 폴더 선택
+        # ====================================
+
+        ttk.Label(
+            main,
+            text=&quot;1. GitHub 업로드 폴더 선택&quot;,
+            font=(&quot;맑은 고딕&quot;, 12, &quot;bold&quot;)
+        ).pack(anchor=&quot;w&quot;, pady=(0, 8))
+
+        ttk.Label(
+            main,
+            text=f&quot;저장소: {OWNER}/{REPO} | 브랜치: {BRANCH}&quot;
+        ).pack(anchor=&quot;w&quot;, pady=(0, 5))
+
+        self.search_var = tk.StringVar()
+        self.search_var.trace_add(
+            &quot;write&quot;,
+            lambda *args: self.filter_folders()
+        )
+
+        ttk.Entry(
+            main,
+            textvariable=self.search_var
+        ).pack(fill=&quot;x&quot;, pady=(0, 5))
+
+        folder_frame = ttk.Frame(main)
+        folder_frame.pack(fill=&quot;x&quot;, pady=(0, 10))
+
+        folder_scroll = ttk.Scrollbar(folder_frame)
+        folder_scroll.pack(side=&quot;right&quot;, fill=&quot;y&quot;)
+
+        self.folder_list = tk.Listbox(
+            folder_frame,
+            height=7,
+            font=(&quot;맑은 고딕&quot;, 10),
+            exportselection=False,
+            yscrollcommand=folder_scroll.set
+        )
+
+        self.folder_list.pack(
+            side=&quot;left&quot;,
+            fill=&quot;both&quot;,
+            expand=True
+        )
+
+        folder_scroll.config(
+            command=self.folder_list.yview
+        )
+
+        self.folder_list.bind(
+            &quot;&lt;&lt;ListboxSelect&gt;&gt;&quot;,
+            self.on_folder_select
+        )
+
+        self.folder_list.bind(
+            &quot;&lt;Double-Button-1&gt;&quot;,
+            self.on_folder_select
+        )
+
+        # ====================================
+        # 2. GitHub 기존 파일 리스트
+        # ====================================
+
+        ttk.Label(
+            main,
+            text=&quot;2. 선택한 GitHub 폴더의 기존 파일 목록&quot;,
+            font=(&quot;맑은 고딕&quot;, 12, &quot;bold&quot;)
+        ).pack(anchor=&quot;w&quot;, pady=(5, 8))
+
+        self.github_info = tk.StringVar(
+            value=&quot;GitHub 폴더를 선택하세요.&quot;
+        )
+
+        ttk.Label(
+            main,
+            textvariable=self.github_info
+        ).pack(anchor=&quot;w&quot;, pady=(0, 5))
+
+        github_frame = ttk.Frame(main)
+        github_frame.pack(
+            fill=&quot;both&quot;,
+            expand=True,
+            pady=(0, 10)
+        )
+
+        self.github_tree = ttk.Treeview(
+            github_frame,
+            columns=(&quot;name&quot;, &quot;size&quot;),
+            show=&quot;headings&quot;,
+            height=8
+        )
+
+        self.github_tree.heading(
+            &quot;name&quot;,
+            text=&quot;GitHub 파일명&quot;
+        )
+
+        self.github_tree.heading(
+            &quot;size&quot;,
+            text=&quot;크기 (KB)&quot;
+        )
+
+        self.github_tree.column(
+            &quot;name&quot;,
+            width=550
+        )
+
+        self.github_tree.column(
+            &quot;size&quot;,
+            width=100,
+            anchor=&quot;e&quot;
+        )
+
+        github_scroll = ttk.Scrollbar(
+            github_frame,
+            orient=&quot;vertical&quot;,
+            command=self.github_tree.yview
+        )
+
+        self.github_tree.configure(
+            yscrollcommand=github_scroll.set
+        )
+
+        self.github_tree.pack(
+            side=&quot;left&quot;,
+            fill=&quot;both&quot;,
+            expand=True
+        )
+
+        github_scroll.pack(
+            side=&quot;right&quot;,
+            fill=&quot;y&quot;
+        )
+
+        # ====================================
+        # 3. 로컬 이미지 선택
+        # ====================================
+
+        ttk.Label(
+            main,
+            text=&quot;3. 업로드할 로컬 이미지 선택&quot;,
+            font=(&quot;맑은 고딕&quot;, 12, &quot;bold&quot;)
+        ).pack(anchor=&quot;w&quot;, pady=(5, 8))
+
+        select_frame = ttk.Frame(main)
+        select_frame.pack(fill=&quot;x&quot;)
+
+        self.select_button = ttk.Button(
+            select_frame,
+            text=&quot;로컬 이미지 선택 (다중 선택)&quot;,
+            command=self.select_local_files,
+            state=&quot;disabled&quot;
+        )
+
+        self.select_button.pack(side=&quot;left&quot;)
+
+        self.local_info = tk.StringVar(
+            value=&quot;선택된 파일 없음&quot;
+        )
+
+        ttk.Label(
+            select_frame,
+            textvariable=self.local_info
+        ).pack(side=&quot;left&quot;, padx=15)
+
+        local_frame = ttk.Frame(main)
+        local_frame.pack(
+            fill=&quot;both&quot;,
+            expand=True,
+            pady=10
+        )
+
+        self.local_tree = ttk.Treeview(
+            local_frame,
+            columns=(&quot;name&quot;, &quot;size&quot;),
+            show=&quot;headings&quot;,
+            height=6
+        )
+
+        self.local_tree.heading(
+            &quot;name&quot;,
+            text=&quot;업로드할 로컬 파일&quot;
+        )
+
+        self.local_tree.heading(
+            &quot;size&quot;,
+            text=&quot;크기 (KB)&quot;
+        )
+
+        self.local_tree.column(
+            &quot;name&quot;,
+            width=550
+        )
+
+        self.local_tree.column(
+            &quot;size&quot;,
+            width=100,
+            anchor=&quot;e&quot;
+        )
+
+        self.local_tree.pack(
+            fill=&quot;both&quot;,
+            expand=True
+        )
+
+        # ====================================
+        # 업로드 버튼 / 상태
+        # ====================================
+
+        self.upload_button = ttk.Button(
+            main,
+            text=&quot;선택한 이미지 GitHub 업로드 시작&quot;,
+            command=self.start_upload,
+            state=&quot;disabled&quot;
+        )
+
+        self.upload_button.pack(
+            fill=&quot;x&quot;,
+            pady=(5, 10)
+        )
+
+        self.progress = ttk.Progressbar(
+            main,
+            mode=&quot;determinate&quot;
+        )
+
+        self.progress.pack(fill=&quot;x&quot;)
+
+        self.status_var = tk.StringVar(
+            value=&quot;GitHub 폴더를 선택하세요.&quot;
+        )
+
+        ttk.Label(
+            main,
+            textvariable=self.status_var
+        ).pack(anchor=&quot;w&quot;, pady=(5, 0))
+
+    # ========================================
+    # GitHub 폴더 목록
+    # ========================================
+
+    def load_folders(self):
+
+        try:
+
+            self.status_var.set(
+                &quot;GitHub 폴더 목록 조회 중...&quot;
+            )
+            self.root.update_idletasks()
+
+            self.folders = get_github_folders()
+
+            self.filter_folders()
+
+            self.status_var.set(
+                f&quot;GitHub 폴더 {len(self.folders)}개 조회 완료&quot;
+            )
+
+        except Exception as e:
+
+            messagebox.showerror(
+                &quot;GitHub 오류&quot;,
+                str(e)
+            )
+
+            self.status_var.set(&quot;폴더 조회 실패&quot;)
+
+    def filter_folders(self):
+
+        keyword = self.search_var.get().lower()
+
+        self.folder_list.delete(0, tk.END)
+
+        self.visible_folders = []
+
+        for folder in self.folders:
+
+            name = folder if folder else &quot;(저장소 루트)&quot;
+
+            if keyword in name.lower():
+
+                self.visible_folders.append(folder)
+
+                self.folder_list.insert(
+                    tk.END,
+                    name
+                )
+
+    # ========================================
+    # GitHub 폴더 선택 후 파일 목록 표시
+    # ========================================
+
+    def on_folder_select(self, event=None):
+
+        indexes = self.folder_list.curselection()
+
+        if not indexes:
+            return
+
+        selected_folder = self.visible_folders[
+            indexes[0]
+        ]
+
+        if self.github_folder == selected_folder:
+            return
+
+        self.github_folder = selected_folder
+
+        # 폴더가 바뀌면 로컬 선택 목록 초기화
+        self.local_files = []
+
+        for item in self.local_tree.get_children():
+            self.local_tree.delete(item)
+
+        self.local_info.set(&quot;선택된 파일 없음&quot;)
+
+        self.select_button.config(state=&quot;disabled&quot;)
+        self.upload_button.config(state=&quot;disabled&quot;)
+
+        self.show_github_files()
+
+    def show_github_files(self):
+
+        for item in self.github_tree.get_children():
+            self.github_tree.delete(item)
+
+        folder_name = (
+            self.github_folder
+            if self.github_folder
+            else &quot;(저장소 루트)&quot;
+        )
+
+        try:
+
+            self.status_var.set(
+                &quot;GitHub 파일 목록 조회 중...&quot;
+            )
+            self.root.update_idletasks()
+
+            self.github_files = get_github_files(
+                self.github_folder
+            )
+
+            for file in self.github_files:
+
+                self.github_tree.insert(
+                    &quot;&quot;,
+                    tk.END,
+                    values=(
+                        file[&quot;name&quot;],
+                        f'{file[&quot;size&quot;] / 1024:,.1f}'
+                    )
+                )
+
+            self.github_info.set(
+                f&quot;폴더: {folder_name} | &quot;
+                f&quot;기존 파일: {len(self.github_files)}개&quot;
+            )
+
+            self.select_button.config(state=&quot;normal&quot;)
+
+            self.status_var.set(
+                &quot;로컬 이미지 파일을 선택하세요.&quot;
+            )
+
+        except Exception as e:
+
+            messagebox.showerror(
+                &quot;파일 목록 조회 오류&quot;,
+                str(e)
+            )
+
+            self.github_info.set(&quot;파일 조회 실패&quot;)
+            self.status_var.set(&quot;GitHub 파일 조회 실패&quot;)
+
+    # ========================================
+    # 로컬 이미지 다중 선택
+    # ========================================
+
+    def select_local_files(self):
+
+        files = filedialog.askopenfilenames(
+            title=&quot;GitHub에 업로드할 이미지 선택&quot;,
+            filetypes=[
+                (
+                    &quot;이미지 파일&quot;,
+                    &quot;*.jpg *.jpeg *.png *.webp &quot;
+                    &quot;*.bmp *.tif *.tiff *.gif&quot;
+                ),
+                (&quot;모든 파일&quot;, &quot;*.*&quot;)
+            ],
+            parent=self.root
+        )
+
+        if not files:
+            return
+
+        self.local_files = [
+            Path(file)
+            for file in files
+        ]
+
+        for item in self.local_tree.get_children():
+            self.local_tree.delete(item)
+
+        for file in self.local_files:
+
+            size = file.stat().st_size / 1024
+
+            self.local_tree.insert(
+                &quot;&quot;,
+                tk.END,
+                values=(
+                    file.name,
+                    f&quot;{size:,.1f}&quot;
+                )
+            )
+
+        self.local_info.set(
+            f&quot;선택된 이미지: {len(self.local_files)}개&quot;
+        )
+
+        self.upload_button.config(state=&quot;normal&quot;)
+
+        self.status_var.set(
+            &quot;이미지 선택 완료. 업로드를 시작하세요.&quot;
+        )
+
+    # ========================================
+    # 업로드 실행
+    # ========================================
+
+    def start_upload(self):
+
+        if self.github_folder is None:
+            messagebox.showwarning(
+                &quot;확인&quot;,
+                &quot;GitHub 폴더를 선택하세요.&quot;
+            )
+            return
+
+        if not self.local_files:
+            messagebox.showwarning(
+                &quot;확인&quot;,
+                &quot;업로드할 로컬 이미지를 선택하세요.&quot;
+            )
+            return
+
+        # 기존 GitHub 파일명과 비교
+        existing_names = {
+            file[&quot;name&quot;]
+            for file in self.github_files
+        }
+
+        duplicates = [
+            file.name
+            for file in self.local_files
+            if file.name in existing_names
+        ]
+
+        if duplicates:
+
+            answer = messagebox.askyesno(
+                &quot;기존 파일 덮어쓰기&quot;,
+                f&quot;동일한 파일명 {len(duplicates)}개가 &quot;
+                &quot;존재합니다.\n\n&quot;
+                &quot;기존 파일을 덮어쓰시겠습니까?&quot;
+            )
+
+            if not answer:
+                return
+
+        total = len(self.local_files)
+
+        self.progress[&quot;maximum&quot;] = total
+        self.progress[&quot;value&quot;] = 0
+
+        self.upload_button.config(state=&quot;disabled&quot;)
+        self.select_button.config(state=&quot;disabled&quot;)
+
+        success_list = []
+        fail_list = []
+
+        print()
+        print(&quot;=&quot; * 60)
+        print(f&quot;GitHub 업로드 폴더: {self.github_folder}&quot;)
+        print(f&quot;업로드 대상: {total}개&quot;)
+        print(&quot;=&quot; * 60)
+
+        for idx, file in enumerate(self.local_files, 1):
+
+            self.status_var.set(
+                f&quot;업로드 중... [{idx}/{total}] {file.name}&quot;
+            )
+
+            self.root.update_idletasks()
+
+            try:
+
+                url = upload_image(
+                    file,
+                    self.github_folder
+                )
+
+                success_list.append(
+                    (file.name, url)
+                )
+
+                print(f&quot;[성공] {file.name}&quot;)
+                print(f&quot;  {url}&quot;)
+
+            except Exception as e:
+
+                fail_list.append(
+                    (file.name, str(e))
+                )
+
+                print(f&quot;[실패] {file.name}: {e}&quot;)
+
+            self.progress[&quot;value&quot;] = idx
+            self.root.update_idletasks()
+
+        print()
+        print(&quot;=&quot; * 60)
+        print(
+            f&quot;업로드 완료 | &quot;
+            f&quot;성공: {len(success_list)}개 | &quot;
+            f&quot;실패: {len(fail_list)}개&quot;
+        )
+        print(&quot;=&quot; * 60)
+
+        if fail_list:
+            print(&quot;\n[업로드 실패 파일]&quot;)
+            for name, error in fail_list:
+                print(f&quot;{name}: {error}&quot;)
+
+        self.status_var.set(
+            f&quot;업로드 완료 | 성공 {len(success_list)}개 &quot;
+            f&quot;| 실패 {len(fail_list)}개&quot;
+        )
+
+        messagebox.showinfo(
+            &quot;업로드 결과&quot;,
+            f&quot;전체: {total}개\n&quot;
+            f&quot;성공: {len(success_list)}개\n&quot;
+            f&quot;실패: {len(fail_list)}개&quot;
+        )
+
+        self.select_button.config(state=&quot;normal&quot;)
+        self.upload_button.config(state=&quot;normal&quot;)
+
+        # GitHub 기존 파일 리스트 새로고침
+        self.show_github_files()
+
+
+# ============================================
+# 메인 실행
+# ============================================
+
+if __name__ == &quot;__main__&quot;:
+
+    if not GITHUB_TOKEN:
+        print(&quot;GITHUB_TOKEN 환경변수가 설정되지 않았습니다.&quot;)
+        raise SystemExit(1)
+
+    root = tk.Tk()
+
+    app = GithubUploader(root)
+
+    root.mainloop()
+
+</code></pre>
+<p>끝.</p>
+</div></article></main></body></html>

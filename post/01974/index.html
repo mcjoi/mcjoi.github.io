@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 중복값 처리하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01974/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 중복값 처리하기</h1><div class="post-meta"><div class="post-meta-date"><span>2016-11-17</span></div></div></header>
+<div class="post-content"><h2>중복값 처리</h2>
+<p>중복값을 확인하는 이유는 너무도 많기 때문에, 어떻게 처리할 것인지에 따라, 다양한 방법이 있으리라. 아래와 같은 간단한 원본 데이터에 대하여, 자주 쓰는 몇가지 방법을 요약해 보았다</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/10.png" alt="myimg" /></p>
+<h2>COUNTIF</h2>
+<p>아래 수식만으로도 중복값을 알아낼 수 있으며, 자기 자신을 배제해야하니, 결과값이 2이상인 경우 중복이라 볼 수 있다. 중복된 수량을 직관적으로 알 수 있으며, 정렬을 통해 손쉽게 후처리가 가능하다.</p>
+<p>=COUNTIF($B$3:$B$11,B3)
+{.text-box}</p>
+<p>아래와 같은 식으로 결과값을 조정할 수 있고, 조건부 서식을 병행하여 색으로 구분할 수도 있다.</p>
+<p>=IF(COUNTIF($B$3:$B$11,B3)&gt;1,COUNTIF($B$3:$B$11,B3)&amp;&quot;개 중복&quot;,&quot;유니크&quot;)
+{.text-box}</p>
+<p>단점은 다른 열을 하나 더 사용해야한다는 점이겠다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/11.png" alt="myimg" /></p>
+<h2>중복된 항목 제거</h2>
+<p>중복된 항목만 남기고, 행을 지워버리는 기능으로, 데이터 탭의 중복된 항목제거 버튼이 있다.
+값이 삭제되므로, 원본데이터에 사용하는 것은 별로이고, 주로, 값을 따서, 요약테이블 등을 새로 만든 후, 배열함수 등의 조건을 만들때 사용한다.</p>
+<p>구체적인 예시를 하나 더 살펴 보자. 아래와 같이 표가 두개 있다고 하자..
+그 중에 왼쪽 항목에서 중복되는 항목을 지워보자. 데이터 탭에 있는 중복된 항목 제거 버튼을 누른다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/01.jpg" alt="myimg" /></p>
+<p>모든 값이 C열에 들어있으므로 C열을 체크한다. 머리글이 없으므로 체크박스에는 체크를 하지 않는다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/02.jpg" alt="myimg" /></p>
+<p>확인을 누르면, 왼쪽 표에서 간단하게 중복되는 값(셀)이 사라졌다. 그렇다면, 오른쪽 표는 어떨까.
+E,F,G 열이 있고 각각 들어가 있는 값이 다르다. 해당 영역을 선택하여, 중복된 항목 제거 버튼을 눌러준다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/03.jpg" alt="myimg" /></p>
+<p>버튼을 누르면, 아까와 다르게 열이 세개가 보인다. 모두 체크를 한다라는 의미는 E, F, G의 값이 모두 동일해야 중복으로 판단한다는 뜻이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/04.jpg" alt="myimg" /></p>
+<p><code>딸기딸기감</code> 과 <code>사과딸기감</code> 값이 중복되어 삭제되었다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/05.jpg" alt="myimg" /></p>
+<p>결과를 보자.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/06.jpg" alt="myimg" /></p>
+<p>그렇다면, 앞의 2개의 값으로만 중복임을 판단하기 원한다면,,,,
+간단하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/07.jpg" alt="myimg" /></p>
+<p>2개 열만 체크하다.
+근데.. 문제는 세번째 값의 우선순위는 어떻게 정해질까 라는 점이다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/08.jpg" alt="myimg" /></p>
+<p>간단하다. 위쪽 행이 살아남는다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/09.jpg" alt="myimg" /></p>
+<h2>조건부 서식</h2>
+<p>색이나 서식을 지정하여 중복값을 처리할 떄 사용한다.
+아는 사람은 알겠지만, 조건부 서식은 이름정의와 함께 여러명이 작업할 떄, 파일을 뒤죽박죽으로 만드는 원흉이 되곤한다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/12.png" alt="myimg" /></p>
+<h2>자작 매크로</h2>
+<p>조건부 서식과 동일한 기능을 매크로로 지정하여 사용하는 방법이 있다.
+아래 코드로, 중복이 발생하는 경우, 첫번째 값을 제외한 값부터 칠하거나, 모두 칠하는 것이 가능하다.</p>
+<pre><code class="language-vb">Private Sub checkDuplication()
+
+Dim myrng As Range
+Dim colorCheck As Boolean
+
+On Error GoTo dd
+'range 설정 : myrng
+Set myrng = Application.InputBox(&quot;중복여부를 확인할 영역을 선택하세요&quot;, , , , , , , 8)
+'중복체크방식 설정
+If MsgBox(&quot;중복값 모두에 색칠을 하고 싶으면 yes, 첫번째 값에는 색을 칠하지 않으려면 no를 누르세요&quot;, vbYesNo) = vbYes Then
+    colorCheck = True
+Else
+    colorCheck = False
+End If
+
+'range 갯수 세기 : myrangeCount
+myrangeCount = myrng.Count
+
+'cell check 그리고 색칠하기
+For i = 1 To myrangeCount
+    counter = 0
+    For j = 1 To myrangeCount
+        If myrng(i) = myrng(j) Then
+            counter = counter + 1
+            If counter &gt;= 2 Then
+                If colorCheck = True Then
+                    myrng(i).Interior.ColorIndex = 4
+                    myrng(j).Interior.ColorIndex = 4
+                Else
+                    myrng(j).Interior.ColorIndex = 4
+                End If
+            End If
+        End If
+    Next j
+Next i
+
+dd:
+
+End Sub
+</code></pre>
+<h2>응용 - 중복값 없애고, 텍스트 목록 가로로 이어붙이기</h2>
+<p>아래와 같은 테이블이 있을때, 우측의 테이블에 차종을 하나, 브랜드 이름을 현대/기아.... 이런식으로 나열을 하고 싶다. 차종은 추가될때 마다 자동으로 들어가게 하고 싶다. 당신의 선택은 무엇인가?</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/13.png" alt="myimg" /></p>
+<h2>중복값 없애고 동적으로 값 등록하기</h2>
+<p>편하긴 한데, 잘 안쓰게 되는 방법이긴 하다. 원리는 간단한데, 이미 등록된 행들에 같은 값이 있으면, 스킵을 하고, 처음 나오는 값을 등록하는 것이다. COUNTIF 함수에서 찾는 대상을 동적으로 설정하는게 핵심이다. 표 사이에 새로운 값이 들어와도 처리가 가능하다.
+IFERROR문은 사실 데코레이션인데, 더이상 새로운 값이 없으면, &quot;-&quot; 처리해준다. 실제로는 #N/A 에러가 뜰것이다.</p>
+<p>{=IFERROR(INDEX($B$3:$B$15,MATCH(0,COUNTIF($E$2:E2,$B$3:$B$15),0)),&quot;-&quot;)}
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/14.png" alt="myimg" /></p>
+<h2>조건에 따라 텍스트 이어주기</h2>
+<p>TEXTJOIN함수에서 TEXT부분에 IF문으로 조건을 걸어주고, 배열수식 처리를 해주면 된다.</p>
+<p>{=TEXTJOIN(&quot;/&quot;,TRUE,IF($B$3:$B$15=K3,$C$3:$C$15,&quot;&quot;))}
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01974/15.png" alt="myimg" /></p>
+<p>자주 쓰지 않아서, 기억은 가물가물하지만, 언젠가는 유용하게 써먹을 날이 오겠지.</p>
+<p>끝.</p>
+</div></article></main></body></html>

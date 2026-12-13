@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - 엑셀 초보 탈출을 위한 5가지 포인트 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01845/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - 엑셀 초보 탈출을 위한 5가지 포인트</h1><div class="post-meta"><div class="post-meta-date"><span>2026-06-29</span></div></div></header>
+<div class="post-content"><h2>저장 데이터</h2>
+<p>엑셀의 셀에 입력하고 저장되는 데이터 형식은 3가지 밖에 없다. 모든 셀의 표시되는 형태(표시형식)는 위의 데이터 형식을 가지고, 포맷팅 된 값이다.</p>
+<p>_수식
+_숫자
+_문자
+{.text-box}</p>
+<p>예를 들어, 2,000 이라는 회계 형식은 실제 2000이며, 회계 형식(표시형식, 셀형식)이라는 포맷팅으로 포장되어 있다고 생각하면 된다. 날짜도 숫자이고, 숫자와 문자가 포함되면 문자로 처리된다. 단, <code>=</code> 로 시작하는 수식은 수식으로 별도 처리가 된다.</p>
+<h2>데이터(DB) 시트와 요약 시트</h2>
+<p>엑셀로 <code>DB</code>와 <code>요약</code> 두개 모두의 목적으로 사용한다면, 두 개 시트는 반드시 분리해야한다. 한시트에 데이터 테이블과 요약 테이블을 섞어놓는 짓은 흔히 하긴하지만, 절대 하지 말아야할 것 중 하나이다.</p>
+<p>특히 <code>DB</code> 시트는 피벗테이블로 생성되는 크로스탭 쿼리의 모양이 아니어야 한다. 여기에서 <code>DB</code> 라 함은 한개의 컬럼에 한가지 종류의 데이터만 있는 것으로 정의할ㄹ 수 있다.
+그래야 나중에 <code>요약</code> 시트를 피벗테이블로 구성하든, 배열함수로 구성하든 두세번 작업하는 것을 막을 수 있다.
+또한 <code>DB</code> 시트에 각 컬럼간 수식(소계 등 포함)을 걸지 않도록 하는 것이 추천되고, 이왕이면, range 보다는 table 형태로 시트를 관리하는 습관을 들이도록 한다.</p>
+<h2>배열 함수</h2>
+<p>AI로 인해 특별히 함수를 암기할 필요는 없어졌지만, 배열함수 정도는 익혀주는 것이 좋다.
+<code>sumifs</code>, <code>sumproduct</code>, <code>sum(if())</code>, <code>sum(filter())</code> 든, 본인의 입맛에 맞는 배열함수 하나정도는 자유자재로 사용할 수 있는 것이 좋다.</p>
+<h2>피벗테이블</h2>
+<p><code>요약</code> 시트는 필요에 따라 자유롭게 구성이 가능하지만, 가능하면, 피벗테이블을 참조하는 일이 없도록 하는 것이 좋다.</p>
+<h2>매크로 &amp; QAT(quick access toolbar)</h2>
+<p>자주 쓰고 반복되는 기능에 대해서, AI의 도움을 받아 매크로로 구성해 둔다면, 속도를 올릴 수 있다.
+또한 메뉴 최상단에 위치하는 QAT를 통해서 별도의 단축키 없이, (ALT + N번째)를 사용해서  자주 사용하는 기능을 사용할 수 있다.</p>
+<p>적어도 위의 사항을 준수하여 원하는 워크북을 구성한다면, 이제 당신은 중급자로서 역할을 할 수 있게 되었을 것이다.</p>
+<p>끝.</p>
+</div></article></main></body></html>

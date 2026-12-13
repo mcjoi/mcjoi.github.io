@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>xls - worksheetfunction에 없는 엑셀함수 사용하기 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/01961/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<script defer src="/js/blog.js"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>xls - worksheetfunction에 없는 엑셀함수 사용하기</h1><div class="post-meta"><div class="post-meta-date"><span>2019-12-03</span></div></div></header>
+<div class="post-content"><h2>worksheetfunction에 없는 엑셀함수 사용하기</h2>
+<p>application.worksheetfuction 을 사용하면, 왠만한 엑셀함수를 VBE에서 사용할수 있다.
+문제는 당연히(?) 없는 함수도 있다는 점인데, 그냥 생각해보면 VBA에서 셀에다가 그냥 수식 텍스트가 입력되게 하면 될 것 같다.... 확신은 없지만..</p>
+<p>우선, worksheetfuction을 써보자.</p>
+<p>Cells(1, 2).Value = Application.WorksheetFunction.Sum(1, 2)
+{.text-box}</p>
+<p>요 식은 이런 텍스트를 쳤을때와 동일한 효과일 것이다.</p>
+<p>=sum(1,2)
+{.text-box}</p>
+<p>이런 형태의 수식을 적어보는건 어떨까..?</p>
+<p>=HYPERLINK(&quot;#'&quot;&amp;&quot;Sheet2&quot;&amp;&quot;'!A1&quot;,&quot;GO&quot;)
+{.text-box}</p>
+<p>특수문자는 쌍따옴표 안에 넣어 텍스트로 처리하거나, (=, &amp;, ! 등) chr 함수로 사용할 수 있다. char함수는 엑셀함수에서 아스키코드를 반환하게 되는데, 마찬가지로 vba에서는 chr로 기재를 해줘야 한다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01961/01.jpg" alt="myimg" /></p>
+<p>수식이 길어지면 헤깔리기 때문에, 나의 경우에는 chr함수를 사용하는 쪽으로 작성했다.
+예를 들어, 첫 서두, <code>=HYPERLINK(&quot;</code> 까지를</p>
+<p><code>&quot;=HYPERLINK(&quot;&quot;&quot;</code> 이렇게 써도 되고,
+<code>Chr(61) &amp; &quot;HYPERLINK(&quot;&quot;&quot;</code> 이렇게 써도 된다는 뜻이다.</p>
+<p>이런식으로 변환하게 되면 아래와 같다. 하이퍼링크 함수이기 때문에 이런식으로, 미리 txt 변수를 만들어 주었다.</p>
+<p>Dim txt As String
+txt = Cells(2, 4).Value
+{.text-box}</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01961/02.jpg" alt="myimg" /></p>
+<p>한줄로 쓰면 이런식이 되겠다.</p>
+<p>Chr(61) &amp; &quot;HYPERLINK(&quot;&quot;&quot; &amp; Chr(35) &amp; &quot;'&quot;&quot;&quot; &amp; Chr(38) &amp; &quot;&quot;&quot;&quot; &amp; txt &amp; &quot;&quot;&quot;&quot; &amp; Chr(38) &amp; &quot;&quot;&quot;'!A1&quot;&quot;,&quot;&quot;GO&quot;&quot;)&quot;
+{.text-box}</p>
+<p>원래 쌍따옴표때문에, 복잡한 수식인데, 더 복잡해 졌다.</p>
+<pre><code class="language-vb">Sub test()
+Dim txt As String
+    txt = Cells(2, 4).Value
+
+    Cells(1, 2).Value = Application.WorksheetFunction.Sum(1, 2)
+    Cells(2, 2).Value = _
+    &quot;=HYPERLINK(&quot;&quot;&quot; &amp; Chr(35) &amp; &quot;'&quot;&quot;&quot; &amp; Chr(38) &amp; &quot;&quot;&quot;&quot; &amp; txt &amp; &quot;&quot;&quot;&quot; &amp; Chr(38) &amp; &quot;&quot;&quot;'!A1&quot;&quot;,&quot;&quot;GO&quot;&quot;)&quot;
+
+End Sub
+</code></pre>
+<p>실행해보면, 잘 실행이 되고, 하이퍼링크 기능도 잘 된다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01961/03.jpg" alt="myimg" /></p>
+<h2>엑셀함수를 텍스트로 넣기</h2>
+<p>엑셀VBA의 사용자 함수는 다른 사람과 공유하기가 어렵다. 이번에 하고자 하는 것은 반복 사용되는 엑셀함수를 매크로로 만들어 두는 것이다.</p>
+<p>말이 좀 애매한데... 아래와 같은 표가 있다고 하자</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01961/04.png" alt="myimg" /></p>
+<p>예를 들어 올해(21년) 실적과 전년(20년) 실적의 성장율을 구한다고 하자.
+시트에서 함수를 쓴다면, 아래와 같이 함수를 작성해야 한다.</p>
+<p>=(올해실적 - 전년실적) / 전년실적
+{.text-box}</p>
+<p>괄호치기도 그렇고, 전년실적을 두번 찍어주는 것이 귀찮다.</p>
+<p>아래 기능이 되었으면 한다.</p>
+<ul>
+<li>매크로로, 올해실적과 전년실적 셀을 선택하면, 해당 함수가 기재된다.</li>
+<li>자동완성을 써야할 가능성이 높으므로, 상대참조가 먹도록 한다.
+{.text-box}</li>
+</ul>
+<p>마찬가지로, 달성율과 RATE함수를 활용한 CAGR을 구해본다.
+(옆 창은 만든 매크로를 모아놓은 사용자폼이다.)</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01961/05.gif" alt="myimg" /></p>
+<p>함수로 작성이 되기 때문에,</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01961/06.png" alt="myimg" /></p>
+<p>행이 추가되었을 경우, 상대참조가 되어, 자동완성도 가능하다.</p>
+<p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01961/07.png" alt="myimg" /></p>
+<p>말은 장황하지만 별거 없다.
+아래 코드처럼 워크시트 함수를 노가다로 적어주면 된다.</p>
+<pre><code class="language-vb">Sub growthRate()
+
+Dim 작년실적 As Range
+Dim 올해실적 As Range
+
+On Error GoTo DD:
+
+Set 작년실적 = Application.InputBox(&quot;작년실적&quot;, , , , , , , 8)
+Set 올해실적 = Application.InputBox(&quot;올해실적&quot;, , , , , , , 8)
+
+ActiveCell = &quot;=(&quot; &amp; 올해실적.Address(RowRelative, ColmnRelative) &amp; &quot;-&quot; &amp; 작년실적.Address(RowRelative, ColmnRelative) &amp; &quot;)/&quot; &amp; 작년실적.Address(RowRelative, ColmnRelative)
+
+DD:
+
+End Sub
+
+Sub achievementRate()
+
+Dim 목표실적 As Range
+Dim 올해실적 As Range
+
+On Error GoTo DD:
+Set 목표실적 = Application.InputBox(&quot;목표실적&quot;, , , , , , , 8)
+Set 올해실적 = Application.InputBox(&quot;올해실적&quot;, , , , , , , 8)
+
+ActiveCell = &quot;=&quot; &amp; 올해실적.Address(RowRelative, ColmnRelative) &amp; &quot;/&quot; &amp; 목표실적.Address(RowRelative, ColmnRelative)
+
+DD:
+
+End Sub
+
+Sub cagR()
+
+Dim 시작실적 As Range
+Dim 종료실적 As Range
+
+On Error GoTo DD:
+Set 시작실적 = Application.InputBox(&quot;시작실적&quot;, , , , , , , 8)
+Set 종료실적 = Application.InputBox(&quot;종료실적&quot;, , , , , , , 8)
+
+기간 = Application.InputBox(&quot;기간을 입력하세요&quot;)
+
+ActiveCell = &quot;=rate(&quot; &amp; 기간 &amp; &quot;,&quot; &amp; &quot;0&quot; &amp; &quot;,&quot; &amp; &quot;-&quot; &amp; 시작실적.Address(RowRelative, ColmnRelative) &amp; &quot;,&quot; &amp; 종료실적.Address(RowRelative, ColmnRelative) &amp; &quot;)&quot;
+
+DD:
+
+End Sub
+</code></pre>
+<p>그냥 생각만으로 썼는데, 더 쉬운 방법을 알고 계신다면, 그거 사용하시면 될듯 ㅋㅋ</p>
+<p>끝.</p>
+</div></article></main></body></html>
