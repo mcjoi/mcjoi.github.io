@@ -5,7 +5,7 @@
 <title>ppt - 리본메뉴 XML로 만들기 - 오피스2019 | shaaaaallow dive</title>
 <link rel="canonical" href="https://mcjoi.github.io/post/01857/">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
+<link rel="stylesheet" href="/css/main.css?v=post-buttons-1">
 <meta name="google-adsense-account" content="ca-pub-7362089186642274">
 <script defer src="/js/blog.js?v=sIPjrWWO7wX4" integrity="sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8=" data-adsense-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7362089186642274"></script>
 
@@ -126,7 +126,7 @@ End Sub
 &lt;/customUI&gt;
 </code></pre>
 <p>이를 통하면 그룹을 나눠관리할수가 있다. 아이콘도 faceId에서 imageMso를 사용하게 된다.</p>
-<p><a href="https://bert-toolkit.com/imagemso-list.html">imageMso</a></p>
+<p><a class="btn-link" href="https://bert-toolkit.com/imagemso-list.html" target="_blank" rel="noopener noreferrer">imageMso</a></p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01857/02.png" alt="myimg" /></p>
 <p>이를 구현하는 방법은 두가지가 있다.</p>
 <p>매크로를 사용해야 하므로 pptm 파일을 생성한 뒤, 확장자를 zip 파일로 변경해준다. 해당 압축 파일을 풀면 아래와 같은 폴더를 볼 수 있을 것이다. 여기에 <code>customUI</code> 폴더를 생성해 준다.</p>
@@ -138,7 +138,7 @@ End Sub
 <p>여기서는 myaddin 메뉴가 xml로 생성한 customUI이다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01857/05.png" alt="myimg" /></p>
 <p>수정할때마다 압축을 풀었다 했다 과정이 귀찮다면, 오픈소스 툴(Office RibbonX Editor)을 사용할 수 있다. 새로운 건 아니고, 아는사람은 아는 툴인듯하다.</p>
-<p><a href="https://github.com/fernandreu/office-ribbonx-editor">office-ribbonx-editor</a></p>
+<p><a class="btn-link" href="https://github.com/fernandreu/office-ribbonx-editor" target="_blank" rel="noopener noreferrer">office-ribbonx-editor</a></p>
 <p>아래 그림에서처럼, 코드를 작성하고 저장하면, xml 파일이 저장된다.
 이외에 xml코드가 제대로 들어갔는지 검증하는 기능이나, 사용자 icon을 포함해주는 기능이라던지, 유용한 기능은 많지만, 귀찮은 관계로 다 사용해보지는 못했다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01857/06.png" alt="myimg" /></p>
