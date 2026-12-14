@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'strict-dynamic' 'sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8='; object-src 'none'; base-uri 'none'">
 <title>xls - 사용자정의 셀서식, 셀스타일 편하게 설정하기 | shaaaaallow dive</title>
 <link rel="canonical" href="https://mcjoi.github.io/post/00991/">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
-<script defer src="/js/blog.js"></script>
+<meta name="google-adsense-account" content="ca-pub-7362089186642274">
+<script defer src="/js/blog.js?v=sIPjrWWO7wX4" integrity="sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8=" data-adsense-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7362089186642274"></script>
 
 </head><body><div class="appbar">
       <div class="appbar-inner">
@@ -77,7 +78,10 @@
     
 <main class="page"><article class="post">
 <header class="post-header"><h1>xls - 사용자정의 셀서식, 셀스타일 편하게 설정하기</h1><div class="post-meta"><div class="post-meta-date"><span>2026-02-14</span></div></div></header>
-<div class="post-content"><h2>셀서식, 표시형식, 셀스타일</h2>
+<div class="ad-slot ad-slot--body">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="6643349525" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div><div class="post-content"><h2>셀서식, 표시형식, 셀스타일</h2>
 <p>결국 같은 셀의 포맷팅이지만, 단어가 다르니, 개념을 살펴본다.</p>
 <ul class="text-box">
 <li>셀서식(cell format, format cells)</li>
@@ -104,7 +108,10 @@ Cell Styles (셀스타일)<br />
 (+2%)</p>
 <p><code>TEXT</code> 함수를 써서 간단하게 해결할 수 있기는 하지만, 매번 표시형식을 직접 적어주는 건 매우 귀찮은 일이다.
 이 문제를 해결하기 위해 몇 가지 방법을 고민해 보았다.</p>
-<h2>#1 VBA로 MDF 만들기</h2>
+<div class="ad-slot ad-slot--body">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="6643349525" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div><h2>#1 VBA로 MDF 만들기</h2>
 <p>자주 쓰는 서식을 몇가지 <code>MDF</code> 로 저장해두고, 문자 값으로 반환하도록 하자.
 숫자를 천단위나, 백만단위 등으로 표기하거나, 퍼센트를 기재해주는 방식이다. 양수나 음수를 구분할수 있도록 적어뒀다.</p>
 <p><code>sample.bas</code></p>
@@ -347,4 +354,7 @@ End Sub
 <p>주의해야할 점은 새문서를 만들때만 나온다는 것이다. 기존 엑셀문서를 열기 하는 것이라면, 적용되지 않는다.
 나는 회사에서 빈번하게 천단위나 백만단위로 표시 형식을 바꿀일이 있기 때문에, 스타일로 지정해 놓았다. 테두리를 사전 지정해서 테이블을 그릴 때 활용해도 괜찮을 것이다.</p>
 <p>끝.</p>
-</div></article></main></body></html>
+</div><div class="ad-slot ad-slot--footer">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="2162488542" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div></article></main></body></html>

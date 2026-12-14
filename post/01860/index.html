@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'strict-dynamic' 'sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8='; object-src 'none'; base-uri 'none'">
 <title>xls - 사용자 정의 셀서식 조건, 1%미만 -1%초과는 -로 표기하기 | shaaaaallow dive</title>
 <link rel="canonical" href="https://mcjoi.github.io/post/01860/">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
-<script defer src="/js/blog.js"></script>
+<meta name="google-adsense-account" content="ca-pub-7362089186642274">
+<script defer src="/js/blog.js?v=sIPjrWWO7wX4" integrity="sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8=" data-adsense-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7362089186642274"></script>
 
 </head><body><div class="appbar">
       <div class="appbar-inner">
@@ -77,7 +78,10 @@
     
 <main class="page"><article class="post">
 <header class="post-header"><h1>xls - 사용자 정의 셀서식 조건, 1%미만 -1%초과는 -로 표기하기</h1><div class="post-meta"><div class="post-meta-date"><span>2025-02-06</span></div></div></header>
-<div class="post-content"><h2>사용자 정의 셀서식 조건, 1%미만 -1%초과는 -로 표기하기</h2>
+<div class="ad-slot ad-slot--body">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="6643349525" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div><div class="post-content"><h2>사용자 정의 셀서식 조건, 1%미만 -1%초과는 -로 표기하기</h2>
 <p>보고서를 작성하다보면, 1% 미만 값으로 인해 소숫점을 따로 꺼내지 않는 이상 +0%, -0%의 값들이 나오기 마련인데, 상당히 보기에 지저분하다. 그래서 엑셀 사용자 정의 셀서식에 조건을 적용하여, 0%를 포함한 1%와 -1%의 값들은 &quot;-&quot; 표기를 해본다. 셀서식에서는 조건이 3개까지만 걸리니, 주의해야한다. 그렇지 않으면 조건부 서식을 사용해야한다.</p>
 <p>셀서식 조건은 아래와 같이 걸어주면 된다.</p>
 <p class="text-box">[&gt;=0.01]+0%;[Red][&lt;=-0.01]-0%;-</p>
@@ -87,4 +91,7 @@
 <p class="text-box">[&gt;=0.001]+0.0%;[Red][&lt;=-0.001]-0.0%;-</p>
 <p>이런식으로 변경해주면 된다.</p>
 <p>끝.</p>
-</div></article></main></body></html>
+</div><div class="ad-slot ad-slot--footer">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="2162488542" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div></article></main></body></html>

@@ -1,3 +1,15 @@
+// This script is deferred, so all responsive units are present before queuing.
+(function loadAdSense() {
+  const src = document.currentScript?.dataset.adsenseSrc;
+  if (!src || location.hostname !== 'mcjoi.github.io') return;
+  const script = document.createElement('script');
+  script.async = true;
+  script.crossOrigin = 'anonymous';
+  script.src = src;
+  document.head.appendChild(script);
+  const queue = window.adsbygoogle = window.adsbygoogle || [];
+  document.querySelectorAll('.ad-slot > ins.adsbygoogle').forEach(() => queue.push({}));
+})();
 
 (function() {
   const body = document.body;

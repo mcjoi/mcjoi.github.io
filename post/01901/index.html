@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'strict-dynamic' 'sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8='; object-src 'none'; base-uri 'none'">
 <title>xls - 셀 값(텍스트) 배열로 만들기 | shaaaaallow dive</title>
 <link rel="canonical" href="https://mcjoi.github.io/post/01901/">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
-<script defer src="/js/blog.js"></script>
+<meta name="google-adsense-account" content="ca-pub-7362089186642274">
+<script defer src="/js/blog.js?v=sIPjrWWO7wX4" integrity="sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8=" data-adsense-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7362089186642274"></script>
 
 </head><body><div class="appbar">
       <div class="appbar-inner">
@@ -77,13 +78,19 @@
     
 <main class="page"><article class="post">
 <header class="post-header"><h1>xls - 셀 값(텍스트) 배열로 만들기</h1><div class="post-meta"><div class="post-meta-date"><span>2022-12-15</span></div></div></header>
-<div class="post-content"><h2>셀 값(텍스트) 배열로 만들기</h2>
+<div class="ad-slot ad-slot--body">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="6643349525" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div><div class="post-content"><h2>셀 값(텍스트) 배열로 만들기</h2>
 <p>엑셀의 배열은 대부분 영역(RANGE)을 기준으로 생각하는 것이 일반적이다. 문득 한개의 셀 안에 들어있는 텍스트 값에 대해서 배열로 만들 수 있을까 궁금해졌다. 이는 일반적인 코딩에서는 리스트화 시키는 것이 일반적인데, 엑셀에서는 문자열 나누기라는 초강력한 기능이 있기 때문에 잘 사용되지는 않는 듯하다.</p>
 <p>각설하고 아래 수식들을 이해해 보자.</p>
 <h2>셀 안의 글자(텍스트) 길이</h2>
 <p>대상텍스트를 아래 주소라고 하자. 해당 값을 영역 &quot;대상텍스트&quot;로 설정하고, 글자 길이를 세어보자. LEN 함수를 사용하면, 결과는 17로 띄어쓰기를 포함하여 총 17자라는 것을 알 수 있다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01901/01.png" alt="myimg" /></p>
-<h2>글자 길이만큼 배열 만들기</h2>
+<div class="ad-slot ad-slot--body">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="6643349525" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div><h2>글자 길이만큼 배열 만들기</h2>
 <p>ROW와 INDIRECT 함수로 대상텍스트의 길이에 해당하는 배열을 만들 수 있다. 즉 {1;2;3;4;~~~<del>17} 까지의 배열을 생성할 수 있다. 물론 대상텍스트의 길이가 변경된다면 해당 배열도 변경이 된다. 줄이면 {=ROW(1:17)} 이라는 수식에 17을 동적으로 만든 것이라고 할 수 있다. 이제는 각 문자가 1</del>17이라는 INDEX 번호를 가지게 되는 것이다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01901/02.jpg" alt="myimg" /></p>
 <h3>INDEX 번호에 해당하는 문자 넣기</h3>
@@ -101,4 +108,7 @@
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01901/05.jpg" alt="myimg" /></p>
 <p>꽤나 길게 적었지만 문자열 슬라이싱에는 여러 방법과 변수가 존재하므로, 기본 개념을 익혀 두는 것이 좋겠다.</p>
 <p>끝.</p>
-</div></article></main></body></html>
+</div><div class="ad-slot ad-slot--footer">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="2162488542" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div></article></main></body></html>

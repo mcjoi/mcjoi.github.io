@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'strict-dynamic' 'sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8='; object-src 'none'; base-uri 'none'">
 <title>windows - Mouse Click Animation | shaaaaallow dive</title>
 <link rel="canonical" href="https://mcjoi.github.io/post/03998_en/">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
-<script defer src="/js/blog.js"></script>
+<meta name="google-adsense-account" content="ca-pub-7362089186642274">
+<script defer src="/js/blog.js?v=sIPjrWWO7wX4" integrity="sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8=" data-adsense-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7362089186642274"></script>
 
 </head><body><div class="appbar">
       <div class="appbar-inner">
@@ -77,7 +78,10 @@
     
 <main class="page"><article class="post">
 <header class="post-header"><h1>windows - Mouse Click Animation</h1><div class="post-meta"><div class="post-meta-date"><span>2025-12-22</span></div></div></header>
-<div class="post-content"><h2>inspiration</h2>
+<div class="ad-slot ad-slot--body">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="6643349525" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div><div class="post-content"><h2>inspiration</h2>
 <p>Adding mouse click or touch motion in a Flutter app is no big deal. But what about apps running on Windows 10. If you can use Lottie animations, you could turn boring click motions into something that feels like a macOS app.</p>
 <p>Windows has a long history, but since Vista, I haven't really come across programs or open-source projects that deal with click animations. Sure, it's mostly a trivial feature, but the built-in Windows functionality is just terrible.</p>
 <p>Still, I decided to give it a try.</p>
@@ -91,7 +95,10 @@ Flutter plays the animation, and the coordinates sent to Windows trigger the act
 <p>On Flutter Android, whenever you try to do anything, you often need to touch native code?and it can easily break. Windows is no different: you have to deal with C++.</p>
 <p>There are two ways to do this: write everything in Dart, or build a C++ DLL in Visual Studio and call it from Flutter.</p>
 <p>Since I had no idea if it would even work, I did it for fun. Otherwise, I would have given up immediately.</p>
-<h2>Scenario Details</h2>
+<div class="ad-slot ad-slot--body">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="6643349525" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div><h2>Scenario Details</h2>
 <p class="text-box">→ Flutter runs the DLL file.<br />
 → Windows, via the DLL, writes click coordinates to a text file whenever a click occurs.<br />
 → Flutter reads the coordinates from the text file and uses them to determine where to play the animation.<br />
@@ -372,4 +379,7 @@ class _ClickEffect {
 Should right-clicks have a separate animation?</p>
 <p>not today.</p>
 <p>The End.</p>
-</div></article></main></body></html>
+</div><div class="ad-slot ad-slot--footer">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="2162488542" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div></article></main></body></html>

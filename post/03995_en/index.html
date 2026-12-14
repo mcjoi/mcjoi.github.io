@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'strict-dynamic' 'sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8='; object-src 'none'; base-uri 'none'">
 <title>android - Rust instead of c++ | shaaaaallow dive</title>
 <link rel="canonical" href="https://mcjoi.github.io/post/03995_en/">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/css/main.css?v=a211aa72cd">
-<script defer src="/js/blog.js"></script>
+<meta name="google-adsense-account" content="ca-pub-7362089186642274">
+<script defer src="/js/blog.js?v=sIPjrWWO7wX4" integrity="sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8=" data-adsense-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7362089186642274"></script>
 
 </head><body><div class="appbar">
       <div class="appbar-inner">
@@ -77,7 +78,10 @@
     
 <main class="page"><article class="post">
 <header class="post-header"><h1>android - Rust instead of c++</h1><div class="post-meta"><div class="post-meta-date"><span>2025-10-20</span></div></div></header>
-<div class="post-content"><h2>Rust instead of c++</h2>
+<div class="ad-slot ad-slot--body">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="6643349525" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div><div class="post-content"><h2>Rust instead of c++</h2>
 <p>I made a simple example to use a Rust DLL from Flutter instead of C++.
 It reads the mouse position on Windows.</p>
 <h2>Create a Rust project</h2>
@@ -129,7 +133,10 @@ pub extern &quot;C&quot; fn get_cursor_pos(out: *mut Point) -&gt; u8 {
 }
 </code></pre>
 <p>Build the DLL and copy the file somewhere safe.</p>
-<h2>Flutter setup</h2>
+<div class="ad-slot ad-slot--body">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="6643349525" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div><h2>Flutter setup</h2>
 <p>Load the DLL.</p>
 <p><code>mousepos_ffi.dart</code></p>
 <pre><code class="language-dart">import 'dart:ffi';
@@ -251,4 +258,7 @@ If the DLL is missing, the exe fails to load.</p>
 Not sure how far I'll push it, though. (Rust and C++ are both hard.)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/flutter/03995/01.webp" alt="img" /></p>
 <p>end.</p>
-</div></article></main></body></html>
+</div><div class="ad-slot ad-slot--footer">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="2162488542" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div></article></main></body></html>
