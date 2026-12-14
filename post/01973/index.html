@@ -83,19 +83,17 @@
 폰트 바꾸기 기능은 있지만, 서식을 일괄로 바꾸는 기능은 아직 없는 것 같다.</p>
 <p>VBA로 한번 해보자.</p>
 <p>그냥 샘플로, 2개의 슬라이드를 준비했다.</p>
-<ul>
+<ul class="text-box">
 <li>1번은 그냥 텍스트 박스.</li>
-<li>2번은 표안에 있는 텍스트.
-{.text-box}</li>
+<li>2번은 표안에 있는 텍스트.</li>
 </ul>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01973/03.jpg" alt="myimg" /></p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01973/01.jpg" alt="myimg" /></p>
 <p>구조는 아래와 같다.</p>
-<ul>
+<ul class="text-box">
 <li>전체슬라이드를 대상으로 슬라이드별 쉐이프를 순서대로 검사한다.</li>
 <li>(IF)텍스트박스면 안에 있는 텍스트에 볼드와 이탤릭 효과를 준다.</li>
-<li>(ELSEIF) 표이면, 표 셀을 하나하나씩 검사하여 텍스트에 볼드와 이탤릭 효과를 준다. 그렇지 않으면, IF 구문을 빠져나간다.
-{.text-box}</li>
+<li>(ELSEIF) 표이면, 표 셀을 하나하나씩 검사하여 텍스트에 볼드와 이탤릭 효과를 준다. 그렇지 않으면, IF 구문을 빠져나간다.</li>
 </ul>
 <p>IF 구문을 쓰지 않으면 복잡하지 않았을텐데, 그림이나 표에서 에러가 난다.</p>
 <pre><code class="language-vb">Sub outL_off()

@@ -86,22 +86,20 @@
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01848/01.webp" alt="myimg" /></p>
 <h2>동적 조건</h2>
 <p>구현하고자 하는 바는 아래와 같다.</p>
-<p>[model] 컬럼에 &quot;Mazda&quot; 키워드가 포함되는 경우,
-[model] 열부터 [am] 열까지 숫자 값에 대한 합계와 개수를 추출한다.
-{.text-box}</p>
+<p class="text-box">[model] 컬럼에 &quot;Mazda&quot; 키워드가 포함되는 경우,<br />
+[model] 열부터 [am] 열까지 숫자 값에 대한 합계와 개수를 추출한다.</p>
 <p>선택할 열에 대해서는 값을 입력하면 동적으로 적용될 수 있도록 상단에 컬럼명을 입력할 수 있는 공간을 두었다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01848/02.webp" alt="myimg" /></p>
 <h2>indirect 함수 사용</h2>
 <p>테이블에서 테이블 컬럼을 호출하는 방식은 <code>Table1[컬럼1]</code> 이고,
 복수의 컬럼을 호출하는 것은 <code>Table1[[컬럼1]:[컬럼x]]</code> 가 된다.</p>
 <p>따라서, 컬럼명을 변수로 호출하기 위해 아래와 같이 수식을 넣어주면 된다. if 조건은 Mazda 가 포함된 행을 찾는 조건, 합계 영역은 indirect로 지정된 영역이 된다.</p>
-<p>=SUM(
-IF(
-(ISNUMBER(FIND(&quot;Mazda&quot;,Table1[model]))),
-INDIRECT(&quot;Table1[[&quot; &amp; <strong>O1</strong> &amp; &quot;]:[&quot; &amp; <strong>O2</strong> &amp; &quot;]]&quot;)
-      )<br />
-)
-{.text-box}</p>
+<p class="text-box">=SUM(<br />
+IF(<br />
+(ISNUMBER(FIND(&quot;Mazda&quot;,Table1[model]))),<br />
+INDIRECT(&quot;Table1[[&quot; &amp; <strong>O1</strong> &amp; &quot;]:[&quot; &amp; <strong>O2</strong> &amp; &quot;]]&quot;)<br />
+)<br />
+)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01848/03.webp" alt="myimg" /></p>
 <p>이름 정의도 좋은 방법이지만, 테이블 헤더를 사용하면, 구지 그럴 필요가 없고, 특히 헤더에 월(1월, 2월 등)이 들어있는 피벗 테이블에서 연속된 월 범위를 지정하기 편하다.</p>
 <p>필터나 쿼리 등의 신규 함수를 쓰면, 더 나아질런지 모르지만, 아직 365를 쓰지 않아서 모르겠다.</p>

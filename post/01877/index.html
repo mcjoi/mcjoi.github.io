@@ -84,8 +84,7 @@
 <h2>레지스트리 수정</h2>
 <p>cmd 창을 열어 regedit를 쳐서, 레지스트리 편집기를 열어준다.
 오피스2019 버전의 경우, 상단 주소창에, 아래 주소를 입력하면, 엑셀 레지스트리의 option폴더로 이동할 수 있다.</p>
-<p>컴퓨터\HKEY_CURRENT_USER\SOFTWARE\Microsoft\Office\16.0\Excel\Options
-{.text-box}</p>
+<p class="text-box">컴퓨터\HKEY_CURRENT_USER\SOFTWARE\Microsoft\Office\16.0\Excel\Options</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01877/02.png" alt="myimg" /></p>
 <p>위 이미지에 보이는 것처럼, UndoHistory라는 값을 생성해 줄 것인데,
 빈 공간 마우스 우버튼 &gt; 새로만들기 &gt; DWORD(32비트) 를 만들어 주고, 이름을 UndoHistory로 바꾸고, 단위는 10진수로, 값은 원하는 Undo 횟수를 넣어주면 된다. 나의 경우, 회사 노트북 성능을 고려하여, 300정도로 타협을 봤다.</p>

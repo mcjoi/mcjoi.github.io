@@ -90,8 +90,7 @@
 <p>수식입력칸에서 수식을 넣는데....</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00985/03.jpg" alt="img" /></p>
 <p>유의해야할 점은 머릿글 행을 제외하고 찾고 싶은 조건의 맨 위의 셀에서 열 고정 참조를 해야한다는 점이다.</p>
-<p>=and($D5=&quot;남자&quot;,$F5&gt;=70)
-{.text-box}</p>
+<p class="text-box">=and($D5=&quot;남자&quot;,$F5&gt;=70)</p>
 <p>이거 아무도 안가르쳐 주면 절대 모를꺼이다.나도 엄청 헤맸었다.
 그리고 서식 버튼을 클릭해서 서식을 정해준다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00985/04.jpg" alt="img" /></p>
@@ -145,8 +144,7 @@
 수식으로 입력하면 아래와 같이 되겠다.</p>
 <p>여기서 제일 중요한건
 SUMIF 조건에 부등호는 텍스트로 인정되므로 따옴표를 붙여주는 걸 잊지말고, (&quot;&lt;=&quot;) &amp;로 연결하는 거 잊지말자!</p>
-<p>=SUMIF(B4:B17,&quot;&lt;=&quot;&amp;F3,C4:C17)
-{.text-box}</p>
+<p class="text-box">=SUMIF(B4:B17,&quot;&lt;=&quot;&amp;F3,C4:C17)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00985/16.jpg" alt="img" /></p>
 <p>스피닝 버튼을 올려보면서 합계금액이 맞게 들어가나 확인해본다.
 맞게 들어간다면 다음 페이지로~~</p>
@@ -224,9 +222,8 @@ SUMIF 조건에 부등호는 텍스트로 인정되므로 따옴표를 붙여주
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00985/34.png" alt="img" /></p>
 <h3>STEP #1</h3>
 <p>영역이든 테이블이든 첫번째 행은 HEADER이고, 기본적으로 2번행부터 값이 들어올 것이다. 따라서, 데이터 행의 ROW()값은 {2,3,4,.... } 순서가 될 것이니, 헤깔리지 않게, {1,2,3,..} 순서로 바꿔주고 싶다.</p>
-<p>① 일단, ROW()-2 수식으로 일단 값을 {0,1,2,3,...} 으로 만들어 준다.
-② 이 값을 반복하고 싶은 행의 개수(여기서는 5개 행마다, 변경이 되므로, 5가 된다.)로 나누어 준다음, 나머지를 구해서 1을 더해 주면 5개의 행마다 1~5를 반복하게 된다. {1,2,3,4,5,1,2,3,4,5,1,2,...}
-{.text-box}</p>
+<p class="text-box">① 일단, ROW()-2 수식으로 일단 값을 {0,1,2,3,...} 으로 만들어 준다.<br />
+② 이 값을 반복하고 싶은 행의 개수(여기서는 5개 행마다, 변경이 되므로, 5가 된다.)로 나누어 준다음, 나머지를 구해서 1을 더해 주면 5개의 행마다 1~5를 반복하게 된다. {1,2,3,4,5,1,2,3,4,5,1,2,...}</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00985/35.png" alt="img" /></p>
 <h3>STEP #2</h3>
 <p>STEP #1에서 계산한 결과인 C열을 기준으로, D열의 행값의 직전 값까지의 C열에 기재된 행의 값의 개수를 세어 준다. 텍스트로 쓰다보니 뭔말인지 헤깔리는데, 예를 들어, D2의 경우, C2값이 1이므로, C2직전행까지 1값이 몇개인지를 찾아주면 된다. 여기서는 0이다.

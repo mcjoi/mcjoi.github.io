@@ -79,11 +79,10 @@
 <header class="post-header"><h1>ppt - 리본메뉴 XML로 만들기 - 오피스2019</h1><div class="post-meta"><div class="post-meta-date"><span>2025-03-13</span></div></div></header>
 <div class="post-content"><h2>리본메뉴 XML로 만들기 - 오피스2019</h2>
 <p>리본메뉴는 VBA로도 충분히 만들 수 있는데, 내가 발견한 문제는 다음과 같다. 당연히 실력이 있는 누군가에게는 해결책이 있을 것이다. 단지 코드를 복잡하게 늘리고 싶지 않다.</p>
-<ul>
+<ul class="text-box">
 <li>탭의 이름이 무조건 추가기능(add-in)이다.</li>
 <li>그룹이 'Menu Commands' 하나로 고정이다.</li>
-<li>아이콘을 FaceId 중에 골라서 선택해야한다.
-{.text-box}</li>
+<li>아이콘을 FaceId 중에 골라서 선택해야한다.</li>
 </ul>
 <p>바꿔 말하면, 위의 문제가 아니라면, 그냥 써도 무방하다는 뜻이다. 사실 사용상 전혀 문제가 되지 않을 문제들이다.
 내가 사용한 방법은 auto_open() 과 auto_close() 프로시저를 사용해 아래와 같이 입력한 것이다.</p>

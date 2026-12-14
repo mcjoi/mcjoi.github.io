@@ -84,8 +84,7 @@
 <p>아래 수식을 복사한다면, 당신은 시트이름을 반환받을 수 있다.
 CELL 함수로 워크북 저장경로, 파일이름, 시트이름을 불러오고, FIND 함수로 시트이름의 시작을 찾아서,MID 함수로 발라내는 방식이다.
 아래 함수보다 복잡하지 않은 범용 사용법을 안다면 꼭 댓글을 부탁한다.</p>
-<p>=MID(CELL(&quot;filename&quot;,A1),FIND(&quot;]&quot;,CELL(&quot;filename&quot;,A1),1)+1,LEN(CELL(&quot;filename&quot;,A1)))
-{.text-box}</p>
+<p class="text-box">=MID(CELL(&quot;filename&quot;,A1),FIND(&quot;]&quot;,CELL(&quot;filename&quot;,A1),1)+1,LEN(CELL(&quot;filename&quot;,A1)))</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01929/01.webp" alt="myimg" /></p>
 <p>여기서 사용된 B1셀 참조값은 시트 내 아무 값이어도 무방하다. 바뀌는 것이 보기 싫다면, $A$1으로 고정을 해두는 것도 나쁘지 않다. MID 함수의 마지막에 LEN함수로 길이를 정한 이유는 적어도 시트이름이 시트이름을 포함한 경로 전체보다는 작을 것이기 때문이다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01929/02.webp" alt="myimg" /></p>

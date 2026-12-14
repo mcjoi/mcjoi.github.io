@@ -90,8 +90,7 @@
 집계 시작월은 4월, 종료월은 5월로 설정을 한다면, 위에 만들어놓은 열번호 이름정의를 활용하여, 아래와 같이 열번호를 열문자로 변환하는 vlookup함수를 사용한다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01881/05.png" alt="myimg" /></p>
 <p>이제 다 왔다. 아래 그림에서 원하는 영역은 $E$2:$F$5 이므로, E열과 F열을 동적으로 만들기 위해 함수를 끼워 넣어서, 수식을 텍스트로 작성해주고, INDIRECT 함수로 감싸준다.</p>
-<p>=INDIRECT(&quot;$&quot;&amp;VLOOKUP($B$24,열번호,2,FALSE)&amp;&quot;$2:$&quot;&amp;VLOOKUP($B$25,열번호,2,FALSE)&amp;&quot;$5&quot;)
-{.text-box}</p>
+<p class="text-box">=INDIRECT(&quot;$&quot;&amp;VLOOKUP($B$24,열번호,2,FALSE)&amp;&quot;$2:$&quot;&amp;VLOOKUP($B$25,열번호,2,FALSE)&amp;&quot;$5&quot;)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01881/06.png" alt="myimg" /></p>
 <p>새로 참조할 수량2 이름정의를 생성해 주고, 해당 수식을 넣어준다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01881/07.png" alt="myimg" /></p>

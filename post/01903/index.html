@@ -90,8 +90,7 @@
 <h2>기간 내 날짜 색칠</h2>
 <p>각 셀에 시작일과 종료일 사이에 있는지 여부를 1, 0로 기재해주고, 이에 따라 조건부 서식을 입혀주면 된다.
 내가 사용한 과정은 아래와 같다. 날짜 행과 시작일, 종료일 열에 이름정의를 해주고, 아래 수식을 입력해 주면 끝이다.</p>
-<p>=IF(AND(일자&gt;=시작일, 일자&lt;=종료일),1,0)
-{.text-box}</p>
+<p class="text-box">=IF(AND(일자&gt;=시작일, 일자&lt;=종료일),1,0)</p>
 <p>팁은 영역 참조시 날짜 행과 시작일/종료일 열에 대한 절대참조를 붙이다가 실수할 수 있으니, 이름정의를 사용하라는 것이다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01903/02.jpg" alt="myimg" /></p>
 <p>조건부 서식으로 셀 값이 1과 0일때, 색을 지정해 준다. 이때, 1, 0이 보이지 않도록 텍스트 색상도 바꿔준다.</p>
@@ -99,21 +98,17 @@
 <h2>주말 처리</h2>
 <p>날짜가 토요일 또는 일요일이라면, 조건부 서식으로 회색칠을 해준다.
 아래와 같은 수식으로 처리가 가능하다.</p>
-<p>=OR(WEEKDAY(F$10)=1,WEEKDAY(F$10)=7)
-{.text-box}</p>
+<p class="text-box">=OR(WEEKDAY(F$10)=1,WEEKDAY(F$10)=7)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01903/04.png" alt="myimg" /></p>
 <h2>오늘 날짜 하일라이트</h2>
 <p>뭐... 거의 WBS에서는 무쓸모하겠지만, 오늘날짜에 해당하면 빨간색 처리를 추가로 해주었다.</p>
-<p>=F$10=TODAY()
-{.text-box}</p>
+<p class="text-box">=F$10=TODAY()</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01903/05.png" alt="myimg" /></p>
 <h2>공휴일 처리</h2>
 <p>이제 공휴일 처리이다. 깔끔하게 셀안에서 처리할 수도 있겠지만? 매번 바뀔 수 있으니, 별도 행을 추가 해 주었다. 나중에 이는 숨김처리 하는 것이 좋겠다. 공휴일 리스트의 테이블에서 공휴일을 0과 1처리해주었다.</p>
-<p>{=SUM(IF(F16 = 공휴일, 1))}
-{.text-box}</p>
+<p class="text-box">{=SUM(IF(F16 = 공휴일, 1))}</p>
 <p>마지막으로 period 열에서, 아래 수식으로 공휴일을 차감해주면 길고 긴 작업이 끝이다.</p>
-<p>=NETWORKDAYS(C18,D18,공휴일)
-{.text-box}</p>
+<p class="text-box">=NETWORKDAYS(C18,D18,공휴일)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01903/06.jpg" alt="myimg" /></p>
 <p>역시 글로보면 확 와닿지는 않게 되는 것 같다.</p>
 <p>끝.</p>

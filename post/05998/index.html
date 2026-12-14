@@ -89,18 +89,14 @@
 <p>블로그의 시대는 유튜브의 득세, AI의 도둑질에 힘을 입어 끝난거나 마찬가지다.
 그럼에도, 다시 블로그들을 찾아보는 이유는 가장 시간적인 부담이 없다는 이유 때문일 것이다. 놀고 있는 태블릿으로도 충분히 끄적일 수 있다는 활용 측면도 있다.</p>
 <p>여튼 아래와 같이 호스팅할만한 서비스들의 후보군을 찾아보았다.</p>
-<p><strong>블로거(blogger)</strong>
-구글의 블로그 서비스, html과 css가 하나의 xml로 구성되어 유지보수를 하는데 난이도가 너무 높다. 놀랍게도 구글의 서비스임에도 구글에서 SEO가 잘 되지 않는다.
-{.text-box}</p>
-<p><strong>워드프레스(wordpress)</strong>
-직접 뭔가를 해보지는 않았는데, 유료이고, 난이도가 있다고 한다. 내가 싫어하는 두가지 단점을 모두 가지고 있다.
-{.text-box}</p>
-<p><strong>Github pages</strong>
-Github에서 제공하는 서비스. Markdown 언어로 작성을 하며, gitbook으로 사용을 해도 되지만, Jekll/Hugo 등의 정적사이트 템플릿을 사용할 수도 있다.
-{.text-box}</p>
-<p><strong>firebase hosting</strong>
-엄밀히 말하면 블로깅 서비스는 아니지만, 블로그를 따로 만들어서, hosting만 진행할 수 있다.
-{.text-box}</p>
+<p class="text-box"><strong>블로거(blogger)</strong><br />
+구글의 블로그 서비스, html과 css가 하나의 xml로 구성되어 유지보수를 하는데 난이도가 너무 높다. 놀랍게도 구글의 서비스임에도 구글에서 SEO가 잘 되지 않는다.</p>
+<p class="text-box"><strong>워드프레스(wordpress)</strong><br />
+직접 뭔가를 해보지는 않았는데, 유료이고, 난이도가 있다고 한다. 내가 싫어하는 두가지 단점을 모두 가지고 있다.</p>
+<p class="text-box"><strong>Github pages</strong><br />
+Github에서 제공하는 서비스. Markdown 언어로 작성을 하며, gitbook으로 사용을 해도 되지만, Jekll/Hugo 등의 정적사이트 템플릿을 사용할 수도 있다.</p>
+<p class="text-box"><strong>firebase hosting</strong><br />
+엄밀히 말하면 블로깅 서비스는 아니지만, 블로그를 따로 만들어서, hosting만 진행할 수 있다.</p>
 <p>이것 저것 여러 서비스를 사용해보니, 티스토리나 네이버 블로그가 얼마나 고마운 서비스였는지 알 수 있다.
 특히 티스토리는 이사를 가는 사람들을 위해 백업기능까지 제공한다. 포스트들을 다 압축파일로 제공해주며, 이미지 파일은 무려 원본으로 받을 수 있다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/life/05998/05998_img_01.webp" alt="img" /></p>
@@ -119,8 +115,7 @@ Github에서 제공하는 서비스. Markdown 언어로 작성을 하며, gitboo
 <p><code>flutter web</code>으로 블로그를 만드니, 템플릿은 전혀 필요없다.
 자유도가 매우 높아지고, 기본 디자인이나 애니메이션도 HTML에 비해 월등하게 수려하다. 또한 로그인 기능을 넣어서 직접 POST를 작성할 수 있게 만들 수도 있다.</p>
 <p>하지만 이런 장점들을 무력화 시키는 단점이 있다. <code>flutter web</code>은 <code>SPA</code>이다.</p>
-<p>SPA(Single Page Application)란 웹사이트의 초기 로딩 시 단 하나의 HTML 페이지를 불러온 뒤, 이후의 화면 전환이나 데이터 변경은 페이지 전체를 새로고침하지 않고, JavaScript로 필요한 부분만 동적으로 갱신하는 웹 애플리케이션 구조이다.
-{.text-box}</p>
+<p class="text-box">SPA(Single Page Application)란 웹사이트의 초기 로딩 시 단 하나의 HTML 페이지를 불러온 뒤, 이후의 화면 전환이나 데이터 변경은 페이지 전체를 새로고침하지 않고, JavaScript로 필요한 부분만 동적으로 갱신하는 웹 애플리케이션 구조이다.</p>
 <p>그래서 post의 url이 <code>~~.com/#/post/xxx</code> 형태가 된다. 페이지 하나에서 영역이 분리되는 형태가 된다고 생각하면 간단하다.
 이로 인해, <code>github pages</code> 에서 주소 체계를 원래 형태로 만들기가 불가능에 가깝다. 즉, SEO하고는 작별이다.</p>
 <p>우연히 <code>firebase hosting</code> 에서는 SPA의 라우팅을 지원하고 주소체계를 익숙한 형태로 컨트롤 할 수 있다는 것을 알게 되었지만, 희망은 좌절의 다른 이름인가.. 두 가지 이유로 여전히 adsense에 가까이 갈 수는 없다.</p>

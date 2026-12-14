@@ -86,31 +86,26 @@
 <p><a href="https://www.xlwings.org/">xlwings.org</a></p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01874/02.png" alt="myimg" /></p>
 <h2>설치</h2>
-<p>#1. 엑셀을 설치(?)
-#2. 파이썬을 설치
-#3. VSCODE 설치
-VSCODE 설정(파이썬sdk설정, vba snippet extension 등)은.. 알아서 하시리라 믿고...
-#4. 파이썬 패키지 설치(PYWIN32, XLWINGS, WATCHGOD)
-pywin32패키지는 설치 후, 파이썬 SDK 경로의 Scripts 폴더에 생기는 pywin32_postinstall.py 를  관리자 모드에서 실행해 줘야 한다. dll 파일을 windows/sysyem32에 복사하는 것 이외에, 레지스트리도 등록이 되고, 뭔 이상한 프로그램을 설치하는데.. 뭔지 정확하게 모르겠다.
-#5. (VBA가 포함된)엑셀 파일 작성/저장
-#6. 파일이 저장된 폴더를 VSCODE에서 열고, XLWINGS 실행
-{.text-box}</p>
+<p class="text-box">#1. 엑셀을 설치(?)<br />
+#2. 파이썬을 설치<br />
+#3. VSCODE 설치<br />
+VSCODE 설정(파이썬sdk설정, vba snippet extension 등)은.. 알아서 하시리라 믿고...<br />
+#4. 파이썬 패키지 설치(PYWIN32, XLWINGS, WATCHGOD)<br />
+pywin32패키지는 설치 후, 파이썬 SDK 경로의 Scripts 폴더에 생기는 pywin32_postinstall.py 를  관리자 모드에서 실행해 줘야 한다. dll 파일을 windows/sysyem32에 복사하는 것 이외에, 레지스트리도 등록이 되고, 뭔 이상한 프로그램을 설치하는데.. 뭔지 정확하게 모르겠다.<br />
+#5. (VBA가 포함된)엑셀 파일 작성/저장<br />
+#6. 파일이 저장된 폴더를 VSCODE에서 열고, XLWINGS 실행</p>
 <h2>실행</h2>
 <p>파이썬 터미널에서, 아래 명령어를 사용한다. 동기화의 방향(import/export)이, 내 예상과 반대라서 당황했다..
 엑셀매크로 파일 불러오기/코드 동기화(파일은 해당하지 않음)</p>
-<p>xlwings vba edit -f 파일명.xlsm
-{.text-box}</p>
+<p class="text-box">xlwings vba edit -f 파일명.xlsm</p>
 <p>동기화 : VSCODE → 엑셀(파일을 포함한 동기화)</p>
-<p>xlwings vba import -f 파일명.xlsm
-{.text-box}</p>
+<p class="text-box">xlwings vba import -f 파일명.xlsm</p>
 <p>눈치껏 봐서 알겠지만, VSCODE에서 파일을 생성할 경우에는, Attribute VB_Name = &quot;모듈 이름&quot; 을 선언해 줘야한다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01874/03.png" alt="myimg" /></p>
 <p>동기화 : 엑셀 → VSCODE(파일을 포함한 동기화)</p>
-<p>xlwings vba export -f 파일명.xlsm
-{.text-box}</p>
+<p class="text-box">xlwings vba export -f 파일명.xlsm</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01874/04.png" alt="myimg" /></p>
-<p>#7. VSCODE에서 코드 작성, 저장시, VBE UPDATE
-{.text-box}</p>
+<p class="text-box">#7. VSCODE에서 코드 작성, 저장시, VBE UPDATE</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01874/05.png" alt="myimg" /></p>
 <p>얼마전 파이썬하고, FLUTTER를 전부 외장 SSD로 SDK이전작업을 했는데, 망할놈의 PYWIN32가 포터블 파이썬에서는 잘 작동을 안하더라(NO MODULE... 어쩌고 에러).
 덕분에 새로 파이썬을 설치하는 수고로움이 있었지만, 그래도.. 뭐 되니까..</p>

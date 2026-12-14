@@ -79,11 +79,10 @@
 <header class="post-header"><h1>xls - 데이터 테이블 소계 넣기(SUBTOTAL, AGGREGATE)</h1><div class="post-meta"><div class="post-meta-date"><span>2022-05-24</span></div></div></header>
 <div class="post-content"><h2>데이터 테이블 소계 넣기(SUBTOTAL, AGGREGATE)</h2>
 <p>아래와 같이 간단한 테이블이 있다. 총 합계에 당신이 사용할 수식은?</p>
-<p>① ---------------- =D28+D25+D23
-② ---------------- =SUM(D20:D28) / 2
-③ ---------------- =SUBTOTAL(9,D20:D28)
-④ ---------------- =AGGREGATE(9,0,D20:D28)
-{.text-box}</p>
+<p class="text-box">① ---------------- =D28+D25+D23<br />
+② ---------------- =SUM(D20:D28) / 2<br />
+③ ---------------- =SUBTOTAL(9,D20:D28)<br />
+④ ---------------- =AGGREGATE(9,0,D20:D28)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01925/01.png" alt="myimg" /></p>
 <p>①은 위의 표에서 대리점이 늘어날 경우, 즉 행이 증가할때, 추가된 소계 셀을 추가로 기재해줘야 한다는 단점이 있다.
 ②는 실무에서 자주 보이는 영리한 수식이지만, 아래 그림과 같이 값들과 소계 1:1 대응을 벗어나는 값이 들어오는 경우에 문제가 될 수 있다.</p>

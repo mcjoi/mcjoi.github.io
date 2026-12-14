@@ -84,10 +84,9 @@
 /edit 이전 url이 해당 문서의 경로(url) 되시겠다.
 <a href="https://docs.google.com/spreadsheets/d/1gwY9LsvkfDbxH5AEsHO5bL2A5cm1GKijeIEzvpPTQHs/edit?gid=0#gid=0">https://docs.google.com/spreadsheets/d/1gwY9LsvkfDbxH5AEsHO5bL2A5cm1GKijeIEzvpPTQHs/edit?gid=0#gid=0</a></p>
 <p>다른 워크북에서의 영역 참조시 importrange 함수를 사용할 수 있다. 구글 시트의 또 다른 강점인 실시간 example을 보면 아주 친절하게 나와있다.</p>
-<p>IMPORTRANGE(spreadsheet_url, range_string)
-→ spreadsheet_url : 위에서 알아낸 주소, 문자(string) 값으로 처리 - &quot; &quot; 안에 기재
-→ range_string : 참조할 영역의 주소값, 문자(string)값으로 처리 - &quot; &quot; 안에 기재
-{.text-box}</p>
+<p class="text-box">IMPORTRANGE(spreadsheet_url, range_string)<br />
+→ spreadsheet_url : 위에서 알아낸 주소, 문자(string) 값으로 처리 - &quot; &quot; 안에 기재<br />
+→ range_string : 참조할 영역의 주소값, 문자(string)값으로 처리 - &quot; &quot; 안에 기재</p>
 <p>나의 경우, 인원현황4 시트의 임의에 셀에 시트의 주소값을 넣어놓았다. 해당 내용을 호출하게 되면, 참조에러(#REF!)가 뜨는데, 마우스를 오버하면, 권한을 승인할 것인지, 팝업창이 뜨는데, Allow access를 클릭하여 승인해준다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01868/01.png" alt="myimg" /></p>
 <p>권한 승인이 확인되면, 아래와 같이 값이 불러와 진다. 일단 테스트로 Sheet1 의 a1셀만 참조해보았다.</p>

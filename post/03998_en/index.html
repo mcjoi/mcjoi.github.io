@@ -82,23 +82,20 @@
 <p>Windows has a long history, but since Vista, I haven't really come across programs or open-source projects that deal with click animations. Sure, it's mostly a trivial feature, but the built-in Windows functionality is just terrible.</p>
 <p>Still, I decided to give it a try.</p>
 <h2>Two Scenarios</h2>
-<p>#1 Send the click coordinates from Windows to Flutter
-You run the Flutter app as an invisible layer, and when click coordinates are received, it plays an animation.
-{.text-box}</p>
-<p>#2 Send the clicked coordinates from Flutter to Windows
-Flutter plays the animation, and the coordinates sent to Windows trigger the actual click.
-{.text-box}</p>
+<p class="text-box">#1 Send the click coordinates from Windows to Flutter<br />
+You run the Flutter app as an invisible layer, and when click coordinates are received, it plays an animation.</p>
+<p class="text-box">#2 Send the clicked coordinates from Flutter to Windows<br />
+Flutter plays the animation, and the coordinates sent to Windows trigger the actual click.</p>
 <p>These are simple scenarios, but ChatGPT recommended #2. Following that advice led to a few days of trial and error. Eventually, I realized that #1 is the reliable approach.</p>
 <h2>Win32 and FFI</h2>
 <p>On Flutter Android, whenever you try to do anything, you often need to touch native code?and it can easily break. Windows is no different: you have to deal with C++.</p>
 <p>There are two ways to do this: write everything in Dart, or build a C++ DLL in Visual Studio and call it from Flutter.</p>
 <p>Since I had no idea if it would even work, I did it for fun. Otherwise, I would have given up immediately.</p>
 <h2>Scenario Details</h2>
-<p>→ Flutter runs the DLL file.
-→ Windows, via the DLL, writes click coordinates to a text file whenever a click occurs.
-→ Flutter reads the coordinates from the text file and uses them to determine where to play the animation.
-→ The Flutter app runs fullscreen with a transparent background, in the background.
-{.text-box}</p>
+<p class="text-box">→ Flutter runs the DLL file.<br />
+→ Windows, via the DLL, writes click coordinates to a text file whenever a click occurs.<br />
+→ Flutter reads the coordinates from the text file and uses them to determine where to play the animation.<br />
+→ The Flutter app runs fullscreen with a transparent background, in the background.</p>
 <h2>Packages Used</h2>
 <p>For controlling the DLL, we just import io and ffi. For window management, we use window_manager. To play animations, we use the lottie package.</p>
 <h2>Calling the DLL</h2>

@@ -81,16 +81,13 @@
 <p>날짜 계산은 엄청 귀찮으므로, 자주 안 쓰는건 그냥 적어두자.
 다른 블로그 찾다가 발견해서 적어놨던건데, 어디서 봤는지는 까먹었다.</p>
 <p>주차를 먼저 계산해본다. 월요일부터 주차를 계산하는게 일반적이니 마지막에 2를 적는다.</p>
-<p>=WEEKNUM(DATE(연,월,일),2)
-{.text-box}</p>
+<p class="text-box">=WEEKNUM(DATE(연,월,일),2)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01937/01.png" alt="myimg" /></p>
 <p>거꾸로 주차를 기준으로 해당주차에 대한 시작 날짜(월요일)과 마지막날짜(일요일)를 알고 싶으면,</p>
-<p><strong>시작 날짜는</strong>
-=MAX(DATE(연,1,1),DATE(연,1,1)-WEEKDAY(DATE(연,1,1),2)+(주차-1)*7+1)
-{.text-box}</p>
-<p><strong>마지막 날짜는</strong>
-=MIN(DATE(연+1,1,0),DATE(연,1,1)-WEEKDAY(DATE(연,1,1),2)+주차*7)
-{.text-box}</p>
+<p class="text-box"><strong>시작 날짜는</strong><br />
+=MAX(DATE(연,1,1),DATE(연,1,1)-WEEKDAY(DATE(연,1,1),2)+(주차-1)*7+1)</p>
+<p class="text-box"><strong>마지막 날짜는</strong><br />
+=MIN(DATE(연+1,1,0),DATE(연,1,1)-WEEKDAY(DATE(연,1,1),2)+주차*7)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01937/02.png" alt="myimg" /></p>
 <p>깊게 생각하면 머리 아프다.</p>
 <p>끝.</p>

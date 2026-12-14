@@ -82,14 +82,12 @@
 <p>월별 또는 일별로 시트이름을 만들어서 관리를 하고 있다고 치자. 시트가 많아지면 나중에 그 시트를 찾기가 몹시 짜증난다.
 그래서 첫 시트에 아래와 같이 시트 이름으로 바로 갈 수 있는 하이퍼링크 목차 페이지를 만들어 놓으면 편하다.
 다른 시트로 하이퍼링크를 거는 방법은 아래와 같다. Sheet2 의 A1 셀로 이동하는 방법은 아래와 같다. 간단하지만, 모르면 절대 모른다.</p>
-<p>HYPERLINK(&quot;#시트이름!셀주소&quot;, &quot;버튼이름)
-=HYPERLINK(&quot;#Sheet2!A1&quot;, &quot;Sheet2의 A1셀로 이동하는 하이퍼링크&quot;)
-{.text-box}</p>
+<p class="text-box">HYPERLINK(&quot;#시트이름!셀주소&quot;, &quot;버튼이름)<br />
+=HYPERLINK(&quot;#Sheet2!A1&quot;, &quot;Sheet2의 A1셀로 이동하는 하이퍼링크&quot;)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00977/1.jpg" alt="img" /></p>
 <p>응용해서 시트이름이 쭈욱 나와있고, 하이퍼링크 버튼을 옆에 쭈욱 기재한다고 치자.
 시트이름을 셀주소로 넣고 &amp; 로 연결해주면 끝이다.</p>
-<p>=HYPERLINK(&quot;#&quot;&amp;B4&amp;&quot;!A1&quot;,B4&amp;&quot;으로 이동하기&quot;)
-{.text-box}</p>
+<p class="text-box">=HYPERLINK(&quot;#&quot;&amp;B4&amp;&quot;!A1&quot;,B4&amp;&quot;으로 이동하기&quot;)</p>
 <p>자동채우기로 표를 완성하면 된다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00977/2.jpg" alt="img" /></p>
 <p>이동한 시트에서 다시 목차 페이지로 돌아오는 버튼을 만들어 놓는것도 잊지 말자~</p>

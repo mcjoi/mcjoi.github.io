@@ -104,10 +104,9 @@ End Sub
 <h2>업데이트</h2>
 <p>사용을 하다보니, 의외로 여러 페이지를 동시에 이미지 파일로 만들어야 하는 경우가 있었다. 코드를 살짝 수정해본다. 대상 슬라이드를 입력하는 인풋메시지 창에 컴마(,)로 구분하여 슬라이드 번호를 입력해주면 된다.</p>
 <p><strong>위의 코드도 마찬가지이지만, 사용 전 주의사항은..</strong></p>
-<ul>
+<ul class="text-box">
 <li>ppt파일이 반드시 어딘가에 저장이 된 상태여야 한다는 것이다. 새로 만들기 해서 presentation1.pptx 상태일때는 이미지 저장 경로를 정할수가 없다. 임의로 정하는 예외처리를 할까 하다가... 큰 의미가 없어서 하지 않는다.</li>
-<li>인풋박스에서 &quot;-&quot;를 통해서 슬라이드 범위를 지정하도록 할까 했었지만, 그럴바에는 전체를 jpg파일르 export하는 기본 기능을 사용하는 것이 낫다.
-{.text-box}</li>
+<li>인풋박스에서 &quot;-&quot;를 통해서 슬라이드 범위를 지정하도록 할까 했었지만, 그럴바에는 전체를 jpg파일르 export하는 기본 기능을 사용하는 것이 낫다.</li>
 </ul>
 <pre><code class="language-vb">Sub jpgExport()
     filepath = ActivePresentation.Path

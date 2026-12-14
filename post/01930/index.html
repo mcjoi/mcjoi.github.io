@@ -86,13 +86,11 @@
 <p>간이테이블을 참조하는 VLOOKUP은 그 어딘가에서 간이테이블을 유지해야한다는 부담이 있다. 다른 방법인 IF 함수는 수식이 길다는 단점이 있다. 또 다른 방법을 찾아야 한다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01930/02.webp" alt="myimg" /></p>
 <p>요즘 배열수식에 빠져있는터라, 아래 배열상수를 사용한 방법을 어디선가 보게 되었다. 이름정의를 통해 배열로 간이 테이블을 만들어 주는 방법이다. 이름정의 참조 영역에 아래와 같이 배열로 테이블은 만든다.</p>
-<p>={&quot;A&quot;,4;&quot;B&quot;,3;&quot;C&quot;,2;&quot;D&quot;,1}
-{.text-box}</p>
+<p class="text-box">={&quot;A&quot;,4;&quot;B&quot;,3;&quot;C&quot;,2;&quot;D&quot;,1}</p>
 <p>열구분은 , 행구분은 ; 로 해준다. 4행 2열로 위의 이미지와 동일한 테이블이 만들어졌다. 정의된 이름은 학점이다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01930/03.webp" alt="myimg" /></p>
 <p>수식을 담은 이미지가 날아갔는데, 기존 VLOOKUP 함수에서 참조영역을 정의된 이름, 학점으로 변경해주연 아래와 같이 동일한 값을 얻을 수 있다.</p>
-<p>=VLOOKUP(C6, 학점, 2, FALSE)
-{.text-box}</p>
+<p class="text-box">=VLOOKUP(C6, 학점, 2, FALSE)</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01930/04.webp" alt="myimg" /></p>
 <p>이로서 IF안의 IF안의 IF안의 IF 함수의 수렁에서 잠시 빠져나올 수 있다.</p>
 <h2>이름정의에서 배열상수 사용</h2>
@@ -101,8 +99,7 @@
 <p>예를 들어, 아래와 같은 표가 있다고 치면, 기준값 열은 보이는 것처럼 오름차순으로 정렬이 되어있어야한다. 내림차순으로 정렬이 되어 있을 경우, VLOOKUP에 TRUE상수를 넣었을때, 원치 않는 값을 반환한다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01930/05.webp" alt="myimg" /></p>
 <p>이를 바탕으로 위에 기재된 참조 테이블을 이름참조의 배열 상수로 기재하면 아래와 같다. 이름은 점수2로 설정해 주었다.</p>
-<p>={0,&quot;F&quot;;70,&quot;D&quot;;80,&quot;C&quot;;90,&quot;B&quot;;100,&quot;A&quot;}
-{.text-box}</p>
+<p class="text-box">={0,&quot;F&quot;;70,&quot;D&quot;;80,&quot;C&quot;;90,&quot;B&quot;;100,&quot;A&quot;}</p>
 <p>열 구분은 , 행 구분은 ; 로 해주고, 맨 마지막엔 ; 를 넣으면 안된다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01930/06.webp" alt="myimg" /></p>
 <p>아래와 같이 TRUE 값으로 VLOOKUP을 세팅해 주면, 등급을 정상적으로 찾아내는 것을 알 수 있다. 이 말은 별도로, 참조 테이블을 시트 내 기재할 필요가 없다는 뜻이다.</p>

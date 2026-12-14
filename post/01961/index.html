@@ -81,14 +81,11 @@
 <p>application.worksheetfuction 을 사용하면, 왠만한 엑셀함수를 VBE에서 사용할수 있다.
 문제는 당연히(?) 없는 함수도 있다는 점인데, 그냥 생각해보면 VBA에서 셀에다가 그냥 수식 텍스트가 입력되게 하면 될 것 같다.... 확신은 없지만..</p>
 <p>우선, worksheetfuction을 써보자.</p>
-<p>Cells(1, 2).Value = Application.WorksheetFunction.Sum(1, 2)
-{.text-box}</p>
+<p class="text-box">Cells(1, 2).Value = Application.WorksheetFunction.Sum(1, 2)</p>
 <p>요 식은 이런 텍스트를 쳤을때와 동일한 효과일 것이다.</p>
-<p>=sum(1,2)
-{.text-box}</p>
+<p class="text-box">=sum(1,2)</p>
 <p>이런 형태의 수식을 적어보는건 어떨까..?</p>
-<p>=HYPERLINK(&quot;#'&quot;&amp;&quot;Sheet2&quot;&amp;&quot;'!A1&quot;,&quot;GO&quot;)
-{.text-box}</p>
+<p class="text-box">=HYPERLINK(&quot;#'&quot;&amp;&quot;Sheet2&quot;&amp;&quot;'!A1&quot;,&quot;GO&quot;)</p>
 <p>특수문자는 쌍따옴표 안에 넣어 텍스트로 처리하거나, (=, &amp;, ! 등) chr 함수로 사용할 수 있다. char함수는 엑셀함수에서 아스키코드를 반환하게 되는데, 마찬가지로 vba에서는 chr로 기재를 해줘야 한다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01961/01.jpg" alt="myimg" /></p>
 <p>수식이 길어지면 헤깔리기 때문에, 나의 경우에는 chr함수를 사용하는 쪽으로 작성했다.
@@ -96,13 +93,11 @@
 <p><code>&quot;=HYPERLINK(&quot;&quot;&quot;</code> 이렇게 써도 되고,
 <code>Chr(61) &amp; &quot;HYPERLINK(&quot;&quot;&quot;</code> 이렇게 써도 된다는 뜻이다.</p>
 <p>이런식으로 변환하게 되면 아래와 같다. 하이퍼링크 함수이기 때문에 이런식으로, 미리 txt 변수를 만들어 주었다.</p>
-<p>Dim txt As String
-txt = Cells(2, 4).Value
-{.text-box}</p>
+<p class="text-box">Dim txt As String<br />
+txt = Cells(2, 4).Value</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01961/02.jpg" alt="myimg" /></p>
 <p>한줄로 쓰면 이런식이 되겠다.</p>
-<p>Chr(61) &amp; &quot;HYPERLINK(&quot;&quot;&quot; &amp; Chr(35) &amp; &quot;'&quot;&quot;&quot; &amp; Chr(38) &amp; &quot;&quot;&quot;&quot; &amp; txt &amp; &quot;&quot;&quot;&quot; &amp; Chr(38) &amp; &quot;&quot;&quot;'!A1&quot;&quot;,&quot;&quot;GO&quot;&quot;)&quot;
-{.text-box}</p>
+<p class="text-box">Chr(61) &amp; &quot;HYPERLINK(&quot;&quot;&quot; &amp; Chr(35) &amp; &quot;'&quot;&quot;&quot; &amp; Chr(38) &amp; &quot;&quot;&quot;&quot; &amp; txt &amp; &quot;&quot;&quot;&quot; &amp; Chr(38) &amp; &quot;&quot;&quot;'!A1&quot;&quot;,&quot;&quot;GO&quot;&quot;)&quot;</p>
 <p>원래 쌍따옴표때문에, 복잡한 수식인데, 더 복잡해 졌다.</p>
 <pre><code class="language-vb">Sub test()
 Dim txt As String
@@ -122,14 +117,12 @@ End Sub
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01961/04.png" alt="myimg" /></p>
 <p>예를 들어 올해(21년) 실적과 전년(20년) 실적의 성장율을 구한다고 하자.
 시트에서 함수를 쓴다면, 아래와 같이 함수를 작성해야 한다.</p>
-<p>=(올해실적 - 전년실적) / 전년실적
-{.text-box}</p>
+<p class="text-box">=(올해실적 - 전년실적) / 전년실적</p>
 <p>괄호치기도 그렇고, 전년실적을 두번 찍어주는 것이 귀찮다.</p>
 <p>아래 기능이 되었으면 한다.</p>
-<ul>
+<ul class="text-box">
 <li>매크로로, 올해실적과 전년실적 셀을 선택하면, 해당 함수가 기재된다.</li>
-<li>자동완성을 써야할 가능성이 높으므로, 상대참조가 먹도록 한다.
-{.text-box}</li>
+<li>자동완성을 써야할 가능성이 높으므로, 상대참조가 먹도록 한다.</li>
 </ul>
 <p>마찬가지로, 달성율과 RATE함수를 활용한 CAGR을 구해본다.
 (옆 창은 만든 매크로를 모아놓은 사용자폼이다.)</p>

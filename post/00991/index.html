@@ -79,31 +79,29 @@
 <header class="post-header"><h1>xls - 사용자정의 셀서식, 셀스타일 편하게 설정하기</h1><div class="post-meta"><div class="post-meta-date"><span>2026-02-14</span></div></div></header>
 <div class="post-content"><h2>셀서식, 표시형식, 셀스타일</h2>
 <p>결국 같은 셀의 포맷팅이지만, 단어가 다르니, 개념을 살펴본다.</p>
-<ul>
+<ul class="text-box">
 <li>셀서식(cell format, format cells)</li>
 <li>표시형식(number format)</li>
 <li>사용자정의 표시형식(custom number format)</li>
-<li>셀스타일(cell style)
-
-Cell Format (셀서식)
-├─ Number Format (표시형식)
-│    └─ Custom Number Format (사용자정의 표시형식)
-├─ Font
-├─ Border
-├─ Fill
-├─ Alignment
-└─ Protection
-Cell Styles (셀스타일)
-└─ Custom Cell Styles (사용자정의 셀스타일)
-{.text-box}</li>
+<li>셀스타일(cell style)<br />
+<br />
+Cell Format (셀서식)<br />
+├─ Number Format (표시형식)<br />
+│    └─ Custom Number Format (사용자정의 표시형식)<br />
+├─ Font<br />
+├─ Border<br />
+├─ Fill<br />
+├─ Alignment<br />
+└─ Protection<br />
+Cell Styles (셀스타일)<br />
+└─ Custom Cell Styles (사용자정의 셀스타일)</li>
 </ul>
 <p>흔히 사용자정의 셀서식이라고 불리운 것은 사용자정의 표시형식이라고 해야 더 정확한 뜻인 셈이다. 응용 사례 위주로 살펴본다.</p>
 <h2>사용자정의 표시형식</h2>
 <p>기존에는 몇가지 서식에 대하여, 매크로 버튼을 만들어 사용하고 있었다.
 불행하게도 이는 <code>TEXT</code> 함수 안에 적용하기가 어려워... 같은 셀 안에 두개의 서식을 사용하기가 어렵다.</p>
-<p>+114
-(+2%)
-{.text-box}</p>
+<p class="text-box">+114<br />
+(+2%)</p>
 <p><code>TEXT</code> 함수를 써서 간단하게 해결할 수 있기는 하지만, 매번 표시형식을 직접 적어주는 건 매우 귀찮은 일이다.
 이 문제를 해결하기 위해 몇 가지 방법을 고민해 보았다.</p>
 <h2>#1 VBA로 MDF 만들기</h2>
@@ -209,9 +207,8 @@ TEXT 함수이기 때문에 CHAR(10)과 함께 두줄을 표기하고, 각 줄�
 <p>그래서...</p>
 <p>맨 위의 예시처럼 두줄에 각각의 연산을 하는 상황이 아니라면 셀스타일에 등록을 하는 것이 낫다.
 이 또한 귀찮으니, VBA에 추가를 하면 다음과 같다.</p>
-<p>최종 프로시저는 Register_UserFormats_ToNames 가 된다.
-이름이 길면 셀스타일에 나오지 않기 때문에 &quot;<em>서</em>....&quot; 로 시작하도록 축약해서 적었다.
-{.text-box}</p>
+<p class="text-box">최종 프로시저는 Register_UserFormats_ToNames 가 된다.<br />
+이름이 길면 셀스타일에 나오지 않기 때문에 &quot;<em>서</em>....&quot; 로 시작하도록 축약해서 적었다.</p>
 <p><code>sample.bas</code></p>
 <pre><code class="language-vb">Option Explicit
 
@@ -328,17 +325,15 @@ End Sub
 <p>다음과 같이 셀 스타일에 등록이 된 것을 확인할 수 있다. 이제 이름정의로 TEXT 함수를 사용하거나, Custom 셀스타일을 적용할 수 있다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/04.png" alt="img" /></p>
 <p>사용을 위한 프로세스는 다음과 같다.</p>
-<p>→ 엑셀 호출시 불러들일 xlam 파일을 xlstart 폴더에 저장 (이름 자유)
-→ 이름이 macro.xlam 이면, 해당 파일에 위에 적은 코드를 신규 프로시저로 복사 후 저장, 리본메뉴에 버튼 등록.
-→ 해당 파일이 엑셀 시작될때마다, 뜰 것이고, 필요한 workbook 활성화 상태에서 리본메뉴에서 버튼을 클릭하면 이름정의로 저장
-{.text-box}</p>
+<p class="text-box">→ 엑셀 호출시 불러들일 xlam 파일을 xlstart 폴더에 저장 (이름 자유)<br />
+→ 이름이 macro.xlam 이면, 해당 파일에 위에 적은 코드를 신규 프로시저로 복사 후 저장, 리본메뉴에 버튼 등록.<br />
+→ 해당 파일이 엑셀 시작될때마다, 뜰 것이고, 필요한 workbook 활성화 상태에서 리본메뉴에서 버튼을 클릭하면 이름정의로 저장</p>
 <h2>#4 새문서에 셀스타일 자동 정의 하기</h2>
 <p>xlxt 파일을 사용해서 새문서에 자동으로 셀스타일을 적용하는 방식이다. 특히 셀스타일을 자주 건드려야하는 일을 하고 있다면 추천할만한 기능이다. 방법은 간단하다.</p>
-<p>→ 새문서를 켠다.
-→ 원하는 셀서식을 미리 저장한다.
-→ XLXT 형식으로 저장을 한다.
-→ XLSTART 폴더에 저장을한다.
-{.text-box}</p>
+<p class="text-box">→ 새문서를 켠다.<br />
+→ 원하는 셀서식을 미리 저장한다.<br />
+→ XLXT 형식으로 저장을 한다.<br />
+→ XLSTART 폴더에 저장을한다.</p>
 <p>홈 &gt; 스타일 리본 메뉴에 아래쪽 화살표를 누르면 아래와 같이 나오는데, 새 셀 스타일을 눌러준다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00991/09.png" alt="myimg" /></p>
 <p>스타일 작성 창이 나오고, 내가 원하는 스타일을 작성해 준다. 방식은 셀서식 설정과 동일하며, 어떤 항목을 저장해줄지 선택도 가능하다.</p>

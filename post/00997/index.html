@@ -85,11 +85,10 @@
 <p>찾을값이 들어갈 셀에서 <code>=Vlookup</code>을 쳐보자. 인수들이 나온다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_02.jpg" alt="img" /></p>
 <p>인수는 총 4개로, 아래와 같이 구성된다.</p>
-<p><code>Lookup_value</code> → 찾을값(셀을 지정하거나, 값을 그냥 입력해도 된다)
-<code>Table_array</code> → 값을 찾을 표(영역 또는 표이름, 이름정의)
-<code>Col_index_num</code> → 표 안에서 몇 번째 열의 값을 반환할지(첫번째 열은 1)
-<code>Range_lookup</code> → 정확하게 일치하는 값을 찾는다면 false, 유사한 값을 찾는다면, true 를 기입한다.
-{.text-box}</p>
+<p class="text-box"><code>Lookup_value</code> → 찾을값(셀을 지정하거나, 값을 그냥 입력해도 된다)<br />
+<code>Table_array</code> → 값을 찾을 표(영역 또는 표이름, 이름정의)<br />
+<code>Col_index_num</code> → 표 안에서 몇 번째 열의 값을 반환할지(첫번째 열은 1)<br />
+<code>Range_lookup</code> → 정확하게 일치하는 값을 찾는다면 false, 유사한 값을 찾는다면, true 를 기입한다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_03.jpg" alt="img" /></p>
 <p>찾을 값에 b3, 즉 사과의 열을 넣고, 표가 들어있는 영역을 두번째 인수에 넣는다.
 만약 자동채우기로 값을 찾을수 있는 경우를 대비해서, 절대참조로 기입하는 것이 좋다.
@@ -119,10 +118,9 @@
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_12.jpg" alt="img" /></p>
 <p>조건표를 만들었으면,답이 들어갈 셀에서 DSUM 함수를 치자. 세 개의 변수 입력을 해야한다.
 왼쪽부터 아래 순서대로 넣는다.</p>
-<p>• 데이터 베이스
-• 필드
-• 조건
-{.text-box}</p>
+<p class="text-box">• 데이터 베이스<br />
+• 필드<br />
+• 조건</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_13.jpg" alt="img" /></p>
 <p>VLOOKUP하고 다르게 데이터 베이스이므로 1행의 라벨 부분까지 넣어줘야, 조건과 매칭을 시킬 수 있다. 그 말인 즉, 조건표에도 라벨 부분과 이름을 통일해야 한다는 뜻이다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00997/00997_14.jpg" alt="img" /></p>

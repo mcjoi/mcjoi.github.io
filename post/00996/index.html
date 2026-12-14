@@ -87,8 +87,7 @@ xlookup이 나오기 전까지는 조건보다 좌측에 위치한 컬럼값을 
 <h3>VLOOKUP과 MATCH함수</h3>
 <p>MATCH함수로 조건2에 대한 열번호를 알아낸 다음, VLOOKUP의 열을 찾는다.
 MATCH함수는 사실 영역 내에서 값이 몇번째인지 나타내는 함수로, 만약 혼자 엑셀을 상식선에서 쓰고 있다면 죽었다 깨나도 써먹을 일이 없을 함수이기도 하다.</p>
-<p>= MATCH( 찾을값 , 배열 , 정확한값을찾을지여부 )
-{.text-box}</p>
+<p class="text-box">= MATCH( 찾을값 , 배열 , 정확한값을찾을지여부 )</p>
 <p>수식은 아래와 같다. VLOOKUP의 열변수를 적는 곳에 MATCH함수를 넣어주면 된다.</p>
 <pre><code class="language-vb">= VLOOKUP ( H2 , B3:E6 , MATCH(H3,B2:E2,0) , FALSE )
 </code></pre>
@@ -109,8 +108,7 @@ INDEX + MATCH는 그 단점을 보완해 줄 수 있다. INDEX함수는 선택 �
 <h3>sumproduct, sum 배열</h3>
 <p>SUMPRODUCT와 SUM배열함수로 특정 값을 찾는 두개 방법은 그 사용법이 비슷하다.</p>
 <p>대충 써보면 아래와 같다.</p>
-<p>= 함수명( (조건) * (조건) * (찾을영역) )
-{.text-box}</p>
+<p class="text-box">= 함수명( (조건) * (조건) * (찾을영역) )</p>
 <p>단, SUM배열은 엔터대신 컨트롤 + 쉬프트 엔터를 눌러서 배열함수로 만들어줘야 한다.
 → 구글 시트에서는 arrayformula 함수로 처리를 한다.</p>
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/00996/00996_05.jpg" alt="img" /></p>

@@ -88,10 +88,9 @@
 <p><img src="https://raw.githubusercontent.com/mcjoi/img1-repo/refs/heads/master/office/01967/01.png" alt="myimg" /></p>
 <h2>match</h2>
 <p>match 함수는 4개의 인자를 가진다.</p>
-<p><code>lookup_value</code> : 찾으려는 값
-<code>lookup_array</code> : 찾으려는 값이 들어있을 것 같은 배열
-<code>match_type</code> : 정확하게 일치하는 값을 찾을지에 대한 파라미터(0을 넣으면 정확하게 일치하는 값을 찾음)
-{.text-box}</p>
+<p class="text-box"><code>lookup_value</code> : 찾으려는 값<br />
+<code>lookup_array</code> : 찾으려는 값이 들어있을 것 같은 배열<br />
+<code>match_type</code> : 정확하게 일치하는 값을 찾을지에 대한 파라미터(0을 넣으면 정확하게 일치하는 값을 찾음)</p>
 <p>중요한 점은 찾으려는 값이 첫번째로 등장하는 배열(lookup_array)상의 순서(index)를 반환한다는 점이다. 값이 아니라 순서를 반환한다는 것을 잊지 말아야 한다.</p>
 <p>아래 우측 테이블처럼, countif를 c열의 값을 위에서부터 차례대로 한행씩 확장되게 걸어두고, 같은 값이 존재하는지 여부를 확인하면, 현재는 아래 그림처럼 같은 값이 없으니, 전부 0을 반환할 것이다. match 함수에서는 해당 값이 0인 첫번째 순서가 true가 되므로, 결과가 1이 된 것이다.
 (배열 수식 처리를 해줘야하는 것을 잊으면 안된다.)</p>
