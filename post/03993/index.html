@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'strict-dynamic' 'sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8='; object-src 'none'; base-uri 'none'">
+<title>flutter - HUGO 블로그 flutter 마이그레이션 | shaaaaallow dive</title>
+<link rel="canonical" href="https://mcjoi.github.io/post/03993/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/main.css?v=post-buttons-1">
+<meta name="google-adsense-account" content="ca-pub-7362089186642274">
+<script defer src="/js/blog.js?v=sIPjrWWO7wX4" integrity="sha256-sIPjrWWO7wX49Z5RBJ6e7hlLLyl60WyKEAhigZ+r/b8=" data-adsense-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7362089186642274"></script>
+
+</head><body><div class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-left">
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-menu" aria-expanded="false">
+            <span class="menu-icon"></span>
+          </button>
+        </div>
+        <a class="appbar-title" href="/">shaaaaallow dive</a>
+        <div class="appbar-right">
+          <button class="search-btn" type="button" aria-label="Search">
+            <span class="search-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search posts">
+        <div class="search-header">
+          <div class="search-title">Search posts</div>
+          <button class="search-close" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-input-icon"></span>
+          <input class="search-input" type="text" placeholder="검색" />
+        </div>
+        <div class="search-results"></div>
+      </div>
+    </div>
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <nav class="drawer" id="site-menu" aria-label="사이트 메뉴">
+      <div class="drawer-header">
+        <button class="drawer-close" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Categories</h2>
+        <div class="drawer-links">
+          <a data-category="" href="/">
+            <svg aria-hidden="true"><use href="/icon/menu.svg#all"/></svg>All
+          </a>
+            <a data-category="dev" href="/category/dev/" aria-current="page">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#dev"/></svg>dev
+            </a>
+            <a data-category="diy" href="/category/diy/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#diy"/></svg>diy
+            </a>
+            <a data-category="gear" href="/category/gear/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#gear"/></svg>gear
+            </a>
+            <a data-category="life" href="/category/life/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#life"/></svg>life
+            </a>
+            <a data-category="office" href="/category/office/">
+              <svg aria-hidden="true"><use href="/icon/menu.svg#office"/></svg>office
+            </a>
+          <a href="/now/"><svg aria-hidden="true"><use href="/icon/menu.svg#now"/></svg>Now</a>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h2 class="drawer-section-title">Quick Links</h2>
+        <div class="drawer-links">
+          <a href="/gallery/"><img src="/icon/gallery.svg" alt="">Gallery</a>
+          <a href="https://www.youtube.com/channel/UCuHWXrgMa5vkGVNseVu03JQ" target="_blank" rel="noopener noreferrer"><img src="/icon/youtube.svg" alt="">YouTube</a>
+          <a href="https://www.instagram.com/mcjoi80/" target="_blank" rel="noopener noreferrer"><img src="/icon/instagram.svg" alt="">Instagram</a>
+        </div>
+      </section>
+    </nav>
+    
+<main class="page"><article class="post">
+<header class="post-header"><h1>flutter - HUGO 블로그 flutter 마이그레이션</h1><div class="post-meta"><div class="post-meta-date"><span>2026-12-15</span></div></div></header>
+<div class="ad-slot ad-slot--body">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="6643349525" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div><div class="post-content"><h2>HUGO</h2>
+<p>HUGO 를 통해서 블로그를 만드니, 참으로 편했다. 하지만, 태블릿을 잘 사용해보겠다는 애초의 취지와는 다르게, andronix 도 설치를 해야했고, linux에 대한 이해도 필요했고.. 여튼 부수적인 귀찮음이 많다.</p>
+<h2>flutter</h2>
+<p>바야흐로 ai의 시대니까, 그 전에는 꿈도 안꾸던 일이겠지만, flutter web으로 기존의 HUGO 블로그를 클로닝 하고, flutter android 로 CMS페이지를 만들었다.
+블로그 UI를 변경하려면 flutter web을 수정하고, 글 작성 자체는 flutter android로 만든 앱으로 태블릿에서 손쉽게 할 수 있다.
+물론 중간에 이 모든 것을 가능하게 하는 github가 서버 역할을 해주기 때문에 가능한 일이다.</p>
+<h2>hybrid</h2>
+<p>현재의 구성이 최선인지는 아직 잘 모른다. 몇몇가지 HUGO에서 관리하던 사항이 불편해질 수도 있겠지만, 여전히 안드로이드 태블릿의 사용성을 높이고자 함이 최우선이다.
+안드로닉스 구매에 2400원이나 투자했는데, 이 투자비용이 아깝지 않도록 열심히 활용해 보도록 하자.</p>
+<p>끝.</p>
+</div><div class="ad-slot ad-slot--footer">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7362089186642274"
+ data-ad-slot="2162488542" data-ad-format="auto"
+ data-full-width-responsive="true"></ins></div></article></main></body></html>
