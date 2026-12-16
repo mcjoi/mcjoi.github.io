@@ -25,6 +25,9 @@
 :root {
   --appbar-height: 54px;
   --drawer-width: 180px;
+  --grid-width: 1020px;
+  --grid-gutter: 20px;
+  --page-offset: 0px;
   color-scheme: dark;
   --bg: #181818;
   --card-text-bg: #1f1f1f;
@@ -114,7 +117,6 @@ ul li::marker {
 
 .appbar-inner {
   height: 100%;
-  max-width: 1200px;
   margin: 0 auto;
   padding: 7px 20px;
   display: flex;
@@ -133,7 +135,7 @@ ul li::marker {
 
 .appbar-right {
   position: absolute;
-  right: 20px;
+  right: calc(var(--grid-gutter) + max(0px, (100% - var(--page-offset) - var(--grid-width)) / 2));
   display: flex;
   align-items: center;
 }
@@ -480,13 +482,17 @@ ul li::marker {
 }
 
 @media (min-width: 960px) {
+  :root {
+    --page-offset: var(--drawer-width);
+  }
+
   .drawer {
     visibility: visible;
     transform: none;
   }
 
   main.page, .bottom-spacer {
-    margin-left: var(--drawer-width);
+    margin-left: var(--page-offset);
   }
 
   .appbar .menu-btn, .drawer-header, .drawer-overlay {
@@ -828,12 +834,12 @@ ul li::marker {
 .grid,
 .page-header:has(~ .grid),
 .page-filters:has(~ .grid) {
-  max-width: 1020px;
+  max-width: var(--grid-width);
 }
 
 .grid {
   margin: 0 auto;
-  padding: 28px 20px 40px;
+  padding: 28px var(--grid-gutter) 40px;
   display: grid;
   column-gap: 16px;
   row-gap: 36px;
@@ -2265,23 +2271,23 @@ thead th,
     left: 12px;
   }
 
-  .appbar-right {
-    right: 12px;
-  }
-
   .appbar-title {
     font-size: 26px;
   }
 }
 
 @media (min-width: 1600px) {
+  :root {
+    --grid-width: 1320px;
+  }
+
   .grid,
   .page-header:has(~ .grid),
   .page-filters:has(~ .grid),
   .page-header:has(+ .now-page),
   .now-page,
   .post {
-    max-width: 1320px;
+    max-width: var(--grid-width);
   }
 
   .post > .post-header,
